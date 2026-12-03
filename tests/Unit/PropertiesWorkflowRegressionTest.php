@@ -15,7 +15,7 @@ final class PropertiesWorkflowRegressionTest extends TestCase {
   self::assertStringContainsString('PASS:', $result);
  }
  public function testGraphFilesAreRestrictedToPermittedGraphs(): void {
-  function is_graph_allowed($id){return $id===1;}
+  if(!function_exists('is_graph_allowed')){function is_graph_allowed($id){return $id===1;}}
   require __DIR__.'/../../lib/editor.inc.php';
   $GLOBALS['__test_nfilter_request']=['term'=>'','graph_ids'=>'1,2','include_rrds'=>'1','paged'=>'1'];
   $GLOBALS['__test_db_fetch_assoc_prepared']=static function($sql,$params){

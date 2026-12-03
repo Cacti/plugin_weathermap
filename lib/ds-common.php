@@ -42,6 +42,8 @@
 
 // Shared code for DSStats and RRD DS plugins
 //
+include_once(__DIR__ . '/interface-sources.php');
+
 /**
  * @param WeatherMapItem $item
  * @param mixed $local_data_id
@@ -73,11 +75,15 @@ function UpdateCactiData(&$item, $local_data_id) {
 				$vname          = 'cacti_' . $vv['field_name'];
 				$to_set[$vname] = $vv['field_value'];
 			}
+
+			if (!isset($to_set['cacti_ifSpeed']) && !isset($to_set['cacti_ifHighSpeed'])) {
+				$to_set += wm_interface_speed_lookup(intval($vv['host_id']), $to_set);
+			}
 		}
 
 		if ($set_speed != 0) {
-			$ifSpeed     = intval($to_set['cacti_ifSpeed']);
-			$ifHighSpeed = intval($to_set['cacti_ifHighSpeed']);
+			$ifSpeed     = intval($to_set['cacti_ifSpeed'] ?? 0);
+			$ifHighSpeed = intval($to_set['cacti_ifHighSpeed'] ?? 0);
 
 			$speed = 0;
 
