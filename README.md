@@ -17,6 +17,25 @@ image libraries, troubleshooting and the configuration/data-source reference.
 See [CHANGELOG.md](CHANGELOG.md) for updates listed by version, and
 [COPYING](COPYING) for the license.
 
+## Screenshots
+
+A rendered map, with link labels showing current traffic and a legend for the
+utilisation colour scale:
+
+![A rendered weathermap with nodes, traffic labels on links and a colour legend](docs/example/example.png)
+
+The map editor, with the toolbar along the top and the map below it. Click a
+node or link to edit it:
+
+![The weathermap editor showing the toolbar and an example map](docs/images/editor-overview-2.0.png)
+
+The node properties dialog:
+
+![The node properties dialog with display name, icon and position fields](docs/images/editor-node-properties-2.0.png)
+
+The [editor page of the bundled manual](docs/pages/editor.html) has more editor
+screenshots.
+
 ## Versions and compatibility
 
 This README describes the `develop` source branch.
