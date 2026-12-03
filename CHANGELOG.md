@@ -1,5 +1,7 @@
 # CHANGELOG.md
 
+CI update (unreleased): Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.
+
 Documentation update (unreleased): Refresh README release/source compatibility,
 installation guidance and source-checked behavior.
 

@@ -35,11 +35,7 @@ permissions:
   contents: read
 
 env:
-  # Branch or tag of Cacti/cacti to check out for both jobs below. 1.2.x is
-  # the stable release line and has no Composer dev-dependencies or lint
-  # script of its own, so steps that need those are either guarded with
-  # `if: env.CACTI != '1.2.x'` or install what they need explicitly. Set
-  # this to 'develop' to test against Cacti's Composer-managed tree instead.
+  # Stable Cacti fixture used by both jobs.
   CACTI: 1.2.x
 
 concurrency:
@@ -168,8 +164,8 @@ jobs:
         # file owner, so the runner user must own the tree here; www-data keeps
         # group access. Ownership is handed back to www-data before polling.
         sudo chown -R runner:www-data ${{ github.workspace }}/cacti
-        sudo find ${{ github.workspace }}/cacti -type d -exec chmod 775 {} \;
-        sudo find ${{ github.workspace }}/cacti -type f -exec chmod 664 {} \;
+        sudo find ${{ github.workspace }}/cacti -type d -exec chmod 775 {} +
+        sudo find ${{ github.workspace }}/cacti -type f -exec chmod 664 {} +
         sudo chmod +x ${{ github.workspace }}/cacti/cmd.php
         sudo chmod +x ${{ github.workspace }}/cacti/poller.php
     
@@ -274,30 +270,6 @@ jobs:
         path: ${{ github.workspace }}/cacti/plugins/weathermap/coverage/
         if-no-files-found: warn
 
-    - name: Remove the plugins directory exclusion from the .phpstan.neon
-      if: ${{ env.CACTI != '1.2.x' }}
-      run: sed '/plugins/d' -i .phpstan.neon
-      working-directory: ${{ github.workspace }}/cacti
-
-    - name: Mark composer scripts executable
-      if: ${{ env.CACTI != '1.2.x' }}
-      run: sudo chmod +x ${{ github.workspace }}/cacti/include/vendor/bin/*
-
-    - name: Run Linter on base code
-      if: ${{ env.CACTI != '1.2.x' }}
-      run: composer run-script lint ${{ github.workspace }}/cacti/plugins/weathermap
-      working-directory: ${{ github.workspace }}/cacti
-
-    - name: Checking coding standards on base code
-      if: ${{ env.CACTI != '1.2.x' }}
-      run: composer run-script phpcsfixer ${{ github.workspace }}/cacti/plugins/weathermap
-      working-directory: ${{ github.workspace }}/cacti
-
-    - name: Run PHPStan at Level 6 on base code outside of Composer due to technical issues
-      if: ${{ env.CACTI != '1.2.x' }}
-      run: ./include/vendor/bin/phpstan analyze --level 6 ${{ github.workspace }}/cacti/plugins/weathermap
-      working-directory: ${{ github.workspace }}/cacti
-    
     - name: Re-apply web user ownership before polling
       run: |
         # Ancestor directories above the checkout (e.g. /home/runner, .../work)
@@ -310,8 +282,8 @@ jobs:
         done
 
         sudo chown -R www-data:runner ${{ github.workspace }}/cacti
-        sudo find ${{ github.workspace }}/cacti -type d -exec chmod 775 {} \;
-        sudo find ${{ github.workspace }}/cacti -type f -exec chmod 664 {} \;
+        sudo find ${{ github.workspace }}/cacti -type d -exec chmod 775 {} +
+        sudo find ${{ github.workspace }}/cacti -type f -exec chmod 664 {} +
         sudo chmod +x ${{ github.workspace }}/cacti/cmd.php
         sudo chmod +x ${{ github.workspace }}/cacti/poller.php
 
@@ -336,9 +308,15 @@ jobs:
     - name: Check Cacti Logs for Errors
       if: always()
       run: |
-        if [ -f ${{ github.workspace }}/cacti/log/cacti.log ]; then
-          if grep -E "FATAL:|ERROR:|WARNING:" ${{ github.workspace }}/cacti/log/cacti.log; then
-            echo "Found FATAL/ERROR/WARNING entries in Cacti log"
-            exit 1
-          fi
+        log="$GITHUB_WORKSPACE/cacti/log/cacti.log"
+        if ! sudo test -f "$log"; then
+          echo "Missing Cacti log: $log" >&2
+          exit 1
         fi
+        status=0
+        sudo grep -E 'FATAL:|ERROR:|WARNING:' "$log" || status=$?
+        case "$status" in
+          0) echo "Found FATAL/ERROR/WARNING entries in Cacti log" >&2; exit 1 ;;
+          1) exit 0 ;;
+          *) exit "$status" ;;
+        esac
