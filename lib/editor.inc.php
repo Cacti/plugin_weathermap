@@ -44,6 +44,7 @@ require_once __DIR__ . '/../setup.php';
 require_once __DIR__ . '/MapnameValidator.class.php';
 require_once __DIR__ . '/editor.comment-style.php';
 require_once __DIR__ . '/editor.notes.php';
+require_once __DIR__ . '/interface-sources.php';
 
 /** editor.inc.php
  *
@@ -76,7 +77,9 @@ function display_graphs() {
 	}
 
 	if (get_nfilter_request_var('target') == 'link_target_picker') {
-		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'gl.snmp_query_id = (SELECT id FROM snmp_query WHERE hash = "d75e406fdeca4fcef45b8be3a9a63cbc")';
+		$hashes     = array_keys(wm_interface_sources());
+		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'gl.snmp_query_id IN (SELECT id FROM snmp_query WHERE hash IN (' . implode(',', array_fill(0, count($hashes), '?')) . '))';
+		$sql_params = array_merge($sql_params, $hashes);
 	}
 
 	$graph_ids = get_nfilter_request_var('graph_ids');
@@ -167,7 +170,7 @@ function display_datasources() {
 		$sql_where .= 'WHERE dtd.data_source_path != ""';
 	}
 
-	$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'dl.snmp_query_id = (SELECT id FROM snmp_query WHERE hash = "d75e406fdeca4fcef45b8be3a9a63cbc")';
+	$sql_where .= ' AND ' . wm_interface_source_sql('sq.hash', 'dtr.data_source_name', $sql_params);
 
 	if (get_filter_request_var('local_graph_id') > 0) {
 		$sql_where .= ' AND gti.local_graph_id = ?';
@@ -190,10 +193,12 @@ function display_datasources() {
 		$sql_params = array_merge($sql_params, $ids);
 	}
 
-	$graphs = db_fetch_assoc_prepared("SELECT gti.local_graph_id AS id, dtd.name_cache AS title, MAX(hsc.field_value) AS interface_description, dtd.data_source_path AS path, COUNT(*) AS items
+	$graphs = db_fetch_assoc_prepared("SELECT gti.local_graph_id AS id, dtd.name_cache AS title, MAX(hsc.field_value) AS interface_description, dtd.data_source_path AS path, MAX(sq.hash) AS query_hash, COUNT(*) AS items
 		FROM data_template_data AS dtd
 		INNER JOIN data_local AS dl
 		ON dl.id = dtd.local_data_id
+		INNER JOIN snmp_query AS sq
+		ON sq.id = dl.snmp_query_id
 		INNER JOIN data_template_rrd AS dtr
 		ON dtd.local_data_id = dtr.local_data_id
 		INNER JOIN graph_templates_item AS gti
@@ -217,7 +222,8 @@ function display_datasources() {
 			} else {
 				$description = trim($g['interface_description'] ?? '');
 				$label       = $g['title'] . ($description !== '' ? ' — ' . $description : '');
-				$return[]    = ['label' => $label, 'value' => $label, 'id' => trim(str_replace('<path_rra>', '', $g['path']), '/'), 'local_graph_id' => $g['id']];
+				$target      = wm_interface_target(trim(str_replace('<path_rra>', '', $g['path']), '/'), (string) $g['query_hash']);
+				$return[]    = ['label' => $label, 'value' => $label, 'id' => $target, 'local_graph_id' => $g['id']];
 			}
 		}
 	}

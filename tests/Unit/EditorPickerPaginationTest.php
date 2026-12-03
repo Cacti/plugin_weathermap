@@ -90,3 +90,17 @@ it('BoundsSelectedInterfaceBatchesAndRetainsPermissionChecks', function (): void
 		expect($result['items'])->toBe([]);
 	}
 });
+
+it('OffersMikroTikByteGraphsAsTrafficSourcesWithTheirDataSourceNames', function (): void {
+	$result = editorPickerResponse(['endpoint' => 'datasources', 'paged' => '1', 'term' => 'MikroTik', 'mikrotik' => true]);
+	expect(array_column($result['items'], 'local_graph_id'))->toBe([201]);
+	expect($result['items'][0]['id'])->toBe('router_rxbytes_200.rrd:RxBytes:TxBytes');
+
+	$core = editorPickerResponse(['endpoint' => 'datasources', 'paged' => '1', 'local_graph_id' => 115, 'mikrotik' => true]);
+	expect($core['items'][0]['id'])->toBe('interface_115.rrd');
+});
+
+it('IncludesMikroTikGraphsWhenBrowsingTrafficInterfaceGraphs', function (): void {
+	$result = editorPickerResponse(['paged' => '1', 'target' => 'link_target_picker', 'term' => 'MikroTik', 'mikrotik' => true]);
+	expect(array_column($result['items'], 'id'))->toBe([201, 202]);
+});

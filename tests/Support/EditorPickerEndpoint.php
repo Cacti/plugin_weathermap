@@ -15,7 +15,7 @@ foreach ([
 	'CREATE TABLE graph_local (id INTEGER, graph_template_id INTEGER, snmp_query_id INTEGER)',
 	'CREATE TABLE data_template_data (local_data_id INTEGER, name_cache TEXT, data_source_path TEXT)',
 	'CREATE TABLE data_local (id INTEGER, host_id INTEGER, snmp_query_id INTEGER, snmp_index TEXT)',
-	'CREATE TABLE data_template_rrd (id INTEGER, local_data_id INTEGER)',
+	'CREATE TABLE data_template_rrd (id INTEGER, local_data_id INTEGER, data_source_name TEXT)',
 	'CREATE TABLE graph_templates_item (local_graph_id INTEGER, task_item_id INTEGER)',
 	'CREATE TABLE host_snmp_cache (host_id INTEGER, snmp_query_id INTEGER, snmp_index TEXT, field_name TEXT, field_value TEXT)',
 ] as $sql) {
@@ -29,13 +29,28 @@ for ($id = 1; $id <= 125; $id++) {
 		['INSERT INTO graph_local VALUES (?, 1, 1)', [$id]],
 		['INSERT INTO data_template_data VALUES (?, ?, ?)', [$id, $title, "<path_rra>/interface_$id.rrd"]],
 		['INSERT INTO data_local VALUES (?, 1, 1, ?)', [$id, (string) $id]],
-		['INSERT INTO data_template_rrd VALUES (?, ?)', [$id, $id]],
+		['INSERT INTO data_template_rrd VALUES (?, ?, ?)', [$id, $id, 'traffic_in']],
 		['INSERT INTO graph_templates_item VALUES (?, ?)', [$id, $id]],
 	] as [$sql, $params]) {
 		$db->prepare($sql)->execute($params);
 	}
 }
 $db->exec("INSERT INTO host_snmp_cache VALUES (1, 1, '115', 'ifAlias', 'Unique uplink')");
+
+// MikroTik interface graphs: 201 plots RxBytes/TxBytes, 202 plots packets from the same RRD.
+if (!empty($request['mikrotik'])) {
+	$db->exec("INSERT INTO snmp_query VALUES (2, '25e2a46f8b3e160aed7e1d4ef3504cc3')");
+	$db->exec("INSERT INTO data_local VALUES (200, 2, 2, 'ether1')");
+	$db->exec("INSERT INTO data_template_data VALUES (200, 'MikroTik ether1', '<path_rra>/router_rxbytes_200.rrd')");
+	foreach ([[201, 'RxBytes'], [202, 'TxBytes'], [203, 'RxPackets'], [204, 'TxPackets']] as [$rrd, $name]) {
+		$db->prepare('INSERT INTO data_template_rrd VALUES (?, 200, ?)')->execute([$rrd, $name]);
+	}
+	foreach ([[201, 201], [201, 202], [202, 203], [202, 204]] as [$graph, $rrd]) {
+		$db->prepare('INSERT INTO graph_templates_item VALUES (?, ?)')->execute([$graph, $rrd]);
+	}
+	$db->exec('INSERT INTO graph_local VALUES (201, 0, 2), (202, 0, 2)');
+	$db->exec("INSERT INTO graph_templates_graph VALUES (201, 'MikroTik ether1 Bytes'), (202, 'MikroTik ether1 Packets')");
+}
 
 /**
  * Read a fixture request value.
