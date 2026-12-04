@@ -257,7 +257,7 @@ if (!function_exists('__')) {
 		$text = array_shift($args);
 
 		// Cacti passes every argument after the message to sprintf, including a domain.
-		$format = '/%%|%c|%(?:[-]?[0-9]+(?:[.][0-9]+)?)?[bodsuxXeEfFgGhH]/';
+		$format = '/%%|%(?:[0-9]+\$)?c|%(?:[0-9]+\$)?(?:[-]?[0-9]+(?:[.][0-9]+)?)?[bodsuxXeEfFgGhH]/';
 		return preg_match($format, (string) $text) ? vsprintf((string) $text, $args) : (string) $text;
 	}
 }

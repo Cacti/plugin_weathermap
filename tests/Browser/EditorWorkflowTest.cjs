@@ -12,7 +12,8 @@ const w = dom.window,
 w.$ = $;
 $.fn.dialog = function(method) { return method === 'instance' ? null : this; };
 const phpStrings = fs.readFileSync(require('node:path').join(__dirname, '../../lib/editor.inc.php'), 'utf8');
-w.wmEditorText = Object.fromEntries(Array.from(phpStrings.matchAll(/'([a-zA-Z]+)'\s*=> __\('([^']*)', (?:'%s', )?'weathermap'\)/g), match => [match[1], match[2]]));
+w.wmEditorText = Object.fromEntries(Array.from(phpStrings.matchAll(/'([a-zA-Z]+)'\s*=> __\('([^']*)', (?:'%(?:[0-9]+\$)?s', )*'weathermap'\)/g), match => [match[1], match[2]]));
+assert.equal(w.wmEditorText.deleteLinkPrompt, 'Remove the link between %1$s and %2$s?');
 w.infoUrlTarget = 'graph_view.php?action=preview&reset=true&style=selective&graph_list=';
 w.Nodes = { a: { label: 'Switch A' }, b: { label: 'Router B' } };
 w.Links = { 'a-b': { a: 'a', b: 'b', name: 'a-b' } };

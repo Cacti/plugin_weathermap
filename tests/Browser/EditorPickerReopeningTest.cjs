@@ -12,7 +12,7 @@ w.$ = w.jQuery = $;
 const cactiJs = process.env.CACTI_JS_DIR || path.join(__dirname,'../../../../include/js');
 w.eval(fs.readFileSync(path.join(cactiJs,'jquery-ui.js'),'utf8'));
 const phpStrings = fs.readFileSync(path.join(__dirname,'../../lib/editor.inc.php'),'utf8');
-w.wmEditorText = Object.fromEntries(Array.from(phpStrings.matchAll(/'([a-zA-Z]+)'\s*=> __\('([^']*)', (?:'%s', )?'weathermap'\)/g), match => [match[1],match[2]]));
+w.wmEditorText = Object.fromEntries(Array.from(phpStrings.matchAll(/'([a-zA-Z]+)'\s*=> __\('([^']*)', (?:'%(?:[0-9]+\$)?s', )*'weathermap'\)/g), match => [match[1],match[2]]));
 w.infoUrlTarget = 'graph.php?rra_id=all&local_graph_id=';
 require('./lib/editorScripts.cjs').loadEditorScripts(w,['editor.compact.js']);
 const items = [
