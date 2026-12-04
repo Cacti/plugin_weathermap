@@ -1288,7 +1288,7 @@ function getEditorJs() {
 		'noHover'              => __('No hover graphs configured', 'weathermap'),
 		'internalLink'         => __('Internal link ID: %s', '%s', 'weathermap'),
 		'nodeTitle'            => __('Node: %s', '%s', 'weathermap'),
-		'deleteLinkPrompt'     => __('Remove the link between %1$s and %2$s?', 'weathermap'),
+		'deleteLinkPrompt'     => __('Remove the link between %1$s and %2$s?', '%1$s', '%2$s', 'weathermap'),
 		'keepLinkNodes'        => __('The nodes and Cacti graphs will remain.', 'weathermap'),
 	], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
 	var delNodePrompt = <?php print json_encode(__('Delete %s from this map?', '%s', 'weathermap'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;

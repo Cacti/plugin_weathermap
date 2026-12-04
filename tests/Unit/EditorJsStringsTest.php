@@ -41,5 +41,5 @@ it('emits the translated editor javascript string table', function (): void {
 	expect($strings['graphSelected'])->toContain('%s');
 	expect($output)->toContain('Connected links to remove: %s.', 'Delete %s from this map?');
 	expect($output)->toContain('currentInterface');
-	expect($output)->toContain('deleteLinkPrompt');
+	expect($strings['deleteLinkPrompt'])->toBe('Remove the link between %1$s and %2$s?');
 });
