@@ -12,6 +12,7 @@ Issues derived from SECURITY-AUDIT.md.
 **Evidence**: lib/datasources/WeatherMapDataSource_fping.php, lib/datasources/WeatherMapDataSource_rrd.php
 **Acceptance criteria**:
 - [x] The fping popen call is wrapped in a class that accepts a pre-built command string
+- [x] The fping datasource reads complete probe summaries and reports latency and packet loss (#380)
 - [x] The rrdtool command assembly is a class that builds the command string from typed args
 - [x] Both classes instantiable without Cacti bootstrap
 
