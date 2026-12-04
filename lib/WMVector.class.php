@@ -45,39 +45,23 @@
  * Mostly used in the VIA calculations
  */
 class WMVector {
-	/** @var mixed */
-	public $dx;
-	/** @var mixed */
-	public $dy;
-
 	/**
-	 * @param float|int $dx
-	 * @param float|int $dy
+	 * @param int|float|numeric-string $dx
+	 * @param int|float|numeric-string $dy
 	 */
-	public function __construct($dx = 0, $dy = 0) {
-		$this->dx = $dx;
-		$this->dy = $dy;
+	public function __construct(public int|float|string $dx = 0, public int|float|string $dy = 0) {
 	}
 
-	/**
-	 * @return void
-	 */
-	public function flip() {
+	public function flip(): void {
 		$this->dx = - $this->dx;
 		$this->dy = - $this->dy;
 	}
 
-	/**
-	 * @return mixed
-	 */
-	public function getAngle() {
+	public function getAngle(): float {
 		return rad2deg(atan2((-$this->dy), ($this->dx)));
 	}
 
-	/**
-	 * @return mixed
-	 */
-	public function getSlope() {
+	public function getSlope(): int|float {
 		if ($this->dx == 0) {
 			// special case - if slope is infinite, fudge it to be REALLY BIG instead. Close enough for TV.
 			wm_debug("Slope is infinite.\n");
@@ -88,11 +72,7 @@ class WMVector {
 		return ($this->dy / $this->dx);
 	}
 
-	/**
-	 * @param float $angle
-	 * @return void
-	 */
-	public function rotate($angle) {
+	public function rotate(float $angle): void {
 		$points    = [];
 		$points[0] = $this->dx;
 		$points[1] = $this->dy;
@@ -103,10 +83,7 @@ class WMVector {
 		$this->dy = $points[1];
 	}
 
-	/**
-	 * @return WMVector
-	 */
-	public function getNormal() {
+	public function getNormal(): WMVector {
 		$len = $this->length();
 
 		if ($len == 0) {
@@ -118,9 +95,8 @@ class WMVector {
 
 	/**
 	 * Turn vector into unit-vector
-	 * @return void
 	 */
-	public function normalise() {
+	public function normalise(): void {
 		$len = $this->length();
 
 		if ($len > 0 && $len != 1) {
@@ -132,10 +108,8 @@ class WMVector {
 	/**
 	 * Calculate the square of the vector length.
 	 * Save calculating a square-root if all you need to do is compare lengths
-	 *
-	 * @return float
 	 */
-	public function squaredLength() {
+	public function squaredLength(): int|float {
 		if (($this->dx == 0) && ($this->dy == 0)) {
 			return 0;
 		}
@@ -145,10 +119,7 @@ class WMVector {
 		return $squaredLength;
 	}
 
-	/**
-	 * @return float
-	 */
-	public function length() {
+	public function length(): int|float {
 		if ($this->dx == 0 && $this->dy == 0) {
 			return 0;
 		}
@@ -156,17 +127,11 @@ class WMVector {
 		return (sqrt($this->squaredLength()));
 	}
 
-	/**
-	 * @return mixed
-	 */
-	public function asString() {
+	public function asString(): string {
 		return $this->__toString();
 	}
 
-	/**
-	 * @return string
-	 */
-	public function __toString() {
+	public function __toString(): string {
 		return sprintf('[%f,%f]', $this->dx, $this->dy);
 	}
 }

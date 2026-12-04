@@ -55,25 +55,18 @@ function getTriangleArea($point1, $point2, $point3) {
 }
 
 class WMLineSegment {
-	/** @var mixed */
-	public $point1;
-	/** @var mixed */
-	public $point2;
-	/** @var mixed */
-	public $vector;
+	public WMPoint $point1;
+	public WMPoint $point2;
+	public WMVector $vector;
 
-	/**
-	 * @param WMPoint $p1
-	 * @param WMPoint $p2
-	 */
-	public function __construct($p1, $p2) {
+	public function __construct(WMPoint $p1, WMPoint $p2) {
 		$this->point1 = $p1;
 		$this->point2 = $p2;
 
 		$this->vector = $p1->vectorToPoint($p2);
 	}
 
-	public function __toString() {
+	public function __toString(): string {
 		return sprintf('{%s--%s}', $this->point1, $this->point2);
 	}
 }
