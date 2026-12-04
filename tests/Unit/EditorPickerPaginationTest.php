@@ -104,3 +104,14 @@ it('IncludesMikroTikGraphsWhenBrowsingTrafficInterfaceGraphs', function (): void
 	$result = editorPickerResponse(['paged' => '1', 'target' => 'link_target_picker', 'term' => 'MikroTik', 'mikrotik' => true]);
 	expect(array_column($result['items'], 'id'))->toBe([201, 202]);
 });
+
+it('KeepsDistinctTargetsOnTheSameGraphTogetherWithoutDuplicateGraphItems', function (): void {
+	$result = editorPickerResponse(['endpoint' => 'datasources', 'paged' => '1', 'local_graph_id' => 201, 'mikrotik' => true, 'multiple_sources' => true]);
+	expect($result['items'])->toHaveCount(2);
+	expect(array_column($result['items'], 'id', 'label'))->toBe([
+		'MikroTik ether1' => 'router_rxbytes_200.rrd:RxBytes:TxBytes',
+		'Second uplink' => 'second_uplink.rrd',
+	]);
+	$denied = editorPickerResponse(['endpoint' => 'datasources', 'paged' => '1', 'local_graph_id' => 201, 'mikrotik' => true, 'multiple_sources' => true, 'denied' => [201]]);
+	expect($denied['items'])->toBe([]);
+});
