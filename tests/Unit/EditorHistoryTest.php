@@ -71,6 +71,115 @@ final class EditorHistoryTest extends TestCase {
 		return file_get_contents($this->file);
 	}
 
+	public function testMovingCartesianNodeSavesSnappedOffsetsAndSupportsUndo(): void {
+		$original = "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor -005 +010\nNODE follower\n POSITION a +002 -003\n";
+		file_put_contents($this->file, $original);
+		$this->request('move_node', ['node_name' => 'a', 'x' => 17, 'y' => 83]);
+		moveNode($this->file, 10);
+
+		self::assertSame(200, http_response_code());
+		self::assertStringContainsString('POSITION anchor -20 30', file_get_contents($this->file));
+		$map = $this->map();
+		self::assertSame([20, 80], [$map->nodes['a']->x, $map->nodes['a']->y]);
+		self::assertSame([22, 77], [$map->nodes['follower']->x, $map->nodes['follower']->y]);
+		$this->history('undo');
+		self::assertSame($original, file_get_contents($this->file));
+	}
+
+	public function testMovingPolarNodePreservesAnchorAndPolarSyntax(): void {
+		file_put_contents($this->file, "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor 0r10\n");
+		$this->request('move_node', ['node_name' => 'a', 'x' => 60, 'y' => 50]);
+		moveNode($this->file, 0);
+
+		self::assertStringContainsString('POSITION anchor 90r20', file_get_contents($this->file));
+		$moved = $this->map()->nodes['a'];
+		self::assertEqualsWithDelta(60, $moved->x, 0.00001);
+		self::assertEqualsWithDelta(50, $moved->y, 0.00001);
+	}
+
+	public function testMovingRelativeNodeAwayFromItsAnchorWithALinkVia(): void {
+		file_put_contents($this->file, "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor 0 0\nLINK edge\n NODES a anchor\n VIA 60 65\n");
+		$this->request('move_node', ['node_name' => 'a', 'x' => 80, 'y' => 70]);
+		moveNode($this->file, 0);
+
+		self::assertSame(200, http_response_code());
+		$map = $this->map();
+		self::assertSame([80, 70], [$map->nodes['a']->x, $map->nodes['a']->y]);
+		self::assertEquals([60, 65], $map->links['edge']->vialist[0]);
+	}
+
+	public function testMovingToExistingRelativePositionPreservesConfiguredSpelling(): void {
+		file_put_contents($this->file, "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor -005 +010\n");
+		$this->request('move_node', ['node_name' => 'a', 'x' => 35, 'y' => 60]);
+		moveNode($this->file, 0);
+		self::assertStringContainsString('POSITION anchor -005 +010', file_get_contents($this->file));
+	}
+
+	public function testMovingRelativeTemplateKeepsImplicitChildAndExplicitSiblingPositions(): void {
+		file_put_contents($this->file, "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor 10 0\nNODE child\n TEMPLATE a\nNODE sibling\n TEMPLATE a\n POSITION anchor 15 5\nNODE pinned\n TEMPLATE a\n POSITION anchor 10 0\n");
+		$this->move(60);
+		$map = $this->map();
+		self::assertSame([60, 50], [$map->nodes['child']->x, $map->nodes['child']->y]);
+		self::assertSame([55, 55], [$map->nodes['sibling']->x, $map->nodes['sibling']->y]);
+		self::assertSame([50, 50], [$map->nodes['pinned']->x, $map->nodes['pinned']->y]);
+		self::assertMatchesRegularExpression('/^NODE child\R[ \t]+TEMPLATE a\R\s*(?=^\S|\z)/m', file_get_contents($this->file));
+	}
+
+	public function testMovingOffAxisPolarNodeUsesSavedEndpointForSelfLoopVias(): void {
+		file_put_contents($this->file, "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor 90r10\nLINK loop\n NODES a a\n VIA 70 70\n VIA a 5 7\n");
+		$this->request('move_node', ['node_name' => 'a', 'x' => 1039, 'y' => 60]);
+		moveNode($this->file, 0);
+		$map = $this->map();
+		$node = $map->nodes['a'];
+		self::assertSame(['91', '999'], [$node->original_x, $node->original_y]);
+		self::assertEqualsWithDelta(50 - 999 * cos(deg2rad(91)), $node->y, 0.000001);
+		$vias = $map->links['loop']->vialist;
+		self::assertEquals([(int) ($node->x + 20), (int) ($node->y + 20)], $vias[0]);
+		self::assertEquals([5, 7, 'a'], $vias[1]);
+	}
+
+	public function testMovingChildOfIncludedPolarTemplateRetainsItsMode(): void {
+		$template = $this->directory . '/template.conf';
+		file_put_contents($template, "NODE anchor\n POSITION 40 50\nNODE proto\n POSITION anchor 30r10\n");
+		file_put_contents($this->file, "INCLUDE $template\nNODE a\n TEMPLATE proto\nNODE cart\n TEMPLATE proto\n POSITION anchor 10 20\n");
+		$this->move(60);
+		$map = $this->map();
+		self::assertTrue($map->nodes['a']->polar);
+		self::assertSame(['90', '20'], [$map->nodes['a']->original_x, $map->nodes['a']->original_y]);
+		self::assertSame([50, 70], [$map->nodes['cart']->x, $map->nodes['cart']->y]);
+	}
+
+	public function testMovingRelativeNodeOwnedByIncludedFileLeavesBothFilesIntact(): void {
+		$template = $this->directory . '/include.conf';
+		$included = "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor 0r10\n";
+		$original = "INCLUDE $template\n";
+		file_put_contents($template, $included);
+		file_put_contents($this->file, $original);
+		$this->request('move_node', ['node_name' => 'a', 'x' => 80, 'y' => 70]);
+		moveNode($this->file, 0);
+
+		self::assertSame(422, http_response_code());
+		self::assertSame($original, file_get_contents($this->file));
+		self::assertSame($included, file_get_contents($template));
+	}
+
+	public function testMovingPolarNodeOntoAnchorKeepsItsConfiguredBearing(): void {
+		file_put_contents($this->file, "NODE anchor\n POSITION 40 50\nNODE a\n POSITION anchor -090r10\n");
+		$this->move(40);
+		self::assertStringContainsString('POSITION anchor -090r0', file_get_contents($this->file));
+	}
+
+	public function testMovingNodeWithMissingAnchorLeavesConfigIntact(): void {
+		$GLOBALS['weathermap_error_suppress'] = ['WMWARN10'];
+		$original = "NODE a\n POSITION missing 10 20\n";
+		file_put_contents($this->file, $original);
+		$this->request('move_node', ['node_name' => 'a', 'x' => 30, 'y' => 40]);
+		moveNode($this->file, 0);
+
+		self::assertSame(422, http_response_code());
+		self::assertSame($original, file_get_contents($this->file));
+	}
+
 	public function testTwoStepsBackAndForwardRestoreExactBytesIncludingViaChanges(): void {
 		$this->move(50);
 		$first = file_get_contents($this->file);

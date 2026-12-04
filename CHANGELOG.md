@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+Editor node moves (unreleased): Moving a relatively positioned node keeps its
+anchor after saving and reloading the map. Cartesian offsets are rounded to
+whole pixels. Polar moves use the nearest integer bearing and radius, and
+linked VIA points use the saved endpoint. Undo restores the original map.
+
 Map item positions (unreleased): `WeatherMapItem` declares native PHP types for
 `x` and `y`, inherited by nodes and links. `WeatherMapNode` also types
 `original_x`, `original_y`, `relative_to`, `relative_resolved`, and `polar`.

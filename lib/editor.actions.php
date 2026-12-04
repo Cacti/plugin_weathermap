@@ -757,6 +757,23 @@ function moveNode($mapfile, $grid_snap_value) {
 		return;
 	}
 	if (isset($map->nodes[$node_name])) {
+		$node = $map->nodes[$node_name];
+		if ($node->relative_to != '') {
+			$anchor = $map->nodes[$node->relative_to] ?? null;
+			if ($node->defined_in !== $map->configfile || !$node->relative_resolved || $anchor === null || $anchor->x === null || $anchor->y === null) {
+				http_response_code(422);
+				return;
+			}
+			if ($x == $node->x && $y == $node->y) {
+				return;
+			}
+			// Children must compare against the original template when the map is serialized.
+			$moved = clone $node;
+			$moved->moveRelativeTo($anchor, $x, $y);
+			$node->config_override = rtrim($moved->WriteConfig(), "\r\n");
+			$x = $moved->x;
+			$y = $moved->y;
+		}
 		// This is a complicated bit. Find out if this node is involved in any
 		// links that have VIAs. If it is, we want to rotate those VIA points
 		// about the *other* node in the link
@@ -776,10 +793,13 @@ function moveNode($mapfile, $grid_snap_value) {
 				if (($link->a->name == $node_name) && ($link->b->name == $node_name)) {
 					// this is a weird special case, but it is possible
 					// $log .= "Special case for node1->node1 links\n";
-					$dx = $link->a->x - $x;
-					$dy = $link->a->y - $y;
+					$dx = $node->x - $x;
+					$dy = $node->y - $y;
 
 					for ($i = 0; $i < count($link->vialist); $i++) {
+						if (isset($link->vialist[$i][2])) {
+							continue;
+						}
 						$link->vialist[$i][0] = $link->vialist[$i][0] - $dx;
 						$link->vialist[$i][1] = $link->vialist[$i][1] - $dy;
 					}
@@ -787,14 +807,18 @@ function moveNode($mapfile, $grid_snap_value) {
 					$pivx = $pivot->x;
 					$pivy = $pivot->y;
 
-					$dx_old = $pivx - $map->nodes[$node_name]->x;
-					$dy_old = $pivy - $map->nodes[$node_name]->y;
+					$dx_old = $pivx - $node->x;
+					$dy_old = $pivy - $node->y;
 					$dx_new = $pivx - $x;
 					$dy_new = $pivy - $y;
 
 					$l_old  = sqrt($dx_old * $dx_old + $dy_old * $dy_old);
 					$l_new  = sqrt($dx_new * $dx_new + $dy_new * $dy_new);
 
+					// Coincident endpoints have no previous direction or length to transform the VIAs.
+					if ($l_old == 0) {
+						continue;
+					}
 					$angle_old = rad2deg(atan2(-$dy_old,$dx_old));
 					$angle_new = rad2deg(atan2(-$dy_new,$dx_new));
 
@@ -845,8 +869,10 @@ function moveNode($mapfile, $grid_snap_value) {
 			}
 		}
 
-		$map->nodes[$node_name]->x = $x;
-		$map->nodes[$node_name]->y = $y;
+		if ($node->relative_to == '') {
+			$node->x = $x;
+			$node->y = $y;
+		}
 
 		if (!wm_editor_write_config($map, $mapfile)) return;
 	}
