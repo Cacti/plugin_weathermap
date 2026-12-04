@@ -123,72 +123,33 @@ class WeatherMapDataSource_fping extends WeatherMapDataSource {
 					return ([-1, -1, 0]);
 				}
 
-				$pattern = '/^' . preg_quote($target, '/') . '\s:';
-
 				$runner  = $this->command_runner ?? new WeatherMapFpingCommand();
 				$command = $runner->buildCommand((string) $this->fping_cmd, (int) $ping_count, $target);
 
 				wm_debug("Running $command");
 				$pipe = $runner->open($command);
 
-				$count    = 0;
-				$hitcount = 0;
-				$loss     = 0;
-				$ave      = 0;
-				$min      = 0;
-				$max      = 0;
-
 				if ($pipe !== false) {
-					while (!feof($pipe)) {
-						$line = (string) fgets($pipe, 4096);
-						$count++;
+					$count   = 0;
+					$summary = null;
 
+					while (($line = fgets($pipe)) !== false) {
+						$count++;
 						wm_debug("Output: $line");
 
-						if (preg_match($pattern, $line, $matches)) {
-							wm_debug("Found output line for $target");
-
-							$hitcount++;
-							$loss  = 0;
-							$ave   = 0;
-							$total = 0;
-							$cnt   = 0;
-							$min   = 999999;
-							$max   = 0;
-
-							for ($i = 1; $i <= $ping_count; $i++) {
-								if ($matches[$i] == '-') {
-									$loss += (100 / $ping_count);
-								} else {
-									$cnt++;
-									$total += $matches[$i];
-									$max = max($matches[$i],$max);
-									$min = min($matches[$i],$min);
-								}
-							}
-
-							if ($cnt > 0) {
-								$ave = $total / $cnt;
-							}
-
-							wm_debug("Result: $cnt $min -> $max $ave $loss");
-						}
+						$summary = $this->parseSummary($line, $target, $ping_count) ?? $summary;
 					}
 
 					pclose($pipe);
 
-					if ($count == 0) {
+					if ($count === 0) {
 						wm_warn("FPing ReadData: No lines read. Bad hostname? ($target) [WMFPING03]");
+					} elseif ($summary === null) {
+						wm_warn("FPing ReadData: $count lines read. But nothing returned for target??? ($target) Try running with DEBUG to see output.  [WMFPING02]");
 					} else {
-						if ($hitcount == 0) {
-							wm_warn("FPing ReadData: $count lines read. But nothing returned for target??? ($target) Try running with DEBUG to see output.  [WMFPING02]");
-						} else {
-							$data[IN]  = $ave;
-							$data[OUT] = $loss;
-
-							$item->add_note('fping_min', $min);
-							$item->add_note('fping_max', $max);
-						}
+						[$data[IN], $data[OUT], $min, $max] = $summary;
+						$item->add_note('fping_min', $min);
+						$item->add_note('fping_max', $max);
 					}
 				}
 			} else {
@@ -199,5 +160,46 @@ class WeatherMapDataSource_fping extends WeatherMapDataSource {
 		wm_debug('FPing ReadData: Returning (' . ($data[IN] === null ? 'NULL' : $data[IN]) . ',' . ($data[OUT] === null ? 'NULL' : $data[OUT]) . ",$data_time)");
 
 		return ([$data[IN], $data[OUT], $data_time]);
+	}
+
+	/**
+	 * Read one fping -C line. Keep the printed precision for map label notes.
+	 *
+	 * @return array{int|float, int|float, string|int, string|int}|null Average, loss percentage, minimum and maximum.
+	 */
+	private function parseSummary(string $line, string $target, int $pingCount): ?array {
+		if (!preg_match('/^(\S+)\h+:\h+(.+)$/D', rtrim($line), $record) || $record[1] !== $target) {
+			return null;
+		}
+
+		$samples = preg_split('/\h+/', $record[2]);
+		if ($samples === false || count($samples) !== $pingCount) {
+			return null;
+		}
+
+		$received = 0;
+		$total    = 0;
+		$min      = null;
+		$max      = null;
+
+		foreach ($samples as $sample) {
+			if ($sample === '-') {
+				continue;
+			}
+			if (!preg_match('/^\d+(?:\.\d+)?$/D', $sample)) {
+				return null;
+			}
+
+			$received++;
+			$total += (float) $sample;
+			$min = min($sample, $min ?? $sample);
+			$max = max($sample, $max ?? $sample);
+		}
+
+		$average = $received > 0 ? $total / $received : 0;
+		$loss    = 100 * ($pingCount - $received) / $pingCount;
+
+		// Map labels historically use these note values when every probe times out.
+		return [$average, $loss, $min ?? 999999, $max ?? 0];
 	}
 }
