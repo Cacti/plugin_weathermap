@@ -23,6 +23,30 @@ it('keeps an unset link coordinate nullable and rejects an array', function (str
 	})->toThrow(TypeError::class);
 })->with(['x', 'y']);
 
+it('resolves offsets against an anchor without rewriting their configured values', function (bool $polar, string $x, string $y, array $expected): void {
+	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
+
+	$anchor = new WeatherMapNode();
+	$anchor->x = '040';
+	$anchor->y = 50.5;
+	$node = new WeatherMapNode();
+	$node->relative_to = 'anchor';
+	$node->relative_resolved = false;
+	$node->polar = $polar;
+	$node->original_x = $node->x = $x;
+	$node->original_y = $node->y = $y;
+
+	$node->resolveRelativePosition($anchor);
+
+	expect([$node->x, $node->y])->toBe($expected);
+	expect($node->relative_resolved)->toBeTrue();
+	expect([$node->original_x, $node->original_y])->toBe([$x, $y]);
+	expect([$anchor->x, $anchor->y])->toBe(['040', 50.5]);
+})->with([
+	'Cartesian' => [false, '-005', '+010', [35, 60.5]],
+	'polar north' => [true, '0', '010', [40.0, 40.5]],
+]);
+
 it('preserves node positions and hotspots across an editor move and reload', function (): void {
 	require_once dirname(__DIR__, 2) . '/setup.php';
 	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
@@ -46,12 +70,12 @@ NODE prototype
  POSITION 0 +020
 NODE inherited
  TEMPLATE prototype
+NODE radial
+ POSITION offset 30r10
 NODE offset
  POSITION anchor -005 +010
  ICON 10 10 box
  INFOURL https://example.invalid/offset
-NODE radial
- POSITION offset 30r10
 
 CONF
 		);

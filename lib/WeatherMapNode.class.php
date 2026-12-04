@@ -244,6 +244,24 @@ class WeatherMapNode extends WeatherMapItem {
 		return 'NODE';
 	}
 
+	/**
+	 * @internal Apply this node's unresolved POSITION offsets once the anchor is positioned.
+	 */
+	public function resolveRelativePosition(WeatherMapNode $anchor): void {
+		if ($this->polar) {
+			$angle = deg2rad($this->x);
+			$x = $anchor->x + $this->y * sin($angle);
+			$y = $anchor->y - $this->y * cos($angle);
+		} else {
+			$x = $anchor->x + $this->x;
+			$y = $anchor->y + $this->y;
+		}
+
+		$this->x = $x;
+		$this->y = $y;
+		$this->relative_resolved = true;
+	}
+
 	// make a mini-image, containing this node and nothing else
 	// figure out where the real NODE centre is, relative to the top-left corner.
 	/**
