@@ -166,6 +166,8 @@ class WeatherMapNode extends WeatherMapItem {
 	/** @var mixed */
 	var $template;
 	public bool $polar = false;
+	/** @internal Whether this node declares its own POSITION, including one identical to its template. */
+	public bool $position_explicit = false;
 	/** @var array */
 	var $boundingboxes = [];
 
@@ -191,6 +193,7 @@ class WeatherMapNode extends WeatherMapItem {
 			'labelfont'             => 3,
 			'relative_to'           => '',
 			'relative_resolved'     => false,
+			'polar'                 => false,
 			'x'                     => null,
 			'y'                     => null,
 			'inscalekey'            => '',
@@ -260,6 +263,31 @@ class WeatherMapNode extends WeatherMapItem {
 		$this->x = $x;
 		$this->y = $y;
 		$this->relative_resolved = true;
+	}
+
+	/**
+	 * @internal Set the integer POSITION offsets for an editor move against a resolved anchor.
+	 */
+	public function moveRelativeTo(WeatherMapNode $anchor, int $x, int $y): void {
+		$dx = $x - $anchor->x;
+		$dy = $y - $anchor->y;
+
+		if ($this->polar) {
+			$distance = (int) round(hypot($dx, $dy));
+			// At the anchor there is no new direction.
+			if ($distance !== 0) {
+				$this->original_x = ((int) round(rad2deg(atan2($dx, -$dy))) + 360) % 360;
+			}
+			$this->original_y = $distance;
+		} else {
+			$this->original_x = (int) round($dx);
+			$this->original_y = (int) round($dy);
+		}
+
+		$this->position_explicit = true;
+		$this->x = $this->original_x;
+		$this->y = $this->original_y;
+		$this->resolveRelativePosition($anchor);
 	}
 
 	// make a mini-image, containing this node and nothing else
@@ -894,6 +922,7 @@ class WeatherMapNode extends WeatherMapItem {
 	 * @return void
 	 */
 	function Reset(&$newowner) {
+		$this->position_explicit = false;
 		$this->owner = $newowner;
 		$template    = $this->template;
 
@@ -1101,7 +1130,7 @@ class WeatherMapNode extends WeatherMapItem {
 			$position = $this->x . ' ' . $this->y;
 			$templatePosition = $dd->x . ' ' . $dd->y;
 			// A different anchor can put both nodes on the same pixel until the anchor moves.
-			if ($position != $templatePosition || ($this->relative_to ?? '') !== ($dd->relative_to ?? '')) {
+			if ($this->position_explicit || $position != $templatePosition || ($this->relative_to ?? '') !== ($dd->relative_to ?? '')) {
 				$output .= TAB . 'POSITION ' . $this->configuredPosition() . EOL;
 			}
 

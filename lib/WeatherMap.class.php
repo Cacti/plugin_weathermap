@@ -2582,9 +2582,9 @@ class WeatherMap extends WeatherMapBase {
 					['(NODE|LINK)', "/^\s*ZORDER\s+([-+]?\d+)\s*$/i", ['zorder'           => 1]],
 					['(NODE|LINK)', "/^\s*OVERLIBWIDTH\s+(\d+)\s*$/i", ['overlibwidth'    => 1]],
 					['(NODE|LINK)', "/^\s*OVERLIBHEIGHT\s+(\d+)\s*$/i", ['overlibheight'  => 1]],
-					['NODE', "/^\s*POSITION\s+([-+]?\d+)\s+([-+]?\d+)\s*$/i", ['x'        => 1, 'y'=>2]],
-					['NODE', "/^\s*POSITION\s+(\S+)\s+([-+]?\d+)\s+([-+]?\d+)\s*$/i", ['x'=> 2, 'y'=>3, 'original_x'=>2, 'original_y'=>3, 'relative_to'=>1, 'relative_resolved'=>false]],
-					['NODE', "/^\s*POSITION\s+(\S+)\s+([-+]?\d+)r(\d+)\s*$/i", ['x'       => 2, 'y'=>3, 'original_x'=>2, 'original_y'=>3, 'relative_to'=>1, 'polar'=>true, 'relative_resolved'=>false]]
+					['NODE', "/^\s*POSITION\s+([-+]?\d+)\s+([-+]?\d+)\s*$/i", ['position_explicit'=>true, 'x'=>1, 'y'=>2, 'relative_to'=>'', 'polar'=>false, 'relative_resolved'=>false]],
+					['NODE', "/^\s*POSITION\s+(\S+)\s+([-+]?\d+)\s+([-+]?\d+)\s*$/i", ['position_explicit'=>true, 'x'=> 2, 'y'=>3, 'original_x'=>2, 'original_y'=>3, 'relative_to'=>1, 'polar'=>false, 'relative_resolved'=>false]],
+					['NODE', "/^\s*POSITION\s+(\S+)\s+([-+]?\d+)r(\d+)\s*$/i", ['position_explicit'=>true, 'x'       => 2, 'y'=>3, 'original_x'=>2, 'original_y'=>3, 'relative_to'=>1, 'polar'=>true, 'relative_resolved'=>false]]
 				];
 
 				// alternative for use later where quoted strings are more useful
