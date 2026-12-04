@@ -3324,49 +3324,18 @@ class WeatherMap extends WeatherMapBase {
 				if ($node->relative_to != '' && !$node->relative_resolved) {
 					wm_debug('Resolving relative position for NODE ' . $node->name . ' to ' . $node->relative_to);
 
-					if (array_key_exists($node->relative_to,$this->nodes)) {
+					if (array_key_exists($node->relative_to, $this->nodes)) {
+						$anchor = $this->nodes[$node->relative_to];
 						// check if we are relative to another node which is in turn relative to something
 						// we need to resolve that one before we can resolve this one!
-						if ($this->nodes[$node->relative_to]->relative_to != '' && !$this->nodes[$node->relative_to]->relative_resolved) {
+						if ($anchor->relative_to != '' && !$anchor->relative_resolved) {
 							wm_debug('Skipping unresolved relative_to. Let\'s hope it\'s not a circular one');
 
 							$skipped++;
 						} else {
-							$rx = $this->nodes[$node->relative_to]->x;
-							$ry = $this->nodes[$node->relative_to]->y;
-
-							if ($node->polar) {
-								// treat this one as a POLAR relative coordinate.
-								// - draw rings around a node!
-								$angle    = $node->x;
-								$distance = $node->y;
-								$newpos_x = $rx + $distance * sin(deg2rad($angle));
-								$newpos_y = $ry - $distance * cos(deg2rad($angle));
-
-								wm_debug("->$newpos_x,$newpos_y");
-
-								$this->nodes[$node->name]->x = $newpos_x;
-								$this->nodes[$node->name]->y = $newpos_y;
-
-								$this->nodes[$node->name]->relative_resolved = true;
-
-								$set++;
-							} else {
-								// save the relative coords, so that WriteConfig can work
-								// resolve the relative stuff
-
-								$newpos_x = $rx + $this->nodes[$node->name]->x;
-								$newpos_y = $ry + $this->nodes[$node->name]->y;
-
-								wm_debug("->$newpos_x,$newpos_y");
-
-								$this->nodes[$node->name]->x = $newpos_x;
-								$this->nodes[$node->name]->y = $newpos_y;
-
-								$this->nodes[$node->name]->relative_resolved = true;
-
-								$set++;
-							}
+							$node->resolveRelativePosition($anchor);
+							wm_debug("->{$node->x},{$node->y}");
+							$set++;
 						}
 					} else {
 						wm_warn('NODE ' . $node->name . ' has a relative position to an unknown node! [WMWARN10]');
