@@ -48,16 +48,10 @@ class WeatherMapNode extends WeatherMapItem {
 	var $owner;
 	/** @var mixed */
 	var $id;
-	/** @var mixed */
-	var $x;
-	/** @var mixed */
-	var $y;
-	/** @var mixed */
-	var $original_x;
-	/** @var mixed */
-	var $original_y;
-	/** @var mixed */
-	var $relative_resolved;
+	// Keep configured offsets verbatim (including signs and leading zeros) for WriteConfig().
+	public int|float|string|null $original_x = null;
+	public int|float|string|null $original_y = null;
+	public ?bool $relative_resolved = null;
 	/** @var mixed */
 	var $width;
 	/** @var mixed */
@@ -165,15 +159,13 @@ class WeatherMapNode extends WeatherMapItem {
 	var $centre_x;
 	/** @var mixed */
 	var $centre_y;
-	/** @var mixed */
-	var $relative_to;
+	public ?string $relative_to = null;
 	/** @var mixed */
 	var $zorder;
 	var $render_note_hidpi = false;
 	/** @var mixed */
 	var $template;
-	/** @var mixed */
-	var $polar;
+	public bool $polar = false;
 	/** @var array */
 	var $boundingboxes = [];
 
@@ -242,7 +234,6 @@ class WeatherMapNode extends WeatherMapItem {
 		$this->height   = 0;
 		$this->centre_x = 0;
 		$this->centre_y = 0;
-		$this->polar    = false;
 		$this->image    = null;
 	}
 
@@ -251,6 +242,24 @@ class WeatherMapNode extends WeatherMapItem {
 	 */
 	function my_type() {
 		return 'NODE';
+	}
+
+	/**
+	 * @internal Apply this node's unresolved POSITION offsets once the anchor is positioned.
+	 */
+	public function resolveRelativePosition(WeatherMapNode $anchor): void {
+		if ($this->polar) {
+			$angle = deg2rad($this->x);
+			$x = $anchor->x + $this->y * sin($angle);
+			$y = $anchor->y - $this->y * cos($angle);
+		} else {
+			$x = $anchor->x + $this->x;
+			$y = $anchor->y + $this->y;
+		}
+
+		$this->x = $x;
+		$this->y = $y;
+		$this->relative_resolved = true;
 	}
 
 	// make a mini-image, containing this node and nothing else
@@ -928,6 +937,16 @@ class WeatherMapNode extends WeatherMapItem {
 		}
 	}
 
+	private function configuredPosition(): string {
+		if ($this->relative_to == '') {
+			return $this->x . ' ' . $this->y;
+		}
+
+		$separator = $this->polar ? 'r' : ' ';
+
+		return $this->relative_to . ' ' . $this->original_x . $separator . $this->original_y;
+	}
+
 	/**
 	 * @return mixed
 	 */
@@ -1079,21 +1098,11 @@ class WeatherMapNode extends WeatherMapItem {
 				$output .= TAB . 'LABELOFFSET ' . $val . EOL;
 			}
 
-			// $comparison=($this->name == 'DEFAULT' ? $this->inherit_fieldlist['x'] : $defdef->x) . " " .
-			//			($this->name == 'DEFAULT' ? $this->inherit_fieldlist['y'] : $defdef->y);
-			$val        = $this->x . ' ' . $this->y;
-			$comparison = $dd->x . ' ' . $dd->y;
-
-			if ($val != $comparison) {
-				if ($this->relative_to == '') {
-					$output .= TAB . 'POSITION ' . $val . EOL;
-				} else {
-					if ($this->polar) {
-						$output .= TAB . 'POSITION ' . $this->relative_to . ' ' . $this->original_x . 'r' . $this->original_y . EOL;
-					} else {
-						$output .= TAB . 'POSITION ' . $this->relative_to . ' ' . $this->original_x . ' ' . $this->original_y . EOL;
-					}
-				}
+			$position = $this->x . ' ' . $this->y;
+			$templatePosition = $dd->x . ' ' . $dd->y;
+			// A different anchor can put both nodes on the same pixel until the anchor moves.
+			if ($position != $templatePosition || ($this->relative_to ?? '') !== ($dd->relative_to ?? '')) {
+				$output .= TAB . 'POSITION ' . $this->configuredPosition() . EOL;
 			}
 
 			if ($this->max_bandwidth_in != $dd->max_bandwidth_in || $this->max_bandwidth_out != $dd->max_bandwidth_out || $this->name == 'DEFAULT') {

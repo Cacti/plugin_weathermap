@@ -186,6 +186,56 @@ w.wmGetInterfaceCandidates(Array.from({length: 125}, (_, i) => i + 1));
 assert.equal(interfaceRequests.length, 1);
 interfaceRequests[0].deferred.resolve({items: []});
 assert.equal(interfaceRequests.length, 1); // The successful second batch is cached.
+// Multiple sources can put a graph batch across several result pages.
+w.wmInterfaceSummaries = {};
+interfaceRequests.length = 0;
+interfaceResult = undefined;
+const hundredGraphs = Array.from({length: 100}, (_, i) => i + 1);
+w.wmGetInterfaceCandidates(hundredGraphs).done(data => {interfaceResult = data;});
+const firstPage = Array.from({length: 100}, (_, i) => ({id: `source_${i}.rrd`, local_graph_id: Math.min(i + 1, 99)}));
+interfaceRequests[0].deferred.resolve({items: firstPage, next_offset: 100});
+assert.equal(interfaceRequests.length, 2);
+assert.equal(interfaceRequests[1].data.offset, 100);
+assert.equal(interfaceRequests[1].data.graph_ids, interfaceRequests[0].data.graph_ids);
+assert.equal(interfaceResult, undefined);
+// Access filtering may leave an empty page that still has a following page.
+interfaceRequests[1].deferred.resolve({items: [], next_offset: 200});
+assert.equal(interfaceRequests.length, 3);
+interfaceRequests[2].deferred.resolve({items: [{id: 'last.rrd', local_graph_id: 100}], next_offset: null});
+assert.equal(interfaceResult.items.length, 101);
+assert.equal(interfaceResult.items[100].local_graph_id, 100);
+w.wmGetInterfaceCandidates(hundredGraphs);
+assert.equal(interfaceRequests.length, 3); // Cache includes all pages.
+// A later-page failure must evict the incomplete batch so it can be retried.
+w.wmInterfaceSummaries = {};
+interfaceRequests.length = 0;
+let failed = false;
+w.wmGetInterfaceCandidates([100]).fail(() => {failed = true;});
+interfaceRequests[0].deferred.resolve({items: firstPage, next_offset: 100});
+interfaceRequests[1].deferred.reject();
+assert.equal(failed, true);
+w.wmGetInterfaceCandidates([100]);
+assert.equal(interfaceRequests.length, 3);
+assert.equal(interfaceRequests[2].data.offset, 0);
+interfaceRequests[2].deferred.resolve({items: [], next_offset: null});
+// Reopening a link restores its label even when its source is on a later page.
+w.wmInterfaceSummaries = {};
+interfaceRequests.length = 0;
+$('#link_target').val('/rrd/interface.rrd');
+$('#link_infourl').val('/cacti/graph.php?local_graph_id=10');
+$('#link_hover').val('');
+w.compactLinkEditor();
+interfaceRequests[0].deferred.resolve({items: [], next_offset: 100});
+interfaceRequests[1].deferred.resolve({items: [items[0]], next_offset: null});
+assert.equal($('#wm-link-current').text(), items[0].label);
+// Invalid cursors fail without looping and do not poison the cache.
+w.wmInterfaceSummaries = {};
+interfaceRequests.length = 0;
+failed = false;
+w.wmGetInterfaceCandidates([100]).fail(() => {failed = true;});
+interfaceRequests[0].deferred.resolve({items: [], next_offset: 0});
+assert.equal(failed, true);
+assert.equal(interfaceRequests.length, 1);
 const graphRequests = [];
 $.getJSON = (url, data) => {
  const deferred = $.Deferred();

@@ -52,6 +52,14 @@ if (!empty($request['mikrotik'])) {
 	$db->exec("INSERT INTO graph_templates_graph VALUES (201, 'MikroTik ether1 Bytes'), (202, 'MikroTik ether1 Packets')");
 }
 
+// A graph can plot more than one RRD. Keep each target's title and query together.
+if (!empty($request['multiple_sources'])) {
+	$db->exec("INSERT INTO data_local VALUES (300, 2, 1, 'uplink2')");
+	$db->exec("INSERT INTO data_template_data VALUES (300, 'Second uplink', '<path_rra>/second_uplink.rrd')");
+	$db->exec("INSERT INTO data_template_rrd VALUES (300, 300, 'traffic_in')");
+	$db->exec('INSERT INTO graph_templates_item VALUES (201, 300), (201, 300)');
+}
+
 /**
  * Read a fixture request value.
  *
