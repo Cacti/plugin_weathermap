@@ -47,6 +47,43 @@ it('resolves offsets against an anchor without rewriting their configured values
 	'polar north' => [true, '0', '010', [40.0, 40.5]],
 ]);
 
+it('keeps a polar position inherited from an included template across an editor save', function (): void {
+	require_once dirname(__DIR__, 2) . '/setup.php';
+	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
+
+	$dir = sys_get_temp_dir() . '/wm-inherited-position-' . bin2hex(random_bytes(6));
+	mkdir($dir, 0700);
+	$file = $dir . '/map.conf';
+	$template = $dir . '/template.conf';
+	$cwd = getcwd();
+
+	try {
+		chdir(dirname(__DIR__, 2));
+		file_put_contents($template, "NODE anchor\n POSITION 40 50\nNODE proto\n POSITION anchor 30r10\n");
+		file_put_contents($file, "INCLUDE $template\nNODE child\n TEMPLATE proto\n");
+		$map = new WeatherMap();
+		expect($map->ReadConfig($file))->toBeTrue();
+		$child = $map->nodes['child'];
+		$before = [$child->x, $child->y];
+		expect($child->y)->toEqualWithDelta(50 - 10 * cos(deg2rad(30)), 0.000001);
+
+		expect($map->WriteConfig($file))->toBeTrue();
+		expect(file_get_contents($file))->toMatch('/^NODE child\R[ \t]+TEMPLATE proto\R\s*(?=^\S|\z)/m');
+		$reloaded = new WeatherMap();
+		expect($reloaded->ReadConfig($file))->toBeTrue();
+		$child = $reloaded->nodes['child'];
+		expect([$child->x, $child->y])->toBe($before);
+	} finally {
+		chdir($cwd);
+		foreach (glob($dir . '/{*,.*}', GLOB_BRACE) as $path) {
+			if (is_file($path)) {
+				unlink($path);
+			}
+		}
+		rmdir($dir);
+	}
+});
+
 it('preserves node positions and hotspots across an editor move and reload', function (): void {
 	require_once dirname(__DIR__, 2) . '/setup.php';
 	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
@@ -70,6 +107,11 @@ NODE prototype
  POSITION 0 +020
 NODE inherited
  TEMPLATE prototype
+NODE fixed
+ POSITION 35 60
+NODE coincident
+ TEMPLATE fixed
+ POSITION anchor -005 +010
 NODE radial
  POSITION offset 30r10
 NODE offset
@@ -112,6 +154,10 @@ CONF
 		expect($reloaded->ReadConfig($file))->toBeTrue();
 		$offset = $reloaded->nodes['offset'];
 		expect([$offset->x, $offset->y])->toBe([75, 80]);
+		$coincident = $reloaded->nodes['coincident'];
+		expect([$coincident->relative_to, $coincident->original_x, $coincident->original_y])
+			->toBe(['anchor', '-005', '+010']);
+		expect([$coincident->x, $coincident->y])->toBe([75, 80]);
 		expect($reloaded->nodes['radial']->y)->toEqualWithDelta(80 - 10 * cos(deg2rad(30)), 0.000001);
 
 		$reloaded->rrdtool = PHP_BINARY;

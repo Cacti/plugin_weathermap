@@ -6,7 +6,8 @@ Map item positions (unreleased): `WeatherMapItem` declares native PHP types for
 Extensions that redeclare any of these public properties must match the parent
 type or inherit the property. The map reader resolves anchors in dependency
 order and each node applies its Cartesian or polar offset. Existing map files
-keep their `POSITION` syntax.
+keep their `POSITION` syntax. Saving a node preserves its anchor when it
+happens to share coordinates with a differently anchored or absolute template.
 
 Issue #373 (unreleased): Offer MikroTik plugin interface graphs (RxBytes/TxBytes) in the link traffic interface and data source pickers, writing TARGETs that name those data sources for both the RRD and DSStats readers. Interfaces whose data query has no speed borrow ifSpeed/ifHighSpeed from the device's SNMP interface data query by name. The traffic interface picker now lists only graphs of each interface data query's traffic data sources.
 

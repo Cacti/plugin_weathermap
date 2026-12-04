@@ -937,6 +937,16 @@ class WeatherMapNode extends WeatherMapItem {
 		}
 	}
 
+	private function configuredPosition(): string {
+		if ($this->relative_to == '') {
+			return $this->x . ' ' . $this->y;
+		}
+
+		$separator = $this->polar ? 'r' : ' ';
+
+		return $this->relative_to . ' ' . $this->original_x . $separator . $this->original_y;
+	}
+
 	/**
 	 * @return mixed
 	 */
@@ -1088,21 +1098,11 @@ class WeatherMapNode extends WeatherMapItem {
 				$output .= TAB . 'LABELOFFSET ' . $val . EOL;
 			}
 
-			// $comparison=($this->name == 'DEFAULT' ? $this->inherit_fieldlist['x'] : $defdef->x) . " " .
-			//			($this->name == 'DEFAULT' ? $this->inherit_fieldlist['y'] : $defdef->y);
-			$val        = $this->x . ' ' . $this->y;
-			$comparison = $dd->x . ' ' . $dd->y;
-
-			if ($val != $comparison) {
-				if ($this->relative_to == '') {
-					$output .= TAB . 'POSITION ' . $val . EOL;
-				} else {
-					if ($this->polar) {
-						$output .= TAB . 'POSITION ' . $this->relative_to . ' ' . $this->original_x . 'r' . $this->original_y . EOL;
-					} else {
-						$output .= TAB . 'POSITION ' . $this->relative_to . ' ' . $this->original_x . ' ' . $this->original_y . EOL;
-					}
-				}
+			$position = $this->x . ' ' . $this->y;
+			$templatePosition = $dd->x . ' ' . $dd->y;
+			// A different anchor can put both nodes on the same pixel until the anchor moves.
+			if ($position != $templatePosition || ($this->relative_to ?? '') !== ($dd->relative_to ?? '')) {
+				$output .= TAB . 'POSITION ' . $this->configuredPosition() . EOL;
 			}
 
 			if ($this->max_bandwidth_in != $dd->max_bandwidth_in || $this->max_bandwidth_out != $dd->max_bandwidth_out || $this->name == 'DEFAULT') {
