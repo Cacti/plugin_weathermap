@@ -19,6 +19,11 @@ installation guidance and source-checked behavior.
 CI fix (unreleased): Model the existing debug column in the thumbnail-default
 test so its healthy-installation assertion does not trigger a schema repair.
 
+Issue #382 (unreleased): `WMLineSegment` now types its two endpoints and direction
+vector. `WMVector` types its components and geometry methods. Numeric-string
+components retain their original spelling. Extensions that redeclare these
+properties or override the methods must use compatible PHP declarations.
+
 ## Background
 
 This version of Weathermap is a fork of the original work by Howard Jones, and brings his 0.98x version
