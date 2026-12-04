@@ -1,6 +1,7 @@
 # CHANGELOG.md
 
-Node positions (unreleased): `WeatherMapNode` now declares native PHP types for
+Map item positions (unreleased): `WeatherMapItem` declares native PHP types for
+`x` and `y`, inherited by nodes and links. `WeatherMapNode` also types
 `original_x`, `original_y`, `relative_to`, `relative_resolved`, and `polar`.
 Extensions that redeclare any of these public properties must match the parent
 type or inherit the property. Existing map files keep their `POSITION` syntax.

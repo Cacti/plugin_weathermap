@@ -58,10 +58,9 @@ class WeatherMapItem extends WeatherMapBase {
 	var $notestext;
 	/** @var mixed */
 	var $targets;
-	/** @var mixed */
-	var $x;
-	/** @var mixed */
-	var $y;
+	// POSITION tokens keep their spelling until the coordinates are resolved.
+	public int|float|string|null $x = null;
+	public int|float|string|null $y = null;
 
 	/** @var mixed */
 	var $owner;

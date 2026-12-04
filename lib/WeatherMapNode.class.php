@@ -48,10 +48,6 @@ class WeatherMapNode extends WeatherMapItem {
 	var $owner;
 	/** @var mixed */
 	var $id;
-	/** @var mixed */
-	var $x;
-	/** @var mixed */
-	var $y;
 	// Keep configured offsets verbatim (including signs and leading zeros) for WriteConfig().
 	public int|float|string|null $original_x = null;
 	public int|float|string|null $original_y = null;

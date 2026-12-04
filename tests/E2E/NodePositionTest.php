@@ -11,7 +11,17 @@ it('rejects an array assigned to a scalar node position field', function (string
 	expect(function () use ($node, $field) {
 		$node->$field = [];
 	})->toThrow(TypeError::class);
-})->with(['original_x', 'original_y', 'relative_to', 'relative_resolved', 'polar']);
+})->with(['x', 'y', 'original_x', 'original_y', 'relative_to', 'relative_resolved', 'polar']);
+
+it('keeps an unset link coordinate nullable and rejects an array', function (string $field): void {
+	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
+
+	$link = new WeatherMapLink();
+	expect($link->$field)->toBeNull();
+	expect(function () use ($link, $field) {
+		$link->$field = [];
+	})->toThrow(TypeError::class);
+})->with(['x', 'y']);
 
 it('preserves node positions and hotspots across an editor move and reload', function (): void {
 	require_once dirname(__DIR__, 2) . '/setup.php';
@@ -33,7 +43,7 @@ HEIGHT 160
 NODE anchor
  POSITION 40 50
 NODE prototype
- POSITION 0 20
+ POSITION 0 +020
 NODE inherited
  TEMPLATE prototype
 NODE offset
@@ -52,13 +62,14 @@ CONF
 			->toBe([null, null, null, null, false]);
 		expect($map->ReadConfig($file))->toBeTrue();
 		$default = $map->nodes['DEFAULT'];
+		expect([$default->x, $default->y])->toBe([null, null]);
 		expect([$default->original_x, $default->original_y, $default->relative_to, $default->relative_resolved, $default->polar])
 			->toBe([0, 0, '', false, false]);
 		$offset = $map->nodes['offset'];
 		expect([$offset->original_x, $offset->original_y])->toBe(['-005', '+010']);
 		expect([$offset->x, $offset->y])->toBe([35, 60]);
 		expect($offset->relative_resolved)->toBeTrue();
-		expect($map->nodes['inherited']->x)->toBe('0');
+		expect([$map->nodes['inherited']->x, $map->nodes['inherited']->y])->toBe(['0', '+020']);
 		expect($map->nodes['radial']->polar)->toBeTrue();
 		expect($map->nodes['radial']->y)->toEqualWithDelta(60 - 10 * cos(deg2rad(30)), 0.000001);
 
@@ -72,7 +83,7 @@ CONF
 
 		$saved = file_get_contents($file);
 		expect($saved)->toMatch('/NODE inherited\s+TEMPLATE prototype\s*(?:\n\s*NODE |$)/');
-		expect($saved)->toContain('POSITION anchor -005 +010', 'POSITION offset 30r10');
+		expect($saved)->toContain('POSITION 0 +020', 'POSITION anchor -005 +010', 'POSITION offset 30r10');
 		$reloaded = new WeatherMap();
 		expect($reloaded->ReadConfig($file))->toBeTrue();
 		$offset = $reloaded->nodes['offset'];
