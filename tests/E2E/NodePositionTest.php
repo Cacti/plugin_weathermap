@@ -1,0 +1,104 @@
+<?php
+/*
+ * Copyright (C) 2004-2026 The Cacti Group.
+ * Licensed under the GNU General Public License, version 2 or later.
+ */
+
+it('rejects an array assigned to a scalar node position field', function (string $field): void {
+	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
+
+	$node = new WeatherMapNode();
+	expect(function () use ($node, $field) {
+		$node->$field = [];
+	})->toThrow(TypeError::class);
+})->with(['original_x', 'original_y', 'relative_to', 'relative_resolved', 'polar']);
+
+it('preserves node positions and hotspots across an editor move and reload', function (): void {
+	require_once dirname(__DIR__, 2) . '/setup.php';
+	require_once dirname(__DIR__, 2) . '/lib/WeatherMap.class.php';
+	require_once dirname(__DIR__, 2) . '/lib/editor.inc.php';
+	require_once dirname(__DIR__, 2) . '/lib/editor.actions.php';
+
+	$cwd = getcwd();
+	$request = $GLOBALS['__test_nfilter_request'] ?? null;
+	$dir = sys_get_temp_dir() . '/wm-position-' . bin2hex(random_bytes(6));
+	mkdir($dir, 0700);
+	$file = $dir . '/map.conf';
+
+	try {
+		chdir(dirname(__DIR__, 2));
+		file_put_contents($file, <<<'CONF'
+WIDTH 200
+HEIGHT 160
+NODE anchor
+ POSITION 40 50
+NODE prototype
+ POSITION 0 20
+NODE inherited
+ TEMPLATE prototype
+NODE offset
+ POSITION anchor -005 +010
+ ICON 10 10 box
+ INFOURL https://example.invalid/offset
+NODE radial
+ POSITION offset 30r10
+
+CONF
+		);
+
+		$map = new WeatherMap();
+		$fresh = new WeatherMapNode();
+		expect([$fresh->original_x, $fresh->original_y, $fresh->relative_to, $fresh->relative_resolved, $fresh->polar])
+			->toBe([null, null, null, null, false]);
+		expect($map->ReadConfig($file))->toBeTrue();
+		$default = $map->nodes['DEFAULT'];
+		expect([$default->original_x, $default->original_y, $default->relative_to, $default->relative_resolved, $default->polar])
+			->toBe([0, 0, '', false, false]);
+		$offset = $map->nodes['offset'];
+		expect([$offset->original_x, $offset->original_y])->toBe(['-005', '+010']);
+		expect([$offset->x, $offset->y])->toBe([35, 60]);
+		expect($offset->relative_resolved)->toBeTrue();
+		expect($map->nodes['inherited']->x)->toBe('0');
+		expect($map->nodes['radial']->polar)->toBeTrue();
+		expect($map->nodes['radial']->y)->toEqualWithDelta(60 - 10 * cos(deg2rad(30)), 0.000001);
+
+		$GLOBALS['__test_nfilter_request'] = [
+			'config_revision' => WeathermapConfig\snapshotRevision($map->config_revision, $map->config_dependencies, $map->config_root_identity),
+			'node_name' => 'anchor',
+			'x' => '80',
+			'y' => '70',
+		];
+		moveNode($file, 0);
+
+		$saved = file_get_contents($file);
+		expect($saved)->toMatch('/NODE inherited\s+TEMPLATE prototype\s*(?:\n\s*NODE |$)/');
+		expect($saved)->toContain('POSITION anchor -005 +010', 'POSITION offset 30r10');
+		$reloaded = new WeatherMap();
+		expect($reloaded->ReadConfig($file))->toBeTrue();
+		$offset = $reloaded->nodes['offset'];
+		expect([$offset->x, $offset->y])->toBe([75, 80]);
+		expect($reloaded->nodes['radial']->y)->toEqualWithDelta(80 - 10 * cos(deg2rad(30)), 0.000001);
+
+		$reloaded->rrdtool = PHP_BINARY;
+		$reloaded->ReadData();
+		$reloaded->DrawMap($dir . '/map.png');
+		$document = new DOMDocument();
+		$document->loadHTML($reloaded->MakeHTML(), LIBXML_NOERROR | LIBXML_NOWARNING);
+		$areas = (new DOMXPath($document))->query('//area[@href="https://example.invalid/offset"]');
+		expect($areas->length)->toBe(1);
+		expect($areas->item(0)->getAttribute('coords'))->toBe('70,75,80,85');
+	} finally {
+		chdir($cwd);
+		if ($request === null) {
+			unset($GLOBALS['__test_nfilter_request']);
+		} else {
+			$GLOBALS['__test_nfilter_request'] = $request;
+		}
+		foreach (glob($dir . '/{*,.*}', GLOB_BRACE) as $path) {
+			if (is_file($path)) {
+				unlink($path);
+			}
+		}
+		rmdir($dir);
+	}
+});

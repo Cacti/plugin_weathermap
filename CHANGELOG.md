@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+Node positions (unreleased): `WeatherMapNode` now declares native PHP types for
+`original_x`, `original_y`, `relative_to`, `relative_resolved`, and `polar`.
+Extensions that redeclare any of these public properties must match the parent
+type or inherit the property. Existing map files keep their `POSITION` syntax.
+
 Issue #373 (unreleased): Offer MikroTik plugin interface graphs (RxBytes/TxBytes) in the link traffic interface and data source pickers, writing TARGETs that name those data sources for both the RRD and DSStats readers. Interfaces whose data query has no speed borrow ifSpeed/ifHighSpeed from the device's SNMP interface data query by name. The traffic interface picker now lists only graphs of each interface data query's traffic data sources.
 
 CI update (unreleased): Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.

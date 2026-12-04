@@ -52,12 +52,10 @@ class WeatherMapNode extends WeatherMapItem {
 	var $x;
 	/** @var mixed */
 	var $y;
-	/** @var mixed */
-	var $original_x;
-	/** @var mixed */
-	var $original_y;
-	/** @var mixed */
-	var $relative_resolved;
+	// Keep configured offsets verbatim (including signs and leading zeros) for WriteConfig().
+	public int|float|string|null $original_x = null;
+	public int|float|string|null $original_y = null;
+	public ?bool $relative_resolved = null;
 	/** @var mixed */
 	var $width;
 	/** @var mixed */
@@ -165,15 +163,13 @@ class WeatherMapNode extends WeatherMapItem {
 	var $centre_x;
 	/** @var mixed */
 	var $centre_y;
-	/** @var mixed */
-	var $relative_to;
+	public ?string $relative_to = null;
 	/** @var mixed */
 	var $zorder;
 	var $render_note_hidpi = false;
 	/** @var mixed */
 	var $template;
-	/** @var mixed */
-	var $polar;
+	public bool $polar = false;
 	/** @var array */
 	var $boundingboxes = [];
 
@@ -242,7 +238,6 @@ class WeatherMapNode extends WeatherMapItem {
 		$this->height   = 0;
 		$this->centre_x = 0;
 		$this->centre_y = 0;
-		$this->polar    = false;
 		$this->image    = null;
 	}
 
