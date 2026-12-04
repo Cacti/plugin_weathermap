@@ -193,7 +193,7 @@ function display_datasources() {
 		$sql_params = array_merge($sql_params, $ids);
 	}
 
-	$graphs = db_fetch_assoc_prepared("SELECT gti.local_graph_id AS id, dtd.name_cache AS title, MAX(hsc.field_value) AS interface_description, dtd.data_source_path AS path, MAX(sq.hash) AS query_hash, COUNT(*) AS items
+	$graphs = db_fetch_assoc_prepared("SELECT gti.local_graph_id AS id, dtd.name_cache AS title, MAX(hsc.field_value) AS interface_description, dtd.data_source_path AS path, sq.hash AS query_hash, COUNT(*) AS items
 		FROM data_template_data AS dtd
 		INNER JOIN data_local AS dl
 		ON dl.id = dtd.local_data_id
@@ -207,8 +207,8 @@ function display_datasources() {
 		ON hsc.host_id = dl.host_id AND hsc.snmp_query_id = dl.snmp_query_id
 		AND hsc.snmp_index = dl.snmp_index AND hsc.field_name = 'ifAlias'
 		$sql_where
-		GROUP BY gti.local_graph_id
-		ORDER BY name_cache, gti.local_graph_id
+		GROUP BY gti.local_graph_id, dtd.name_cache, dtd.data_source_path, sq.hash
+		ORDER BY dtd.name_cache, gti.local_graph_id, dtd.data_source_path, sq.hash
 		LIMIT " . ($limit + 1) . " OFFSET $offset", $sql_params);
 
 	$has_more = cacti_sizeof($graphs) > $limit;
