@@ -548,27 +548,48 @@ var wmInterfaceSummaries = {};
 var wmInterfaceLookupGeneration = 0;
 
 /**
- * Fetch data sources for a batch of graph ids, caching the request per map
- * until it fails.
+ * Fetch every result page for a batch of graph ids, caching the complete
+ * request per map until it fails. One graph can have several sources.
  *
  * @param {string[]} graphIds Local graph ids.
- * @returns {jQuery.jqXHR} Shared request.
+ * @returns {jQuery.Promise} Shared request resolving with {items}.
  */
 function wmGetInterfaceSummary(graphIds) {
-	var key = $('#mapname').val() + ':' + graphIds.join(',');
+	var mapname = $('#mapname').val();
+	var key = mapname + ':' + graphIds.join(',');
 	if (!wmInterfaceSummaries[key]) {
-		wmInterfaceSummaries[key] = $.getJSON(window.location.pathname, {
-			action: 'datasources',
-			term: '',
-			mapname: $('#mapname').val(),
-			target: 'link_target_picker',
-			graph_template_id: -1,
-			paged: 1,
-			graph_ids: graphIds.join(',')
-		});
-		wmInterfaceSummaries[key].fail(function () {
+		var result = $.Deferred();
+		var items = [];
+		wmInterfaceSummaries[key] = result.promise();
+		result.fail(function () {
 			delete wmInterfaceSummaries[key];
 		});
+		function page(offset) {
+			$.getJSON(window.location.pathname, {
+				action: 'datasources',
+				term: '',
+				mapname: mapname,
+				target: 'link_target_picker',
+				graph_template_id: -1,
+				paged: 1,
+				graph_ids: graphIds.join(','),
+				offset: offset
+			}).done(function (data) {
+				items = items.concat(data.items);
+				if (data.next_offset != null) {
+					// Reject a non-advancing cursor rather than repeat requests forever.
+					if (!Number.isInteger(data.next_offset) || data.next_offset <= offset) {
+						result.reject();
+						return;
+					}
+					page(data.next_offset);
+				} else {
+					result.resolve({items: items});
+				}
+			}).fail(function () { result.reject(); });
+		}
+		page(0);
+		return result.promise();
 	}
 	return wmInterfaceSummaries[key];
 }
