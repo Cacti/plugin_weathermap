@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+Issue #389 (unreleased): `check.php` shows the loaded php.ini path under a web
+server and no longer logs an undefined array key on each visit. The parsed
+`phpinfo()` keys and values are trimmed.
+
 Editor node moves (unreleased): Moving a relatively positioned node keeps its
 anchor after saving and reloading the map. Cartesian offsets are rounded to
 whole pixels. Polar moves use the nearest integer bearing and radius, and
