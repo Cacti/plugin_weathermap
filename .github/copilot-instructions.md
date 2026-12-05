@@ -119,7 +119,7 @@ api_plugin_register_hook('weathermap', 'poller_output', 'weathermap_poller_outpu
 api_plugin_register_hook('weathermap', 'poller_bottom', 'weathermap_poller_bottom', 'setup.php');
 
 api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin.php', 'View Weathermaps', 1);
-api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php', 'Manage Weathermap', 1);
+api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin-mgmt.php,check.php', 'Manage Weathermap', 1);
 api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin-editor.php', 'Edit Weathermaps', 1);
 ```
 

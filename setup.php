@@ -270,17 +270,19 @@ function plugin_weathermap_upgrade() {
 			SET display = ? WHERE file = ?',
 			['Manage Weathermap', 'weathermap-cacti-plugin-mgmt.php']);
 
-		db_execute_prepared('UPDATE plugin_realms
-			SET file = ? WHERE file = ?',
-			['weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php', 'weathermap-cacti-plugin-mgmt.php']);
-
 		/* Add check.php to the Manage Weathermap realm on existing installs so
-		 * include/auth.php authorizes the now-gated report.  Runs after the step
-		 * above, so a realm still holding the two-file value is widened once more.
-		 * Idempotent: the WHERE clause no longer matches once check.php is present. */
+		 * include/auth.php authorizes the now-gated report.  Group administration
+		 * is served by weathermap-cacti-plugin-mgmt.php, so the removed
+		 * weathermap-cacti-plugin-mgmt-groups.php is dropped from a realm that
+		 * still lists it and is never added again.
+		 * Idempotent: the WHERE clause no longer matches once the realm is current. */
 		db_execute_prepared('UPDATE plugin_realms
 			SET file = ? WHERE file = ?',
-			['weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php']);
+			['weathermap-cacti-plugin-mgmt.php,check.php', 'weathermap-cacti-plugin-mgmt.php']);
+
+		db_execute_prepared('UPDATE plugin_realms
+			SET file = ? WHERE file IN (?, ?)',
+			['weathermap-cacti-plugin-mgmt.php,check.php', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php']);
 
 		// update the plugin information
 		$info = plugin_weathermap_version();
@@ -642,9 +644,20 @@ function weathermap_config_arrays() {
 		];
 	}
 
+	/* Cacti selects a menu entry that names no id or action on every request to
+	 * its page.  On the group administration page the Groups entry owns the
+	 * selection, so the Weathermaps entry then names the map list explicitly:
+	 * it is selected only when the request asks for that action. */
+	$wm_page    = 'plugins/weathermap/weathermap-cacti-plugin-mgmt.php';
+	$wm_request = parse_url(isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '');
+	$wm_query   = [];
+	parse_str(isset($wm_request['query']) ? $wm_request['query'] : '', $wm_query);
+	$wm_groups  = isset($wm_request['path']) && basename($wm_request['path']) == basename($wm_page)
+		&& isset($wm_query['action']) && $wm_query['action'] === 'groupadmin';
+
 	$wm_menu = [
-		'plugins/weathermap/weathermap-cacti-plugin-mgmt.php'                   => __('Weathermaps', 'weathermap'),
-		'plugins/weathermap/weathermap-cacti-plugin-mgmt.php?action=groupadmin' => __('Weathermap Groups', 'weathermap')
+		$wm_page . ($wm_groups ? '?action=list' : '') => __('Weathermaps', 'weathermap'),
+		$wm_page . '?action=groupadmin'                => __('Weathermap Groups', 'weathermap')
 	];
 
 	$menu[__('Management')]['plugins/weathermap/weathermap-cacti-plugin-mgmt.php'] = $wm_menu;
