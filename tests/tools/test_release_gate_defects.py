@@ -159,10 +159,10 @@ class CactiPinTest(unittest.TestCase):
         self.git(repo, "commit", "--quiet", "-am", "later")
         return repo, pinned, self.git(repo, "rev-parse", "HEAD")
 
-    def cacti_tree(self, base: Path, repo: Path, commit: str) -> subprocess.CompletedProcess:
+    def cacti_tree(self, base: Path, repo: Path, commit: str, cache: Path | None = None) -> subprocess.CompletedProcess:
         env = {
             **os.environ,
-            "WEATHERMAP_GATE_CACHE": str(base / "cache"),
+            "WEATHERMAP_GATE_CACHE": str(cache or base / "cache"),
             "WEATHERMAP_GATE_CACTI_REPO": repo.as_uri(),
             "WEATHERMAP_GATE_CACTI_COMMIT": commit,
         }
@@ -196,6 +196,27 @@ class CactiPinTest(unittest.TestCase):
             self.assertEqual(0, done.returncode, done.stderr)
             self.assertEqual(pinned, self.git(Path(done.stdout.strip()), "rev-parse", "HEAD"))
             self.assertIn(pinned, done.stderr)
+
+    def test_a_cache_inside_the_plugin_checkout_leaves_that_checkout_alone(self) -> None:
+        # The gate's cache lives under tests/harness of the plugin's own git checkout, as in CI.
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo, pinned, _ = self.source_repo(base)
+            plugin = base / "plugin"
+            plugin.mkdir()
+            self.git(plugin, "init", "--quiet", "-b", "develop")
+            (plugin / "keep.txt").write_text("plugin file\n", encoding="utf-8")
+            self.git(plugin, "add", ".")
+            self.git(plugin, "commit", "--quiet", "-m", "plugin")
+            head = self.git(plugin, "rev-parse", "HEAD")
+
+            done = self.cacti_tree(base, repo, pinned, cache=plugin / "tests/harness/cache")
+
+            self.assertEqual(0, done.returncode, done.stderr)
+            self.assertEqual(head, self.git(plugin, "rev-parse", "HEAD"))
+            self.assertTrue((plugin / "keep.txt").is_file())
+            self.assertEqual(pinned, self.git(Path(done.stdout.strip()), "rev-parse", "HEAD"))
+            self.assertEqual(Path(done.stdout.strip()).resolve(), (plugin / "tests/harness/cache/cacti").resolve())
 
     def test_the_shipped_pin_is_a_full_commit_hash(self) -> None:
         pin = (HARNESS / "cacti-commit").read_text(encoding="utf-8").strip()

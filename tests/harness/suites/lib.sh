@@ -72,10 +72,12 @@ cacti_tree() {
 	fi
 	[[ "$CACTI_COMMIT" =~ ^[0-9a-f]{40}$ ]] || die "the pinned Cacti commit is not a full commit hash: $CACTI_COMMIT"
 	local dir="$CACHE/cacti"
-	if [[ "$(git -C "$dir" rev-parse HEAD 2>/dev/null || true)" != "$CACTI_COMMIT" ]]; then
+	# The cache sits inside the plugin's own checkout, so ask for this directory's own
+	# repository (.git), not whichever one git finds above it.
+	if [[ ! -e "$dir/.git" || "$(git -C "$dir" rev-parse HEAD 2>/dev/null || true)" != "$CACTI_COMMIT" ]]; then
 		say "fetching Cacti $CACTI_REF at $CACTI_COMMIT"
 		mkdir -p "$dir"
-		git -C "$dir" rev-parse --git-dir >/dev/null 2>&1 || git -C "$dir" init --quiet || die "could not create $dir"
+		[[ -e "$dir/.git" ]] || git -C "$dir" init --quiet || die "could not create $dir"
 		git -C "$dir" fetch --quiet --depth 1 "$CACTI_REPO" "$CACTI_COMMIT" \
 			&& git -C "$dir" checkout --quiet --detach FETCH_HEAD \
 			|| die "could not fetch Cacti $CACTI_COMMIT from $CACTI_REPO"
