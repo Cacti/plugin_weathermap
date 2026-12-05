@@ -63,7 +63,7 @@ function wm_note_font_id($map, $id) {
 	if (!isset($map->fonts[$id])) return 3;
 	$font = $map->fonts[$id];
 	if ($font->type === 'truetype') {
-		$file = wm_font_file($font->file);
+		$file = wm_font_file($font->file, $map->configfile);
 		if (!is_readable($file) || !function_exists('imagettfbbox') || !function_exists('imagettftext')) return 3;
 		$signature = @file_get_contents($file, false, null, 0, 4);
 		if (!in_array($signature, ["\x00\x01\x00\x00", 'OTTO', 'ttcf', 'true', 'typ1'], true)) return 3;
@@ -159,7 +159,7 @@ function wm_note_display_image($map, $notes, $image = null) {
 			$offset = $align === 'right' ? $width - $lineWidth : ($align === 'centre' ? ($width - $lineWidth) / 2 : 0);
 			$x = $originX + round($node->centre_x - $width / 2 + $offset);
 			$y = $originY + round($lineY);
-			wimagettftext($image, $font->size * 2, 0, $x * 2, $y * 2, $colour, wm_font_file($font->file), $line);
+			wimagettftext($image, $font->size * 2, 0, $x * 2, $y * 2, $colour, wm_font_file($font->file, $map->configfile), $line);
 			$lineY += $height;
 		}
 	}

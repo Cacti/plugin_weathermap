@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+Issue #388 (unreleased): Relative TrueType font paths in FONTDEFINE, such as
+`./Vera.ttf`, resolve to an absolute path when the file exists relative to the
+working directory, the plugin directory or the map's configuration directory,
+so they open with the GD bundled in PHP 8.5 and later.
+
 Editor node moves (unreleased): Moving a relatively positioned node keeps its
 anchor after saving and reloading the map. Cartesian offsets are rounded to
 whole pixels. Polar moves use the nearest integer bearing and radius, and

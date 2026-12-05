@@ -2014,18 +2014,46 @@ function nice_scalar($number, $kilo = 1000, $decimals = 1) {
 // ***********************************************
 
 /**
- * Resolve a bundled TrueType font independently of the process working directory.
+ * Resolve a TrueType font to a path GD can open regardless of the working directory.
  *
- * @param string $file The portable FONTDEFINE filename.
+ * GD in PHP 8.5 and later no longer opens a relative font path such as Vera.ttf
+ * or ./Vera.ttf by itself, so a relative path that exists relative to the
+ * working directory, the plugin directory or the map's configuration directory
+ * is returned as an absolute path.
  *
- * @return string The runtime font filename; custom paths are unchanged.
+ * @param string $file       The FONTDEFINE filename.
+ * @param string $configfile The map's configuration file, when known.
+ *
+ * @return string The runtime font filename; absolute and unresolvable paths are unchanged.
  */
-function wm_font_file($file) {
+function wm_font_file($file, $configfile = '') {
 	if (preg_match('~^docs/example/Vera[A-Za-z]*\.ttf$~D', $file)) {
 		$bundled = dirname(__DIR__) . '/' . $file;
 
 		if (is_readable($bundled)) {
 			return $bundled;
+		}
+	}
+
+	if ($file === '' || preg_match('~^(?:/|[A-Za-z]:[\\/]|\\\\)~', $file)) {
+		return $file;
+	}
+
+	$bases = ['', dirname(__DIR__) . '/'];
+
+	if ($configfile !== '' && is_file($configfile)) {
+		$bases[] = dirname($configfile) . '/';
+	}
+
+	foreach ($bases as $base) {
+		$path = $base . $file;
+
+		if (is_file($path) && is_readable($path)) {
+			$real = realpath($path);
+
+			if ($real !== false) {
+				return $real;
+			}
 		}
 	}
 
