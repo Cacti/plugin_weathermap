@@ -123,11 +123,12 @@ describe('release tooling', function (): void {
 		shell_exec($git . 'init -q 2>&1 && ' . $git . 'add . 2>&1 && ' . $git . 'commit -q -m x 2>&1');
 		$names = preg_split('/\R/', trim((string) shell_exec($git . 'archive --format=tar HEAD 2>/dev/null | tar -t 2>/dev/null')));
 
-		foreach (['.gitattributes', '.gitignore', 'setup.php', '.git'] as $file) {
-			@unlink($tmp . '/' . $file);
+		$entries = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tmp, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+
+		foreach ($entries as $entry) {
+			$entry->isDir() && !$entry->isLink() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
 		}
-		shell_exec('rm -rf -- ' . escapeshellarg($tmp . '/.git'));
-		@rmdir($tmp);
+		rmdir($tmp);
 
 		expect($names)->toContain('setup.php');
 		expect($names)->not->toContain('.gitattributes');
