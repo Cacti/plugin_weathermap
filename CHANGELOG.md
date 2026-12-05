@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+Issue #390 (unreleased): Remove the stray placeholder from the "1 User"
+translations in it-IT, lv-LV, tr-TR, vi-VN, zh-CN and zh-TW, which Cacti filled
+with the text domain. The "%d Minute" poller interval translations in el-GR,
+sv-SE and tr-TR use `%d` again, with the word for minute. A unit test now
+compares the printf placeholders of every translation with its source string.
+
 Editor node moves (unreleased): Moving a relatively positioned node keeps its
 anchor after saving and reloading the map. Cartesian offsets are rounded to
 whole pixels. Polar moves use the nearest integer bearing and radius, and

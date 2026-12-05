@@ -1246,7 +1246,7 @@ msgstr "%s lietotāji"
 
 #: weathermap-cacti-plugin-mgmt.php:1071
 msgid "1 User"
-msgstr "%d lietotājs"
+msgstr "1 lietotājs"
 
 #: weathermap-cacti-plugin-mgmt.php:1089
 msgid "No Weathermaps Found"

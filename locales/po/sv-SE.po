@@ -338,7 +338,7 @@ msgstr "%d sekunder"
 #: setup.php:266
 #, php-format
 msgid "%d Minute"
-msgstr "% d månad"
+msgstr "%d minut"
 
 #: setup.php:267 setup.php:268
 #, php-format
