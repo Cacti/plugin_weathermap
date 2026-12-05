@@ -1227,7 +1227,7 @@ msgstr "%s Utenti"
 
 #: weathermap-cacti-plugin-mgmt.php:1071
 msgid "1 User"
-msgstr "%s Unenti"
+msgstr "1 Utente"
 
 #: weathermap-cacti-plugin-mgmt.php:1089
 msgid "No Weathermaps Found"

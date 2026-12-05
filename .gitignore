@@ -24,3 +24,8 @@ locales/po/*.po
 # Infection output
 infection.log
 infection-summary.log
+
+# Release gate downloads and per-run results
+/tests/harness/cache/
+/tests/harness/results/
+__pycache__/
