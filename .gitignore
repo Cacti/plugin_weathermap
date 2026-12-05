@@ -21,6 +21,10 @@ locales/po/*.po
 # Browser test dependencies installed by `npm ci` in tests/Browser
 /tests/Browser/node_modules/
 
+# Infection output
+infection.log
+infection-summary.log
+
 # Release gate downloads and per-run results
 /tests/harness/cache/
 /tests/harness/results/

@@ -1,2 +1,13 @@
 # Normalize all text files to LF line endings, regardless of platform.
 * text=auto eol=lf
+
+# Development files a release must not ship: git archive and GitHub's source
+# tarballs leave these out, so tests/ PHP does not land in the web root.
+/.github export-ignore
+/tests export-ignore
+/phpunit.xml export-ignore
+/infection.json export-ignore
+/BACKLOG.md export-ignore
+/SECURITY-AUDIT.md export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
