@@ -101,9 +101,37 @@ describe('release tooling', function (): void {
 	it('export-ignores the development files a release must not ship', function () use ($root): void {
 		$ignored = release_export_ignored($root);
 
-		foreach (['.github', 'tests', 'phpunit.xml', 'infection.json', 'BACKLOG.md', 'SECURITY-AUDIT.md'] as $name) {
+		foreach (['.github', 'tests', 'phpunit.xml', 'infection.json', 'BACKLOG.md', 'SECURITY-AUDIT.md', '.gitattributes', '.gitignore'] as $name) {
 			expect($ignored)->toContain($name);
 		}
+	});
+
+	it('leaves the repository metadata files out of git archive', function () use ($root): void {
+		if (trim((string) @shell_exec('git --version 2>/dev/null')) === '') {
+			$this->markTestSkipped('git is not available.');
+		}
+
+		// A scratch repository holding this tree's own rules, so the check does not depend on how the tree was checked out.
+		$tmp = sys_get_temp_dir() . '/wm-archive-' . bin2hex(random_bytes(5));
+		mkdir($tmp, 0700);
+		$git = 'git -C ' . escapeshellarg($tmp) . ' -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false ';
+
+		foreach (['.gitattributes', '.gitignore'] as $file) {
+			copy($root . '/' . $file, $tmp . '/' . $file);
+		}
+		file_put_contents($tmp . '/setup.php', "<?php\n");
+		shell_exec($git . 'init -q 2>&1 && ' . $git . 'add . 2>&1 && ' . $git . 'commit -q -m x 2>&1');
+		$names = preg_split('/\R/', trim((string) shell_exec($git . 'archive --format=tar HEAD 2>/dev/null | tar -t 2>/dev/null')));
+
+		foreach (['.gitattributes', '.gitignore', 'setup.php', '.git'] as $file) {
+			@unlink($tmp . '/' . $file);
+		}
+		shell_exec('rm -rf -- ' . escapeshellarg($tmp . '/.git'));
+		@rmdir($tmp);
+
+		expect($names)->toContain('setup.php');
+		expect($names)->not->toContain('.gitattributes');
+		expect($names)->not->toContain('.gitignore');
 	});
 
 	it('keeps everything a release archive holds in the manifest and nothing it leaves out', function () use ($root): void {

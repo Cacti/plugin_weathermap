@@ -9,3 +9,5 @@
 /infection.json export-ignore
 /BACKLOG.md export-ignore
 /SECURITY-AUDIT.md export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
