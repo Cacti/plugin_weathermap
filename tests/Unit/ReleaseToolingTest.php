@@ -9,33 +9,70 @@
 
 require_once __DIR__ . '/../bootstrap-unit.php';
 
-/** The top-level names .gitattributes keeps out of `git archive` output. */
+/**
+ * The top-level names .gitattributes keeps out of `git archive` output.  A glob
+ * pattern cannot be evaluated here and could hide a required file, so it fails
+ * loudly instead of being skipped.
+ */
 function release_export_ignored(string $root): array {
 	$ignored = [];
 
 	foreach (file($root . '/.gitattributes', FILE_IGNORE_NEW_LINES) as $line) {
-		if (preg_match('#^/?([^\s/]+)/?\s+(?:.*\s)?export-ignore(?:\s|$)#', $line, $m)) {
-			$ignored[] = $m[1];
+		if (!preg_match('#^(\S+)\s+(?:.*\s)?export-ignore(?:\s|$)#', $line, $m)) {
+			continue;
+		}
+
+		if (preg_match('#[*?\[\\\\]#', $m[1])) {
+			throw new RuntimeException("Cannot evaluate the export-ignore pattern '{$m[1]}'");
+		}
+
+		$name = trim($m[1], '/');
+
+		if ($name !== '' && !str_contains($name, '/')) {
+			$ignored[] = $name;
 		}
 	}
 
 	return $ignored;
 }
 
-/** The top-level files and directories a release archive holds, by the repository's own rules. */
-function release_top_level(string $root, array $userData): array {
-	$ignored = release_export_ignored($root);
-	$shipped = [];
+/**
+ * The top-level names in the repository: tracked files when git can list them,
+ * otherwise null.  A working directory also holds untracked files such as
+ * Infection's logs, which are no part of a release.
+ */
+function release_tracked_top_level(string $root): ?array {
+	$out = [];
+	$cmd = 'git -C ' . escapeshellarg($root) . ' ls-files -z 2>/dev/null';
+	$raw = @shell_exec($cmd);
 
-	foreach (scandir($root) as $entry) {
-		if ($entry === '.' || $entry === '..' || str_starts_with($entry, '.git') || in_array($entry, $ignored, true) || in_array($entry, $userData, true)) {
-			continue;
-		}
-
-		$shipped[] = is_dir($root . '/' . $entry) ? $entry . '/' : $entry;
+	if (!is_string($raw) || $raw === '') {
+		return null;
 	}
 
-	return $shipped;
+	foreach (explode("\0", rtrim($raw, "\0")) as $path) {
+		$top = explode('/', $path)[0];
+		$out[$top] = is_dir($root . '/' . $top) ? $top . '/' : $top;
+	}
+
+	return array_values($out);
+}
+
+/** The top-level files and directories a release archive holds, by the repository's own rules. */
+function release_top_level(string $root, array $userData): ?array {
+	$tracked = release_tracked_top_level($root);
+
+	if ($tracked === null) {
+		return null;
+	}
+
+	$ignored = release_export_ignored($root);
+
+	return array_values(array_filter($tracked, static function (string $entry) use ($ignored, $userData): bool {
+		$name = rtrim($entry, '/');
+
+		return !str_starts_with($name, '.git') && !in_array($name, $ignored, true) && !in_array($name, $userData, true);
+	}));
 }
 
 describe('release tooling', function (): void {
@@ -75,10 +112,46 @@ describe('release tooling', function (): void {
 		$userData = array_map(static fn (string $path): string => explode('/', trim($path, '/'))[0], $manifest['whitelist']);
 		$expected = $manifest['expected'];
 		$shipped  = release_top_level($root, $userData);
+		$ignored  = release_export_ignored($root);
+
+		// Without git (a copy of the tree) only what needs no listing is checked.
+		foreach ($expected as $entry) {
+			expect($ignored)->not->toContain(rtrim($entry, '/'));
+			expect(file_exists($root . '/' . rtrim($entry, '/')))->toBeTrue("manifest expects missing $entry");
+		}
+
+		if ($shipped === null) {
+			return;
+		}
 
 		sort($expected);
 		sort($shipped);
 		expect($shipped)->toBe($expected);
+	});
+
+	it('refuses an export-ignore glob it cannot evaluate', function () use ($root): void {
+		$tmp = sys_get_temp_dir() . '/wm-glob-' . bin2hex(random_bytes(6));
+		mkdir($tmp . '/tests/bin', 0777, true);
+		copy($root . '/tests/bin/validate-manifest.php', $tmp . '/tests/bin/validate-manifest.php');
+		file_put_contents($tmp . '/manifest.json', json_encode(['expected' => ['manifest.json'], 'whitelist' => []]));
+
+		foreach (['*.php export-ignore', '/lib/** export-ignore', '/tests/[a-z]* export-ignore'] as $rule) {
+			file_put_contents($tmp . '/.gitattributes', "$rule\n");
+			$out = [];
+			exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($tmp . '/tests/bin/validate-manifest.php') . ' 2>&1', $out, $code);
+			expect($code)->toBe(2, $rule);
+			expect(implode("\n", $out))->toContain('Cannot evaluate');
+		}
+
+		file_put_contents($tmp . '/.gitattributes', "*.php export-ignore\n");
+		expect(fn () => release_export_ignored($tmp))->toThrow(RuntimeException::class);
+
+		foreach (['/tests/bin/validate-manifest.php', '/manifest.json', '/.gitattributes'] as $file) {
+			unlink($tmp . $file);
+		}
+		rmdir($tmp . '/tests/bin');
+		rmdir($tmp . '/tests');
+		rmdir($tmp);
 	});
 
 	it('lets validate-manifest.php skip the entries .gitattributes export-ignores', function () use ($root): void {

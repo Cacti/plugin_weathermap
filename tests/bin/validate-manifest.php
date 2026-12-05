@@ -42,8 +42,22 @@ foreach ($whitelist as $entry) {
 $exportIgnored = [];
 
 foreach (is_readable($root . '/.gitattributes') ? file($root . '/.gitattributes', FILE_IGNORE_NEW_LINES) : [] as $line) {
-	if (preg_match('#^/?([^\s/]+)/?\s+(?:.*\s)?export-ignore(?:\s|$)#', $line, $m)) {
-		$exportIgnored[$m[1]] = true;
+	if (!preg_match('#^(\S+)\s+(?:.*\s)?export-ignore(?:\s|$)#', $line, $m)) {
+		continue;
+	}
+
+	// Only plain names are evaluated.  A glob could hide a required file, so
+	// refuse it rather than guess what it matches.
+	if (preg_match('#[*?\[\\\\]#', $m[1])) {
+		fwrite(STDERR, "Cannot evaluate the .gitattributes export-ignore pattern '" . $m[1] . "'.\nUse plain top-level names such as '/tests'.\n");
+		exit(2);
+	}
+
+	$name = trim($m[1], '/');
+
+	// A nested path leaves the top level alone.
+	if ($name !== '' && strpos($name, '/') === false) {
+		$exportIgnored[$name] = true;
 	}
 }
 
