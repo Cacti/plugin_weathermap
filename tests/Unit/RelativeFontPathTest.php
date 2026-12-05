@@ -142,6 +142,86 @@ final class RelativeFontPathTest extends TestCase {
 		}
 	}
 
+	/** The map's own directory wins over the working directory, so the result does not depend on how the process started. */
+	public function testMapDirectoryIsTriedBeforeWorkingDirectory(): void {
+		$plugin = dirname(__DIR__, 2);
+		mkdir($this->root . '/work/fonts', 0700);
+		copy($plugin . '/docs/example/VeraBd.ttf', $this->root . '/work/fonts/Map.ttf');
+
+		try {
+			chdir($this->root . '/work');
+			$config = $this->root . '/maps/test.conf';
+
+			self::assertSame($this->root . '/maps/fonts/Map.ttf', wm_font_file('fonts/Map.ttf', $config));
+			self::assertSame($this->root . '/work/fonts/Map.ttf', wm_font_file('fonts/Map.ttf'));
+		} finally {
+			unlink($this->root . '/work/fonts/Map.ttf');
+			rmdir($this->root . '/work/fonts');
+		}
+	}
+
+	/** A FONTDEFINE in an INCLUDEd file is checked against the same path the main map draws with. */
+	public function testIncludedFontDefineUsesTheMainMapDirectory(): void {
+		$plugin = dirname(__DIR__, 2);
+		chdir($plugin);
+		require_once $plugin . '/lib/WeatherMap.class.php';
+		mkdir($this->root . '/maps/inc', 0700);
+		file_put_contents($this->root . '/maps/inc/inc.conf', "FONTDEFINE 100 fonts/Map.ttf 9\n");
+		file_put_contents($this->root . '/maps/main.conf', 'INCLUDE ' . $this->root . "/maps/inc/inc.conf\n");
+
+		try {
+			$map = new WeatherMap();
+			chdir($this->root . '/work');
+			self::assertTrue($map->ReadConfig($this->root . '/maps/main.conf'));
+			self::assertArrayHasKey(100, $map->fonts, 'The font beside the main map is accepted although the include lives elsewhere');
+
+			[$width] = $map->myimagestringsize(100, 'Font');
+			self::assertGreaterThan(0, $width, 'Drawing resolves the same font validation accepted');
+		} finally {
+			chdir($this->cwd);
+			unlink($this->root . '/maps/inc/inc.conf');
+			rmdir($this->root . '/maps/inc');
+			unlink($this->root . '/maps/main.conf');
+		}
+	}
+
+	/** A font that exists only beside the include is not accepted, because drawing would not find it. */
+	public function testIncludedFontDefineBesideTheIncludeOnlyIsRejected(): void {
+		$plugin = dirname(__DIR__, 2);
+		chdir($plugin);
+		require_once $plugin . '/lib/WeatherMap.class.php';
+		mkdir($this->root . '/maps/inc', 0700);
+		copy($plugin . '/docs/example/Vera.ttf', $this->root . '/maps/inc/Only.ttf');
+		file_put_contents($this->root . '/maps/inc/inc.conf', "FONTDEFINE 100 Only.ttf 9\n");
+		file_put_contents($this->root . '/maps/main.conf', 'INCLUDE ' . $this->root . "/maps/inc/inc.conf\n");
+
+		try {
+			$map = new WeatherMap();
+			chdir($this->root . '/work');
+			// GD warns about the font it cannot open; the map must still skip it.
+			$gdWarnings = 0;
+			set_error_handler(static function (int $level, string $message) use (&$gdWarnings): bool {
+				$gdWarnings += str_contains($message, 'imagettfbbox') ? 1 : 0;
+
+				return true;
+			});
+
+			try {
+				$map->ReadConfig($this->root . '/maps/main.conf');
+			} finally {
+				restore_error_handler();
+			}
+			self::assertArrayNotHasKey(100, $map->fonts);
+			self::assertSame(1, $gdWarnings);
+		} finally {
+			chdir($this->cwd);
+			unlink($this->root . '/maps/inc/Only.ttf');
+			unlink($this->root . '/maps/inc/inc.conf');
+			rmdir($this->root . '/maps/inc');
+			unlink($this->root . '/maps/main.conf');
+		}
+	}
+
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState(false)]
 	public function testResolvedPathOpensInGd(): void {

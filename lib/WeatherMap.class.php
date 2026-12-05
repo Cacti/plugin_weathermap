@@ -113,6 +113,8 @@ class WeatherMap extends WeatherMapBase {
 	/** @var mixed */
 	var $configfile;
 	var $config_revision = null;
+	/** @var string The main map file being read; relative FONTDEFINE paths in its INCLUDEs resolve against it, as drawing does. */
+	var $font_config_file = '';
 	var $config_dependencies = [];
 	var $included_scale_names = [];
 	/** @var array Loaded root paths, physical targets and revisions. */
@@ -2300,6 +2302,10 @@ class WeatherMap extends WeatherMapBase {
 			wm_debug('ReadConfig Detected that this is a config filename.');
 
 			$filename = \WeathermapConfig\logicalPath($input);
+
+			if (!$is_include) {
+				$this->font_config_file = $filename;
+			}
 			$rootLogicalPath = \WeathermapConfig\logicalPath($filename);
 			$rootPhysicalPath = realpath($filename);
 
@@ -3023,7 +3029,7 @@ class WeatherMap extends WeatherMapBase {
 				if (preg_match('/^\s*FONTDEFINE\s+(\d+)\s+(\S+)\s+(\d+)\s*$/i', $buffer, $matches)) {
 					if (function_exists('imagettfbbox') && function_exists('imagettftext')) {
 						// test if this font is valid, before adding it to the font table...
-						$bounds = imagettfbbox((float)$matches[3], 0, wm_font_file($matches[2], $filename), 'Ignore me');
+						$bounds = imagettfbbox((float)$matches[3], 0, wm_font_file($matches[2], $is_include ? $this->font_config_file : $filename), 'Ignore me');
 
 						if (isset($bounds[0])) {
 							$this->fonts[$matches[1]] = new WMFont();

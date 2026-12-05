@@ -2018,8 +2018,8 @@ function nice_scalar($number, $kilo = 1000, $decimals = 1) {
  *
  * GD in PHP 8.5 and later no longer opens a relative font path such as Vera.ttf
  * or ./Vera.ttf by itself, so a relative path that exists relative to the
- * working directory, the plugin directory or the map's configuration directory
- * is returned as an absolute path.
+ * map's configuration directory, the working directory or the plugin directory
+ * (tried in that order) is returned as an absolute path.
  *
  * @param string $file       The FONTDEFINE filename.
  * @param string $configfile The map's configuration file, when known.
@@ -2044,11 +2044,16 @@ function wm_font_file($file, $configfile = '') {
 		return $file;
 	}
 
-	$bases = ['', dirname(__DIR__) . '/'];
+	// The map's own directory comes first so the result does not depend on the
+	// directory the process was started in.
+	$bases = [];
 
 	if ($configfile !== '' && is_file($configfile)) {
 		$bases[] = dirname($configfile) . '/';
 	}
+
+	$bases[] = '';
+	$bases[] = dirname(__DIR__) . '/';
 
 	foreach ($bases as $base) {
 		$path = $base . $file;
