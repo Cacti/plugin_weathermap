@@ -16,6 +16,10 @@
 # prints it with its reason. The reason starts with the issue URL once one is
 # filed, or with `defect:` and the file and line until then; fixing the defect
 # means deleting its row. Every other test must pass.
+#
+# A skip must not outlive its defect: the skipped tests are run once more on
+# each PHP version, and a row whose tests now pass is reported as a stale skip
+# and fails the suite until its row is deleted.
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
@@ -46,6 +50,41 @@ exclusions() {
 	printf '%s' "${filters[*]:-}"
 }
 
+# The rows that apply on one PHP version, as `filter<TAB>reason` lines.
+skipped_rows() {
+	local php=$1 i
+	for ((i = 0; i < ${#KNOWN_DEFECTS[@]}; i += 3)); do
+		if [[ "$(printf '%s\n%s\n' "${KNOWN_DEFECTS[i]}" "$php" | sort -V | head -n 1)" == "${KNOWN_DEFECTS[i]}" ]]; then
+			printf '%s\t%s\n' "${KNOWN_DEFECTS[i + 1]}" "${KNOWN_DEFECTS[i + 2]}"
+		fi
+	done
+}
+
+# Run each skipped row's tests alone. A row whose tests pass has outlived its
+# defect: say so and return 1. A filter that matches no test is only noted, since
+# it proves nothing either way. Returns 0 when every skip is still needed.
+stale_skips() {
+	local php=$1 tag=$2 name=$3 filter reason out status=0
+	while IFS=$'\t' read -r filter reason; do
+		[[ -n "$filter" ]] || continue
+		if out="$(pest "$tag" "$name" --env "PEST_FILTER=$filter" 2>&1)"; then
+			if grep -Eq '[0-9]+ passed' <<<"$out" && ! grep -Eq '[0-9]+ (failed|skipped|incomplete|risky)' <<<"$out"; then
+				say "stale skip on PHP $php: ${filter}: its tests pass now, so delete this row from KNOWN_DEFECTS: $reason"
+				status=1
+			elif grep -Eq '[0-9]+ (skipped|incomplete)' <<<"$out"; then
+				say "note: the skipped tests for ${filter} were skipped or incomplete on PHP $php, so they prove nothing: $reason"
+			else
+				say "note: the skip for ${filter} matches no test on PHP $php, so it proves nothing: $reason"
+			fi
+		elif ! grep -Eq '[0-9]+ failed' <<<"$out"; then
+			# Pest ran nothing (no image, no container): the skip could not be checked.
+			say "could not check the skip for ${filter} on PHP $php: $reason"
+			status=1
+		fi
+	done < <(skipped_rows "$php")
+	return "$status"
+}
+
 # pest <image> <name> <extra docker args...> -- <extra pest args...>
 pest() {
 	local tag=$1 name=$2
@@ -65,7 +104,7 @@ pest() {
 			# The bootstrap accepts any actual version when told the CI tracks a branch.
 			printf %s 1.2.x > plugins/weathermap/tests/.cacti-version
 			php "$@" /pest/vendor/bin/pest --configuration=plugins/weathermap/phpunit.xml \
-				${PEST_ARGS:-} ${PEST_EXCLUDE:+"--exclude-filter=$PEST_EXCLUDE"}' sh "$@"
+				${PEST_ARGS:-} ${PEST_EXCLUDE:+"--exclude-filter=$PEST_EXCLUDE"} ${PEST_FILTER:+"--filter=$PEST_FILTER"}' sh "$@"
 }
 
 case "$mode" in
@@ -78,6 +117,7 @@ matrix)
 			say "Pest failed on PHP $php"
 			status=1
 		fi
+		stale_skips "$php" "$tag" "wmgate-skip-$$-${php//./}" || status=1
 	done
 	exit "$status"
 	;;

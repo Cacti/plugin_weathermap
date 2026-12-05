@@ -268,16 +268,17 @@ def crawl(args: argparse.Namespace) -> int:
     urls, missing = page_urls([f for f in args.realms.split(",") if f], root, args.hash)
     session = admin_session(args)
 
-    results, skipped = [], []
+    results, skipped, stale = [], [], []
     for url, image in urls:
-        if url in KNOWN_DEFECTS:
-            skipped.append({"url": url, "reason": KNOWN_DEFECTS[url]})
-            continue
         status, headers, body = session.get(url)
         found = judge_image(status, headers, body) if image else judge(status, headers, body)
+        if url in KNOWN_DEFECTS:
+            # A skip must not outlive its defect: a page that opens cleanly again is reported.
+            (skipped if found else stale).append({"url": url, "reason": KNOWN_DEFECTS[url]})
+            continue
         results.append({"url": url, "status": status, "problems": found})
 
-    report = {"pages": results, "skipped": skipped, "registered_but_missing": missing}
+    report = {"pages": results, "skipped": skipped, "stale_skips": stale, "registered_but_missing": missing}
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=2), encoding="utf-8")
 
@@ -288,10 +289,12 @@ def crawl(args: argparse.Namespace) -> int:
             print(f"       {problem}", file=sys.stderr)
     for entry in skipped:
         print(f"skip {entry['url']}: {entry['reason']}")
+    for entry in stale:
+        print(f"stale skip {entry['url']}: the page opens cleanly now, so delete its KNOWN_DEFECTS entry: {entry['reason']}", file=sys.stderr)
     for name in missing:
         print(f"note: realm file {name} is registered but is not in the tree", file=sys.stderr)
-    print(f"{len(results)} pages crawled, {len(failed)} with problems, {len(skipped)} skipped for known defects.")
-    return 1 if failed else 0
+    print(f"{len(results)} pages crawled, {len(failed)} with problems, {len(skipped)} skipped for known defects, {len(stale)} stale skips.")
+    return 1 if failed or stale else 0
 
 
 def refusals(args: argparse.Namespace) -> int:

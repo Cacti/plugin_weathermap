@@ -86,6 +86,12 @@ entry. It is never an expected failure. The entries are `KNOWN_DEFECTS` in
 `suites/unit.sh` (Pest tests, by PHP version) and in `suites/live.py` (pages
 left out of the crawl). Every skip is printed in the suite's log.
 
+A skip must not outlive its defect. `pest-unit` runs each skipped row's tests on
+the PHP versions it applies to, and the crawl still opens each skipped page. A
+row whose tests pass, or a page that opens cleanly, is reported as a stale skip
+and fails the suite until the row is deleted. A row that matches no test is
+noted in the log, since it proves nothing.
+
 Advisory suites stay advisory while they fail on `develop` for reasons outside
 the harness:
 
@@ -123,7 +129,9 @@ images; both can be deleted at any time.
 | Variable | Default | Use |
 | --- | --- | --- |
 | `WEATHERMAP_GATE_PHP` | the CI matrix | Space-separated PHP minors, to narrow `php-lint`, `pest-unit` and the PHP runs of `i18n-sprintf`; for the live suites, the one PHP of the web container (default 8.2). |
-| `WEATHERMAP_GATE_CACTI` | a clone of Cacti `1.2.x` | A Cacti 1.2.x directory to use instead. |
+| `WEATHERMAP_GATE_CACTI` | a checkout of Cacti `1.2.x` at the pinned commit | A Cacti 1.2.x directory to use instead; its commit is printed in each suite's log. |
+| `WEATHERMAP_GATE_CACTI_COMMIT` | the commit in `tests/harness/cacti-commit` | The Cacti commit to check out, so a verdict is for one plugin commit and one core commit. Every suite logs the commit it used. |
+| `WEATHERMAP_GATE_CACTI_REPO` | `https://github.com/Cacti/cacti.git` | Where the pinned commit is fetched from. |
 | `WEATHERMAP_GATE_FROM` | newest release tag that is not the tree | The tag `upgrade-from-release` starts from. |
 | `WEATHERMAP_GATE_BASE` | `origin/develop` | The branch `patch-coverage` measures changed lines against. |
 | `WEATHERMAP_GATE_MUTATION_FILTER` | none | A source path Infection mutates alone, for a spot check. |
