@@ -92,7 +92,7 @@ function plugin_weathermap_install() {
 	 * Weathermap.  It is listed in the realm's file set because Cacti keys page
 	 * authorization in include/auth.php on the requesting filename: a page absent
 	 * from every realm is refused regardless of any in-page check. */
-	api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php', 'Manage Weathermap', 1);
+	api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin-mgmt.php,check.php', 'Manage Weathermap', 1);
 	api_plugin_register_realm('weathermap', 'weathermap-cacti-plugin-editor.php', 'Edit Weathermaps', 1);
 
 	weathermap_setup_table();
@@ -643,8 +643,8 @@ function weathermap_config_arrays() {
 	}
 
 	$wm_menu = [
-		'plugins/weathermap/weathermap-cacti-plugin-mgmt.php'        => __('Weathermaps', 'weathermap'),
-		'plugins/weathermap/weathermap-cacti-plugin-mgmt-groups.php' => __('Weathermap Groups', 'weathermap')
+		'plugins/weathermap/weathermap-cacti-plugin-mgmt.php'                   => __('Weathermaps', 'weathermap'),
+		'plugins/weathermap/weathermap-cacti-plugin-mgmt.php?action=groupadmin' => __('Weathermap Groups', 'weathermap')
 	];
 
 	$menu[__('Management')]['plugins/weathermap/weathermap-cacti-plugin-mgmt.php'] = $wm_menu;

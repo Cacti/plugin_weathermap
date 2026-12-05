@@ -186,7 +186,7 @@ describe('check.php web access', function () {
 	it('registers check.php in the Manage Weathermap realm', function () {
 		$source = file_get_contents(dirname(__DIR__, 2) . '/setup.php');
 
-		expect($source)->toContain("'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php', 'Manage Weathermap'");
+		expect($source)->toContain("'weathermap-cacti-plugin-mgmt.php,check.php', 'Manage Weathermap'");
 	});
 
 	it('adds check.php to the realm for existing installs on upgrade', function () {

@@ -58,3 +58,37 @@ it('registers every hook weathermap depends on, its realms, and provisions its t
 
 	expect($createdTables)->not->toBeEmpty();
 });
+
+it('registers only realm files that exist in the plugin', function () {
+	plugin_weathermap_install();
+
+	$files = [];
+	foreach ($GLOBALS['__test_registered_realms'] as $realm) {
+		foreach (explode(',', $realm['file']) as $file) {
+			$files[] = $file;
+		}
+	}
+
+	expect($files)->toContain('weathermap-cacti-plugin-mgmt.php', 'check.php');
+
+	foreach ($files as $file) {
+		expect(is_file(dirname(__DIR__, 2) . '/' . $file))->toBeTrue("realm file $file does not exist");
+	}
+});
+
+it('links every Management menu entry to a page the plugin ships, with Groups on the group admin action', function () {
+	global $menu;
+
+	$menu = [];
+	weathermap_config_arrays();
+
+	$entries = $menu['Management']['plugins/weathermap/weathermap-cacti-plugin-mgmt.php'];
+
+	expect($entries)->toHaveKey('plugins/weathermap/weathermap-cacti-plugin-mgmt.php?action=groupadmin');
+
+	foreach (array_keys($entries) as $link) {
+		$page = explode('?', substr($link, strlen('plugins/weathermap/')))[0];
+
+		expect(is_file(dirname(__DIR__, 2) . '/' . $page))->toBeTrue("menu links to missing page $page");
+	}
+});

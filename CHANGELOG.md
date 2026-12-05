@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+Issue #392 (unreleased): The "Weathermap Groups" console menu entry opens
+`weathermap-cacti-plugin-mgmt.php?action=groupadmin`, where group
+administration is served, instead of a page that does not exist. New installs no
+longer register the missing `weathermap-cacti-plugin-mgmt-groups.php` in the
+Manage Weathermap realm. The upgrade step that rewrites existing realms is
+unchanged.
+
 Editor node moves (unreleased): Moving a relatively positioned node keeps its
 anchor after saving and reloading the map. Cartesian offsets are rounded to
 whole pixels. Polar moves use the nearest integer bearing and radius, and
