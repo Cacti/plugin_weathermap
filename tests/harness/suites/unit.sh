@@ -30,7 +30,7 @@ pest="$(pest_tree)"
 KNOWN_DEFECTS=(
 	8.5
 	'DocumentationExampleHoverTest::test(ExampleConfigRendersViewerHoverWithoutOverlib|StandaloneExampleReferencesOnlyAvailableScripts)$'
-	'defect: lib/WeatherMap.functions.php:2023 a relative FONTDEFINE path such as ./Vera.ttf does not open with the GD bundled in PHP 8.5 and later; only docs/example/Vera*.ttf is made absolute'
+	'https://github.com/Cacti/plugin_weathermap/issues/388 lib/WeatherMap.functions.php:2023 a relative FONTDEFINE path such as ./Vera.ttf does not open with the GD bundled in PHP 8.5 and later; only docs/example/Vera*.ttf is made absolute'
 )
 
 # The exclude filter for one PHP version, after printing what it leaves out.
