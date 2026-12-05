@@ -18,12 +18,16 @@ pot)
 	# The plugin's own script, with its own xgettext keywords and flags, run on a
 	# copy of the tree so its rewrite of the template and catalogs stays in the container.
 	tag="$(image unit "$(php_min)")"
-	docker run --rm --name "wmgate-pot-$$" --user "$(id -u):$(id -g)" --env HOME=/tmp \
+	docker run --rm --init --name "wmgate-pot-$$" --user "$(id -u):$(id -g)" --env HOME=/tmp \
 		--volume "$TREE:/src:ro" --volume "$work:/out" --tmpfs /work:exec,mode=1777 --workdir /work "$tag" sh -c '
 		set -eu
 		mkdir tree
 		tar -C /src --exclude=.git --exclude=./tests/Browser/node_modules --exclude=./tests/harness/cache --exclude=./tests/harness/results -cf - . | tar -C tree -xf -
+		# The script exits 0 even when xgettext fails, so the committed template is
+		# removed first: only a template the script wrote can reach the comparison.
+		rm tree/locales/po/cacti.pot
 		sh tree/locales/build_gettext.sh >/out/build_gettext.log 2>&1 || { cat /out/build_gettext.log >&2; exit 1; }
+		[ -s tree/locales/po/cacti.pot ] || { cat /out/build_gettext.log >&2; echo "build_gettext.sh wrote no template" >&2; exit 1; }
 		cp tree/locales/po/cacti.pot /out/regenerated.pot'
 	python3 "$GATE_DIR/suites/i18n.py" compare-pot "$work/regenerated.pot" "$TREE/locales/po/cacti.pot"
 	;;
@@ -34,7 +38,7 @@ sprintf)
 	python3 "$GATE_DIR/suites/i18n.py" formats "$work/formats.json"
 	status=0
 	for php in $(php_min) $(php_max); do
-		docker run --rm --name "wmgate-sprintf-$$-${php//./}" --user "$(id -u):$(id -g)" \
+		docker run --rm --init --name "wmgate-sprintf-$$-${php//./}" --user "$(id -u):$(id -g)" \
 			--volume "$GATE_DIR/suites/sprintf-formats.php:/check.php:ro" --volume "$work:/data:ro" "php:$php-cli" \
 			php /check.php /data/formats.json || status=1
 	done

@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -71,6 +72,17 @@ class ShippedManifestTest(unittest.TestCase):
             with self.subTest(entry["id"]):
                 self.assertIn("set -euo pipefail", text)
                 self.assertIn('source "$(dirname "$0")/lib.sh"', text)
+
+    def test_every_profile_fits_in_the_workflow_job_timeout(self) -> None:
+        # Suites run in series; the job also needs time to check out and build images.
+        workflow = (ROOT / ".github/workflows/release-gate.yml").read_text(encoding="utf-8")
+        job_minutes = int(re.search(r"^\s*timeout-minutes:\s*(\d+)", workflow, re.M).group(1))
+        suites = GATE.load_manifest(GATE.MANIFEST)
+
+        for profile in GATE.PROFILES:
+            total = sum(s["timeout_minutes"] for s in suites if profile in s["profiles"])
+            with self.subTest(profile):
+                self.assertLessEqual(total + 15, job_minutes)
 
     def test_no_suite_command_carries_a_literal_secret(self) -> None:
         for entry in GATE.load_manifest(GATE.MANIFEST):

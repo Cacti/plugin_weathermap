@@ -84,7 +84,7 @@
                 "release"
             ],
             "blocking": false,
-            "timeout_minutes": 120
+            "timeout_minutes": 60
         },
         {
             "id": "browser-jsdom",

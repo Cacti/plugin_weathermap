@@ -364,6 +364,17 @@ class LiveChecksTest(unittest.TestCase):
             problems = live.registration_problems(wanted, set(), {("x", "y", "setup.php")}, {"check.php"})
             self.assertEqual(5, len(problems))
 
+    def test_a_source_the_patterns_no_longer_match_is_a_problem_not_a_pass(self) -> None:
+        empty = {"tables": set(), "hooks": set(), "realms": set()}
+
+        problems = live.registration_problems(empty, set(), set(), set())
+
+        self.assertEqual(
+            ["no tables found in the source to check", "no hooks found in the source to check",
+             "no realms found in the source to check"],
+            problems,
+        )
+
     def test_the_shipped_source_registers_the_plugins_tables_hooks_and_realms(self) -> None:
         wanted = live.expected_registration(ROOT)
 

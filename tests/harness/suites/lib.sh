@@ -82,7 +82,7 @@ pest_tree() {
 			curl -fsS "https://raw.githubusercontent.com/Cacti/cacti/$PEST_REF/tests/tools/plugin-harness/$file" -o "$dir/$file" \
 				|| die "could not fetch $file"
 		done
-		docker run --rm --name "wmgate-composer-$$" -v "$dir:/app" -w /app "$COMPOSER_IMAGE" \
+		docker run --rm --init --name "wmgate-composer-$$" -v "$dir:/app" -w /app "$COMPOSER_IMAGE" \
 			install --no-interaction --no-progress --prefer-dist >&2 || die "composer install failed"
 	fi
 	printf '%s\n' "$dir"

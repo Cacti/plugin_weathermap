@@ -6,7 +6,7 @@
 # status. The suite first checks that the source directories infection.json
 # names exist, because Infection would otherwise mutate nothing.
 #
-# WEATHERMAP_GATE_MUTATION_FILTER passes --filter to Infection for a spot check.
+# WEATHERMAP_GATE_MUTATION_FILTER names a source path for Infection to mutate alone, for a spot check.
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
@@ -46,12 +46,12 @@ if [[ ! -x "$tools/vendor/bin/infection" ]]; then
 	say "installing Infection $INFECTION_VERSION"
 	mkdir -p "$tools"
 	printf '{"config":{"platform":{"php":"%s.0"},"allow-plugins":{"infection/extension-installer":false}}}\n' "$php" > "$tools/composer.json"
-	docker run --rm --name "wmgate-composer-$$" -v "$tools:/app" -w /app "$COMPOSER_IMAGE" \
+	docker run --rm --init --name "wmgate-composer-$$" -v "$tools:/app" -w /app "$COMPOSER_IMAGE" \
 		require --no-interaction --no-progress --prefer-dist --ignore-platform-req=ext-* "infection/infection:$INFECTION_VERSION" >&2 \
 		|| die "could not install Infection"
 fi
 
-docker run --rm --name "wmgate-mutation-$$" \
+docker run --rm --init --name "wmgate-mutation-$$" \
 	--user "$(id -u):$(id -g)" --env HOME=/tmp \
 	--env "FILTER=${WEATHERMAP_GATE_MUTATION_FILTER:-}" \
 	--volume "$cacti:/work:ro" --volume "$pest:/pest:ro" --volume "$tools:/infection:ro" --volume "$TREE:/src:ro" \

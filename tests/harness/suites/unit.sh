@@ -53,7 +53,7 @@ pest() {
 	local docker_args=()
 	while [[ $# -gt 0 && "$1" != "--" ]]; do docker_args+=("$1"); shift; done
 	[[ $# -gt 0 ]] && shift
-	docker run --rm --name "$name" \
+	docker run --rm --init --name "$name" \
 		--user "$(id -u):$(id -g)" --env HOME=/tmp \
 		--volume "$cacti:/work:ro" --volume "$pest:/pest:ro" --volume "$TREE:/src:ro" \
 		--tmpfs /work/plugins:exec,mode=1777 \
@@ -96,7 +96,7 @@ coverage)
 	# patch-coverage.php diffs with git, so it runs in a clone of the commit under test.
 	git clone --quiet --no-checkout "$TREE" "$work/repo"
 	git -C "$work/repo" checkout --quiet "$(git -C "$TREE" rev-parse HEAD)"
-	docker run --rm --name "wmgate-patch-$$" --user "$(id -u):$(id -g)" --env HOME=/tmp \
+	docker run --rm --init --name "wmgate-patch-$$" --user "$(id -u):$(id -g)" --env HOME=/tmp \
 		--volume "$work:/out" --workdir /out/repo "$tag" \
 		sh -c 'git config --global --add safe.directory /out/repo && php tests/bin/patch-coverage.php /out/clover.xml "$1" 100' sh "$since"
 	;;

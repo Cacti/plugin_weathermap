@@ -152,7 +152,9 @@ def expected_registration(root: Path) -> dict[str, set]:
 
 
 def registration_problems(wanted: dict[str, set], tables: set, hooks: set, realms: set) -> list[str]:
-    problems = [f"table {name} is not in the database" for name in sorted(wanted["tables"] - tables)]
+    # Nothing found in the source means the patterns no longer match it, not that nothing is needed.
+    problems = [f"no {kind} found in the source to check" for kind in ("tables", "hooks", "realms") if not wanted[kind]]
+    problems += [f"table {name} is not in the database" for name in sorted(wanted["tables"] - tables)]
     problems += [f"hook {h[0]} -> {h[1]} ({h[2]}) is not registered" for h in sorted(wanted["hooks"] - hooks)]
     problems += [f"realm file {name} is not registered" for name in sorted(wanted["realms"] - realms)]
     problems += [f"hook {h[0]} -> {h[1]} ({h[2]}) is registered but the source does not register it" for h in sorted(hooks - wanted["hooks"])]

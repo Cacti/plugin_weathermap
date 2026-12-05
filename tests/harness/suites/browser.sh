@@ -19,7 +19,7 @@ NODE_IMAGE='node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e4421
 cacti="$(cacti_tree)"
 mkdir -p "$CACHE/npm"
 
-docker run --rm --name "wmgate-browser-$$" \
+docker run --rm --init --name "wmgate-browser-$$" \
 	--user "$(id -u):$(id -g)" --env HOME=/tmp --env npm_config_cache=/npm-cache \
 	--env CACTI_JS_DIR=/work/include/js \
 	--volume "$TREE:/src:ro" --volume "$cacti/include/js:/cacti-js:ro" \
