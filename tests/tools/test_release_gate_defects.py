@@ -70,6 +70,7 @@ class UnitSkipTest(unittest.TestCase):
                 "WEATHERMAP_GATE_CACTI": str(cacti),
                 "WEATHERMAP_GATE_CACHE": str(cache),
                 "WEATHERMAP_GATE_PHP": php,
+                "WEATHERMAP_GATE_TEST_DEFECTS": "8.5\tFakeTest::test$\thttps://github.com/Cacti/plugin_weathermap/issues/388 a fake defect",
             }
             done = subprocess.run(
                 ["bash", str(SUITES / "unit.sh")], cwd=ROOT, env=env, capture_output=True, text=True, check=False

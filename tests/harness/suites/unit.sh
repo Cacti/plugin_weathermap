@@ -31,11 +31,13 @@ pest="$(pest_tree)"
 
 # Known defects, three fields each: the oldest PHP minor the defect shows on,
 # a PHPUnit filter regex naming the tests it breaks, and the reason.
-KNOWN_DEFECTS=(
-	8.5
-	'DocumentationExampleHoverTest::test(ExampleConfigRendersViewerHoverWithoutOverlib|StandaloneExampleReferencesOnlyAvailableScripts)$'
-	'https://github.com/Cacti/plugin_weathermap/issues/388 lib/WeatherMap.functions.php:2023 a relative FONTDEFINE path such as ./Vera.ttf does not open with the GD bundled in PHP 8.5 and later; only docs/example/Vera*.ttf is made absolute'
-)
+# The table is empty: the Documentation example rows for #388 and the check.php row
+# for #389 passed on develop, so the stale-skip check told us to delete them.
+KNOWN_DEFECTS=()
+# The tool tests put a row here, three fields to a row, tab separated, to try the check.
+if [[ -n "${WEATHERMAP_GATE_TEST_DEFECTS:-}" ]]; then
+	while IFS=$'\t' read -r from filter reason; do KNOWN_DEFECTS+=("$from" "$filter" "$reason"); done <<<"$WEATHERMAP_GATE_TEST_DEFECTS"
+fi
 
 # The exclude filter for one PHP version, after printing what it leaves out.
 exclusions() {

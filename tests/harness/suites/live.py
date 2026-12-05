@@ -87,9 +87,7 @@ HOOKED_PAGES = ["index.php", "plugins.php", "settings.php?tab=wmap", "graph_view
 # Pages left out of the crawl because opening them shows a known defect. The
 # reason starts with the issue URL once one is filed, or with `defect:` and the
 # file and line until then; fixing the defect means deleting the entry.
-KNOWN_DEFECTS = {
-    f"{PLUGIN}/check.php": "https://github.com/Cacti/plugin_weathermap/issues/389 check.php:99 reads 'Loaded Configuration File' from parsed phpinfo() rows whose names keep a trailing space, so every visit logs an undefined array key warning",
-}
+KNOWN_DEFECTS: dict[str, str] = {}
 # Pages an anonymous visitor must be sent to the login form for.
 ANONYMOUS_DENIED = [f"{PLUGIN}/{MANAGER}", f"{PLUGIN}/{EDITOR}?mapname=simple.conf", f"{PLUGIN}/check.php", f"{PLUGIN}/{VIEWER}"]
 
