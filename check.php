@@ -92,11 +92,11 @@ foreach (explode("\n",$s) as $line) {
 		$name  = substr($line,0,$sep_pos);
 		$value = substr($line,$sep_pos + 4);
 
-		$php_general[$name] = $value;
+		$php_general[trim($name)] = trim($value);
 	}
 }
 
-$ini_file  = $php_general['Loaded Configuration File'];
+$ini_file  = $php_general['Loaded Configuration File'] ?? '';
 $extra_ini = php_ini_scanned_files();
 
 if ($extra_ini != '') {

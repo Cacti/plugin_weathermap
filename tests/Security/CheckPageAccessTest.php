@@ -85,9 +85,10 @@ function wm_unstage_check_page($page) {
  *
  * @param  string $page path returned by wm_stage_check_page()
  * @param  string $realm value for the WM_TEST_REALM the stub reads
+ * @param  array  $env   extra environment for the server process
  * @return array  [body, response header lines]
  */
-function wm_fetch_staged_page($page, $realm) {
+function wm_fetch_staged_page($page, $realm, $env = []) {
 	$root = dirname($page, 3);
 
 	$socket = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
@@ -101,7 +102,7 @@ function wm_fetch_staged_page($page, $realm) {
 		$descriptors,
 		$pipes,
 		null,
-		['WM_TEST_REALM' => $realm] + $_ENV
+		['WM_TEST_REALM' => $realm] + $env + $_ENV
 	);
 
 	if (!is_resource($server)) {
@@ -161,6 +162,24 @@ describe('check.php web access', function () {
 
 		expect(implode("\n", $hdr))->not->toContain('permission_denied.php');
 		expect($output)->toContain('Weathermap Pre-Install Checker');
+	});
+
+	/* Under a web server phpinfo() prints HTML whose keys and values end in a
+	 * space, so the "Loaded Configuration File" lookup used to miss: every visit
+	 * logged an undefined array key and the page showed no php.ini path. */
+	it('shows the loaded php.ini path and raises no warning on the web path', function () {
+		$page = wm_stage_check_page();
+		$root = dirname($page, 3);
+		$ini  = $root . '/php.ini';
+
+		file_put_contents($ini, "display_errors=1\nerror_reporting=-1\n");
+
+		[$output, $hdr] = wm_fetch_staged_page($page, '1', ['PHPRC' => $root]);
+
+		wm_unstage_check_page($page);
+
+		expect($output)->toContain('<p>The php.ini file was ' . $ini . '</p>');
+		expect($output)->not->toContain('Undefined array key');
 	});
 
 	it('still runs from the command line with no Cacti session', function () {
