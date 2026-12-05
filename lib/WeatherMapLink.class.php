@@ -355,7 +355,7 @@ class WeatherMapLink extends WeatherMapItem {
 			$t = ($distance - $a[2]) / ($b[2] - $a[2]);
 			return [$a[0] + $t * ($b[0] - $a[0]), $a[1] + $t * ($b[1] - $a[1])];
 		};
-		$file = wm_font_file($font->file);
+		$file = wm_font_file($font->file, $this->owner->configfile);
 		// A trailing marker includes space advances, which a glyph's ink box omits.
 		$marker = imagettfbbox($font->size, 0, $file, '|');
 		if ($marker === false) {

@@ -113,6 +113,8 @@ class WeatherMap extends WeatherMapBase {
 	/** @var mixed */
 	var $configfile;
 	var $config_revision = null;
+	/** @var string The main map file being read; relative FONTDEFINE paths in its INCLUDEs resolve against it, as drawing does. */
+	var $font_config_file = '';
 	var $config_dependencies = [];
 	var $included_scale_names = [];
 	/** @var array Loaded root paths, physical targets and revisions. */
@@ -575,7 +577,7 @@ class WeatherMap extends WeatherMapBase {
 		} else {
 			if ($this->fonts[$fontnumber]->type == 'truetype') {
 				wimagettftext($image, $this->fonts[$fontnumber]->size, $angle, $x, $y,
-					$colour, wm_font_file($this->fonts[$fontnumber]->file), $string);
+					$colour, wm_font_file($this->fonts[$fontnumber]->file, $this->configfile), $string);
 			}
 
 			if ($this->fonts[$fontnumber]->type == 'gd') {
@@ -627,7 +629,7 @@ class WeatherMap extends WeatherMapBase {
 					$xsize = 0;
 
 					foreach ($lines as $line) {
-						$bounds = imagettfbbox($this->fonts[$fontnumber]->size, 0, wm_font_file($this->fonts[$fontnumber]->file), $line);
+						$bounds = imagettfbbox($this->fonts[$fontnumber]->size, 0, wm_font_file($this->fonts[$fontnumber]->file, $this->configfile), $line);
 						assert($bounds !== false);
 
 						$cx = $bounds[4] - $bounds[0];
@@ -2296,10 +2298,19 @@ class WeatherMap extends WeatherMapBase {
 			$input    = str_replace("\r", '', $input);
 			$lines    = explode("\n", $input);
 			$filename = '{text insert}';
+
+			if (!$is_include) {
+				// A config fragment has no directory of its own; do not keep the previous map's.
+				$this->font_config_file = '';
+			}
 		} else {
 			wm_debug('ReadConfig Detected that this is a config filename.');
 
 			$filename = \WeathermapConfig\logicalPath($input);
+
+			if (!$is_include) {
+				$this->font_config_file = $filename;
+			}
 			$rootLogicalPath = \WeathermapConfig\logicalPath($filename);
 			$rootPhysicalPath = realpath($filename);
 
@@ -3023,7 +3034,7 @@ class WeatherMap extends WeatherMapBase {
 				if (preg_match('/^\s*FONTDEFINE\s+(\d+)\s+(\S+)\s+(\d+)\s*$/i', $buffer, $matches)) {
 					if (function_exists('imagettfbbox') && function_exists('imagettftext')) {
 						// test if this font is valid, before adding it to the font table...
-						$bounds = imagettfbbox((float)$matches[3], 0, wm_font_file($matches[2]), 'Ignore me');
+						$bounds = imagettfbbox((float)$matches[3], 0, wm_font_file($matches[2], $is_include ? $this->font_config_file : $filename), 'Ignore me');
 
 						if (isset($bounds[0])) {
 							$this->fonts[$matches[1]] = new WMFont();
