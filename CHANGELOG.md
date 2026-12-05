@@ -2,8 +2,31 @@
 
 Issue #388 (unreleased): Relative TrueType font paths in FONTDEFINE, such as
 `./Vera.ttf`, resolve to an absolute path when the file exists relative to the
-working directory, the plugin directory or the map's configuration directory,
-so they open with the GD bundled in PHP 8.5 and later.
+map's configuration directory, the working directory or the plugin directory,
+tried in that order, so they open with the GD bundled in PHP 8.5 and later. A
+FONTDEFINE inside an INCLUDEd map file is checked against the main map's
+directory, the one the font is drawn from.
+
+Issue #389 (unreleased): `check.php` shows the loaded php.ini path under a web
+server and no longer logs an undefined array key on each visit. The parsed
+`phpinfo()` keys and values are trimmed.
+
+Issue #391 (unreleased): `infection.json` mutates `lib` and `cli`, the source
+directories `phpunit.xml` covers, instead of a `src` directory that does not
+exist. `.gitattributes` export-ignores `.github`, `tests`, `phpunit.xml`,
+`infection.json`, `BACKLOG.md`, `SECURITY-AUDIT.md`, `.gitattributes` and
+`.gitignore`, so `git archive` and release tarballs no longer ship development
+files or put `tests/` PHP in the web root. `manifest.json` no longer expects the three files that are left out,
+and `tests/bin/validate-manifest.php` skips entries `.gitattributes`
+export-ignores.
+
+Issue #392 (unreleased): The "Weathermap Groups" console menu entry opens
+`weathermap-cacti-plugin-mgmt.php?action=groupadmin`, where group
+administration is served, instead of a page that does not exist, and only that
+entry is selected on the group page. New installs no longer register the missing
+`weathermap-cacti-plugin-mgmt-groups.php` in the Manage Weathermap realm, and the
+upgrade step no longer adds it to older installs; it drops the name from a
+realm that still lists it.
 
 Editor node moves (unreleased): Moving a relatively positioned node keeps its
 anchor after saving and reloading the map. Cartesian offsets are rounded to
