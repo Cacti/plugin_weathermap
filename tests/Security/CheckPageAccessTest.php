@@ -205,13 +205,16 @@ describe('check.php web access', function () {
 	it('registers check.php in the Manage Weathermap realm', function () {
 		$source = file_get_contents(dirname(__DIR__, 2) . '/setup.php');
 
-		expect($source)->toContain("'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php', 'Manage Weathermap'");
+		expect($source)->toContain("'weathermap-cacti-plugin-mgmt.php,check.php', 'Manage Weathermap'");
 	});
 
 	it('adds check.php to the realm for existing installs on upgrade', function () {
 		$source = file_get_contents(dirname(__DIR__, 2) . '/setup.php');
 
-		expect($source)->toContain("['weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php']");
+		// Every realm value the upgrade writes lists check.php and never the removed groups page.
+		expect($source)->toContain("['weathermap-cacti-plugin-mgmt.php,check.php', 'weathermap-cacti-plugin-mgmt.php']");
+		expect($source)->toContain("['weathermap-cacti-plugin-mgmt.php,check.php', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php', 'weathermap-cacti-plugin-mgmt.php,weathermap-cacti-plugin-mgmt-groups.php,check.php']");
+		expect($source)->not->toMatch("/SET file = \\?[^;]*\\[\\s*'[^']*mgmt-groups\\.php[^']*',\\s*'weathermap-cacti-plugin-mgmt\\.php'/");
 	});
 
 	it('survives an auth include that declares a name check.php also defines', function () {
