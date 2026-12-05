@@ -1,5 +1,14 @@
 # CHANGELOG.md
 
+Issue #391 (unreleased): `infection.json` mutates `lib` and `cli`, the source
+directories `phpunit.xml` covers, instead of a `src` directory that does not
+exist. `.gitattributes` export-ignores `.github`, `tests`, `phpunit.xml`,
+`infection.json`, `BACKLOG.md` and `SECURITY-AUDIT.md`, so `git archive` and
+release tarballs no longer ship development files or put `tests/` PHP in the
+web root. `manifest.json` no longer expects the three files that are left out,
+and `tests/bin/validate-manifest.php` skips entries `.gitattributes`
+export-ignores.
+
 Editor node moves (unreleased): Moving a relatively positioned node keeps its
 anchor after saving and reloading the map. Cartesian offsets are rounded to
 whole pixels. Polar moves use the nearest integer bearing and radius, and

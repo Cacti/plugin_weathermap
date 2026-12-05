@@ -1,13 +1,11 @@
 {
     "tombstones": [],
     "expected": [
-        "BACKLOG.md",
         "CHANGELOG.md",
         "COPYING",
         "INFO",
         "LICENSE",
         "README.md",
-        "SECURITY-AUDIT.md",
         "SECURITY.md",
         "check.php",
         "cli/",
@@ -16,7 +14,6 @@
         "images/",
         "includes/",
         "index.php",
-        "infection.json",
         "js/",
         "lib/",
         "locales/",

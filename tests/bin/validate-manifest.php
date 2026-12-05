@@ -6,7 +6,8 @@
  | Validates that manifest.json's "expected" array matches the plugin's    |
  | actual top-level tree, so the manifest that drives upgrade-time pruning  |
  | cannot silently drift. tests/, phpunit.xml, .git* and .md* are          |
- | excluded, as are whitelisted (user-data) paths. Non-zero exit on drift. |
+ | excluded, as are whitelisted (user-data) paths and the top-level entries |
+ | .gitattributes export-ignores. Non-zero exit on drift.                  |
  +-------------------------------------------------------------------------+
 */
 
@@ -36,6 +37,16 @@ foreach ($whitelist as $entry) {
 	}
 }
 
+// A release archive leaves out what .gitattributes export-ignores, so those
+// development files belong in the checkout but not in 'expected'.
+$exportIgnored = [];
+
+foreach (is_readable($root . '/.gitattributes') ? file($root . '/.gitattributes', FILE_IGNORE_NEW_LINES) : [] as $line) {
+	if (preg_match('#^/?([^\s/]+)/?\s+(?:.*\s)?export-ignore(?:\s|$)#', $line, $m)) {
+		$exportIgnored[$m[1]] = true;
+	}
+}
+
 $actual = [];
 
 foreach (scandir($root) as $entry) {
@@ -43,7 +54,7 @@ foreach (scandir($root) as $entry) {
 		continue;
 	}
 
-	if (strncmp($entry, '.git', 4) === 0 || strncmp($entry, '.md', 3) === 0 || isset($whitelistTop[$entry])) {
+	if (strncmp($entry, '.git', 4) === 0 || strncmp($entry, '.md', 3) === 0 || isset($whitelistTop[$entry]) || isset($exportIgnored[$entry])) {
 		continue;
 	}
 
