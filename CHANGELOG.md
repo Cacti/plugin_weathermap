@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+Issue #390 (unreleased): Remove the stray placeholder from the "1 User"
+translations in it-IT, lv-LV, tr-TR, vi-VN, zh-CN and zh-TW, which Cacti filled
+with the text domain. The "%d Minute" poller interval translations in el-GR,
+sv-SE and tr-TR use `%d` again, with the word for minute. A unit test now
+compares the printf placeholders of every translation with its source string.
+
 Issue #388 (unreleased): Relative TrueType font paths in FONTDEFINE, such as
 `./Vera.ttf`, resolve to an absolute path when the file exists relative to the
 map's configuration directory, the working directory or the plugin directory,

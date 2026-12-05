@@ -338,7 +338,7 @@ msgstr "%d δευτερόλεπτα"
 #: setup.php:266
 #, php-format
 msgid "%d Minute"
-msgstr "% d Μήνα"
+msgstr "%d λεπτό"
 
 #: setup.php:267 setup.php:268
 #, php-format
