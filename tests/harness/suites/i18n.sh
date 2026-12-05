@@ -25,7 +25,7 @@ pot)
 		tar -C /src --exclude=.git --exclude=./tests/Browser/node_modules --exclude=./tests/harness/cache --exclude=./tests/harness/results -cf - . | tar -C tree -xf -
 		# The script exits 0 even when xgettext fails, so the committed template is
 		# removed first: only a template the script wrote can reach the comparison.
-		rm tree/locales/po/cacti.pot
+		rm -f tree/locales/po/cacti.pot
 		sh tree/locales/build_gettext.sh >/out/build_gettext.log 2>&1 || { cat /out/build_gettext.log >&2; exit 1; }
 		[ -s tree/locales/po/cacti.pot ] || { cat /out/build_gettext.log >&2; echo "build_gettext.sh wrote no template" >&2; exit 1; }
 		cp tree/locales/po/cacti.pot /out/regenerated.pot'
