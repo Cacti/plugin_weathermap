@@ -338,7 +338,7 @@ msgstr "%d saniye"
 #: setup.php:266
 #, php-format
 msgid "%d Minute"
-msgstr "% d dakika"
+msgstr "%d Dakika"
 
 #: setup.php:267 setup.php:268
 #, php-format
@@ -1227,7 +1227,7 @@ msgstr "%s Kullanıcıları"
 
 #: weathermap-cacti-plugin-mgmt.php:1071
 msgid "1 User"
-msgstr "%d  Kullanıcı"
+msgstr "1 Kullanıcı"
 
 #: weathermap-cacti-plugin-mgmt.php:1089
 msgid "No Weathermaps Found"
