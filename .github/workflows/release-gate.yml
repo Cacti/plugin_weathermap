@@ -1,0 +1,76 @@
+name: Release Gate
+
+# Runs the suites in tests/harness/manifest.json against one commit and uploads
+# the report. A pull request runs the quick pr profile; any profile, or chosen
+# suites, can be started by hand. It has no schedule, no secrets and no
+# permission to write.
+on:
+  pull_request:
+    branches:
+      - develop
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Suites to run. A release verdict stays incomplete until every tier has a blocking suite.
+        type: choice
+        options: [pr, nightly, release]
+        default: nightly
+      only:
+        description: Optional suite ids to run, separated by spaces. The verdict is then incomplete.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate-${{ github.event.pull_request.number || github.ref }}-${{ inputs.profile || 'pr' }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  gate:
+    name: ${{ inputs.profile || 'pr' }} gate
+    runs-on: ubuntu-24.04
+    # Suites run in series; this covers the sum of their manifest timeouts plus setup.
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The upgrade suite reads an earlier release from its tag and the
+          # coverage suite diffs against the base branch.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Run the gate
+        env:
+          PROFILE: ${{ inputs.profile || 'pr' }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          args=(--profile "$PROFILE")
+          if [[ -n "${ONLY// /}" ]]; then
+            read -r -a ids <<< "$ONLY"
+            for id in "${ids[@]}"; do
+              [[ "$id" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "not a suite id: $id" >&2; exit 2; }
+            done
+            args+=(--only "${ids[@]}")
+          fi
+          python tests/harness/gate.py run "${args[@]}"
+
+      - name: Preserve the report and suite logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-gate-${{ inputs.profile || 'pr' }}
+          path: tests/harness/results/
+          if-no-files-found: error
