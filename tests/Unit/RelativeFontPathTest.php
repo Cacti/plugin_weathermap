@@ -79,7 +79,7 @@ final class RelativeFontPathTest extends TestCase {
 	public function testLeavesAbsoluteMissingAndFaceNamePathsUnchanged(): void {
 		chdir($this->root . '/work');
 
-		foreach (['/custom/font.ttf', '../custom.ttf', 'Vera', 'missing/Vera.ttf', 'C:\\Fonts\\Vera.ttf', ''] as $name) {
+		foreach (['/custom/font.ttf', '../custom.ttf', 'Vera', 'missing/Vera.ttf', 'C:\\Fonts\\Vera.ttf', 'phar://' . $this->root . '/work/Vera.ttf', 'http://example.invalid/Vera.ttf', 'file://' . $this->root . '/work/Vera.ttf', ''] as $name) {
 			self::assertSame($name, wm_font_file($name));
 		}
 	}

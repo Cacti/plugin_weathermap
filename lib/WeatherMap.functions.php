@@ -2024,7 +2024,7 @@ function nice_scalar($number, $kilo = 1000, $decimals = 1) {
  * @param string $file       The FONTDEFINE filename.
  * @param string $configfile The map's configuration file, when known.
  *
- * @return string The runtime font filename; absolute and unresolvable paths are unchanged.
+ * @return string The runtime font filename; absolute, URL and unresolvable paths are unchanged.
  */
 function wm_font_file($file, $configfile = '') {
 	if (preg_match('~^docs/example/Vera[A-Za-z]*\.ttf$~D', $file)) {
@@ -2033,6 +2033,11 @@ function wm_font_file($file, $configfile = '') {
 		if (is_readable($bundled)) {
 			return $bundled;
 		}
+	}
+
+	// Only plain filesystem paths are resolved; a stream-wrapper URL is never probed.
+	if (preg_match('~^[a-z][a-z0-9+.-]*://~i', $file)) {
+		return $file;
 	}
 
 	if ($file === '' || preg_match('~^(?:/|[A-Za-z]:[\\/]|\\\\)~', $file)) {
