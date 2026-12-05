@@ -2298,6 +2298,11 @@ class WeatherMap extends WeatherMapBase {
 			$input    = str_replace("\r", '', $input);
 			$lines    = explode("\n", $input);
 			$filename = '{text insert}';
+
+			if (!$is_include) {
+				// A config fragment has no directory of its own; do not keep the previous map's.
+				$this->font_config_file = '';
+			}
 		} else {
 			wm_debug('ReadConfig Detected that this is a config filename.');
 
