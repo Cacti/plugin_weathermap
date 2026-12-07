@@ -1,11 +1,11 @@
-# GitHub Copilot Instructions
+# AI Coding Agent Instructions
 
 ## Priority Guidelines
 
 When generating code for this repository:
 
 1. **Version Compatibility**: This is a Cacti plugin (`weathermap`, version 1.7) targeting Cacti 1.2.24+
-2. **Context Files**: Prioritize patterns and standards defined in this file (`.github/copilot-instructions.md`)
+2. **Context Files**: Prioritize patterns and standards defined in this file (`AGENTS.md`)
 3. **Codebase Patterns**: When context files don't provide specific guidance, scan the codebase for established patterns
 4. **Architectural Consistency**: Maintain plugin-based architecture extending Cacti core
 5. **Code Quality**: Prioritize security, maintainability, and compatibility in all generated code
@@ -62,6 +62,11 @@ weathermap/                            # Repository root (install to plugins/wea
 
 ### File Headers
 ALL PHP files MUST include the standard GPL v2 license header used throughout this repository (see `setup.php`), crediting "The Cacti Group, Howard Jones".
+
+### JavaScript
+
+- Use jQuery for all JavaScript DOM selection and manipulation, and always reference it through the `$` alias, for example `$('#id')`, `$('.class').addClass('active')`, and `$(document).on('click', '.selector', handler)`.
+- Do not use native DOM APIs to select or manipulate elements (`document.getElementById()`, `document.querySelector()`/`querySelectorAll()`, `getElementsByClassName()`, `innerHTML`, `classList`, `element.style`, `addEventListener()`, and similar), and do not write the long-form `jQuery(...)` in place of `$`.
 
 ## Security Standards
 
