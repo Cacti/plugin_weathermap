@@ -1174,6 +1174,29 @@ function editor_log($str) {
 }
 
 /**
+ * Explain why a map with a skipped INCLUDE cannot be saved from the editor.
+ *
+ * @return string The translated explanation.
+ */
+function wm_editor_skipped_include_text() {
+	return __('This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed.', 'weathermap');
+}
+
+/**
+ * The editor page notice for a map loaded with a skipped INCLUDE.
+ *
+ * @param WeatherMap $map The map the editor loaded.
+ * @return string Escaped HTML, or an empty string when every INCLUDE was read.
+ */
+function wm_editor_skipped_include_notice($map) {
+	if (empty($map->refused_includes)) {
+		return '';
+	}
+
+	return "<div class='wm_warning' id='wm-skipped-include' role='alert'><p>" . html_escape(wm_editor_skipped_include_text()) . '</p></div>';
+}
+
+/**
  * @return void
  */
 function getEditorJs() {
@@ -1226,6 +1249,7 @@ function getEditorJs() {
 		'historyDialog' => __('Save or cancel the open dialog before using Undo or Redo.', 'weathermap'),
 		'historyStorage' => __('Undo and Redo require browser session storage.', 'weathermap'),
 		'saveError' => __('Unable to save changes. Please try again.', 'weathermap'),
+		'skippedInclude' => wm_editor_skipped_include_text(),
 		'staleError' => __('This map has changed since you opened it. Reload the editor before saving your changes.', 'weathermap'),
 		'backgroundColour' => __('Map Background Colour', 'weathermap'),
 		'borderColour' => __('Link Border Colour', 'weathermap'),

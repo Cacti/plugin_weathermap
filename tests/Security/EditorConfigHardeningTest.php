@@ -254,19 +254,80 @@ final class EditorConfigHardeningTest extends TestCase {
 		self::assertDoesNotMatchRegularExpression('/^\s*100M\s*$/m', file_get_contents($this->file));
 	}
 
-	public function testMapWithASkippedIncludeIsNotRewritten(): void {
+	/** Write a map whose INCLUDE names an existing file outside the allowed directories, and return that file. */
+	private function mapWithSkippedInclude(): string {
 		$outside = sys_get_temp_dir() . '/wm-editor-outside-' . bin2hex(random_bytes(6)) . '.conf';
 		file_put_contents($outside, "NODE proto\n LABEL Shared\n");
+		file_put_contents($this->file, "INCLUDE $outside\nNODE a\n TEMPLATE proto\n POSITION 40 50\n");
+		// The skipped INCLUDE and the template it would define are expected warnings.
+		$GLOBALS['weathermap_error_suppress'] = ['', 'WMWARN40'];
+
+		return $outside;
+	}
+
+	public function testMapWithASkippedIncludeIsNotRewritten(): void {
+		$outside = $this->mapWithSkippedInclude();
 
 		try {
-			file_put_contents($this->file, "INCLUDE $outside\nNODE a\n TEMPLATE proto\n POSITION 40 50\n");
 			$before = file_get_contents($this->file);
-			// The skipped INCLUDE and the template it would define are expected warnings.
-			$GLOBALS['weathermap_error_suppress'] = ['', 'WMWARN40'];
 			$this->request('set_node_properties', $this->nodeForm(['node_label' => 'Edited']));
 			setNodeProperties($this->file);
 
 			self::assertSame(422, http_response_code());
+			self::assertSame($before, file_get_contents($this->file));
+		} finally {
+			unlink($outside);
+		}
+	}
+
+	public function testMapWithASkippedIncludeStillLoadsForActionsThatDoNotSave(): void {
+		$outside = $this->mapWithSkippedInclude();
+
+		try {
+			// Editor settings and the image library load the map with the page token but never save it.
+			$this->request('editor_settings');
+			$map          = new WeatherMap;
+			$map->context = 'editor';
+
+			self::assertTrue(wm_editor_read_config($map, $this->file, true));
+			self::assertSame(200, http_response_code());
+			self::assertSame([$outside], $map->refused_includes);
+			self::assertStringContainsString('wm-skipped-include', wm_editor_skipped_include_notice($map));
+		} finally {
+			unlink($outside);
+		}
+	}
+
+	public function testCopyingAMapWithASkippedIncludeIsRefusedCleanly(): void {
+		$outside = $this->mapWithSkippedInclude();
+		$copy    = $this->directory . '/copy.conf';
+
+		try {
+			$GLOBALS['mapdir']         = $this->directory;
+			$GLOBALS['__test_request'] = ['sourcemap' => 'map.conf'];
+			http_response_code(200);
+
+			self::assertFalse(newMapCopy($copy));
+			self::assertSame(422, http_response_code());
+			self::assertFileDoesNotExist($copy);
+		} finally {
+			unlink($outside);
+		}
+	}
+
+	public function testColourSaveOnAMapWithASkippedIncludeExplainsTheRefusal(): void {
+		$outside = $this->mapWithSkippedInclude();
+
+		try {
+			$before = file_get_contents($this->file);
+			$this->request('set_map_colours');
+			$GLOBALS['__test_nfilter_request'] = ['config_revision' => $GLOBALS['__test_request']['config_revision'], 'colours_json' => '{}'];
+			ob_start();
+			wm_editor_colours($this->file, 'set_map_colours');
+			$reply = json_decode(ob_get_clean(), true);
+
+			self::assertSame(422, http_response_code());
+			self::assertSame(wm_editor_skipped_include_text(), $reply['error']);
 			self::assertSame($before, file_get_contents($this->file));
 		} finally {
 			unlink($outside);

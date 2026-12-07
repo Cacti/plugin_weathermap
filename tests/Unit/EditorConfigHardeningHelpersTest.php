@@ -74,6 +74,29 @@ it('removes line breaks from editor text and file names', function (): void {
 		->and(wm_editor_sanitize_file("output/core.html\nx.html", ['html']))->toBe('output/core.htmlx.html');
 });
 
+it('explains a skipped INCLUDE only for maps that have one', function (): void {
+	$clean = new WeatherMap();
+	expect(wm_editor_skipped_include_notice($clean))->toBe('');
+
+	$skipped = new WeatherMap();
+	$skipped->refused_includes = ['/elsewhere/<b>.conf'];
+	$notice = wm_editor_skipped_include_notice($skipped);
+
+	expect(wm_editor_skipped_include_text())->toContain('INCLUDE')
+		->and($notice)->toContain("id='wm-skipped-include'")
+		->and($notice)->toContain(html_escape(wm_editor_skipped_include_text()))
+		->and($notice)->not->toContain('<b>');
+
+	// The editor page prints the notice for the map it loaded.
+	expect(file_get_contents(dirname(__DIR__, 2) . '/weathermap-cacti-plugin-editor.php'))->toContain('wm_editor_skipped_include_notice($map)');
+
+	// The editor script gets the same text for a refused save.
+	ob_start();
+	getEditorJs();
+	$script = ob_get_clean();
+	expect($script)->toContain('"skippedInclude":' . json_encode(wm_editor_skipped_include_text(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
+});
+
 it('accepts a bandwidth only when it is the whole value', function (): void {
 	expect(wm_editor_validate_bandwidth('100M'))->toBeTrue()
 		->and(wm_editor_validate_bandwidth('1.5G'))->toBeTrue()

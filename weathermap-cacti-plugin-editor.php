@@ -177,7 +177,7 @@ switch($action) {
 		break;
 	case 'newmapcopy':
 		if (!newMapCopy($mapfile)) {
-			print __esc('Unable to save changes. Please try again.', 'weathermap');
+			print http_response_code() === 422 ? html_escape(wm_editor_skipped_include_text()) : __esc('Unable to save changes. Please try again.', 'weathermap');
 			exit();
 		}
 
@@ -371,6 +371,7 @@ if ($editor_return_context === 'manage') {
 			</li>
 		</ul>
 	</div>
+	<?php print wm_editor_skipped_include_notice($map); ?>
 	<form id='frmMain' action='<?php print $editor_name ?>' method='post'>
 		<div class='mainArea mapData'>
 			<input id='xycapture' name='xycapture' width='<?php print html_escape($editor_width); ?>' height='<?php print html_escape($editor_height); ?>' data-width='<?php print html_escape($editor_width); ?>' data-height='<?php print html_escape($editor_height); ?>' style='display:none' type='image' src='<?php print html_escape($imageurl); ?>' />
