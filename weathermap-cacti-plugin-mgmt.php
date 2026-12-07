@@ -976,19 +976,7 @@ function maplist() {
 		}
 	}
 
-	if (($last_finish_time - $last_start_time) > $poller_interval) {
-		if (($last_started != $last_finished) && ($last_started != '')) {
-			print '<div align="center" class="wm_warning"><p>';
-
-			print __esc('Last time it ran, Weathermap did NOT complete it\'s run. It failed during processing for \'%s\'', $last_started, 'weathermap');
-
-			print __('This <strong>may</strong> have affected other plugins that run during the poller process.', 'weathermap') . '</p><p>';
-
-			print __('You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information.', 'weathermap');
-
-			print '</p></div>';
-		}
-	}
+	print weathermap_poller_warning_html($last_started, $last_finished, $last_start_time, $last_finish_time, $poller_interval);
 
 	// ================= input validation and session storage =================
 	$filters = [

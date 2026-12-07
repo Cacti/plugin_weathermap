@@ -24,28 +24,25 @@
 
 /*
  * The map list warns when the last poller run stopped part way through a map,
- * naming the configuration file it was processing. Run the page's own block
- * with a file name holding markup and check that the name is encoded.
+ * naming the configuration file it was processing. The file name holds markup
+ * here and must be encoded.
  */
+
+beforeAll(function (): void {
+	require_once dirname(__DIR__, 2) . '/lib/poller-common.php';
+});
+
 it('encodes the unfinished map name in the poller warning', function (): void {
-	$source = file_get_contents(dirname(__DIR__, 2) . '/weathermap-cacti-plugin-mgmt.php');
-	$start  = strpos($source, 'if (($last_finish_time - $last_start_time) > $poller_interval) {');
-	$end    = strpos($source, "print '</p></div>';", $start);
-	$end    = strpos($source, '}', strpos($source, '}', $end) + 1) + 1;
-
-	expect($start)->toBeInt()->and($end)->toBeGreaterThan($start);
-
-	$last_started     = "core<b id='wm-marker'>.conf";
-	$last_finished    = 'edge.conf';
-	$last_start_time  = 100;
-	$last_finish_time = 1000;
-	$poller_interval  = 300;
-
-	ob_start();
-	eval(substr($source, $start, $end - $start));
-	$html = ob_get_clean();
+	$html = weathermap_poller_warning_html("core<b id='wm-marker'>.conf", 'edge.conf', 100, 1000, 300);
 
 	expect($html)->toContain('wm_warning')
 		->and($html)->toContain('core&lt;b id=&apos;wm-marker&apos;&gt;.conf')
 		->and($html)->not->toContain('<b id=');
+});
+
+it('warns only when the last run overran and stopped on a map', function (): void {
+	expect(weathermap_poller_warning_html('core.conf', 'core.conf', 100, 1000, 300))->toBe('')
+		->and(weathermap_poller_warning_html('', 'edge.conf', 100, 1000, 300))->toBe('')
+		->and(weathermap_poller_warning_html('core.conf', 'edge.conf', 100, 200, 300))->toBe('')
+		->and(weathermap_poller_warning_html('core.conf', 'edge.conf', 100, 1000, 300))->toContain('core.conf');
 });
