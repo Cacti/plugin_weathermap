@@ -87,9 +87,7 @@ HOOKED_PAGES = ["index.php", "plugins.php", "settings.php?tab=wmap", "graph_view
 # Pages left out of the crawl because opening them shows a known defect. The
 # reason starts with the issue URL once one is filed, or with `defect:` and the
 # file and line until then; fixing the defect means deleting the entry.
-KNOWN_DEFECTS = {
-    f"{PLUGIN}/check.php": "https://github.com/Cacti/plugin_weathermap/issues/389 check.php:99 reads 'Loaded Configuration File' from parsed phpinfo() rows whose names keep a trailing space, so every visit logs an undefined array key warning",
-}
+KNOWN_DEFECTS: dict[str, str] = {}
 # Pages an anonymous visitor must be sent to the login form for.
 ANONYMOUS_DENIED = [f"{PLUGIN}/{MANAGER}", f"{PLUGIN}/{EDITOR}?mapname=simple.conf", f"{PLUGIN}/check.php", f"{PLUGIN}/{VIEWER}"]
 
@@ -268,16 +266,17 @@ def crawl(args: argparse.Namespace) -> int:
     urls, missing = page_urls([f for f in args.realms.split(",") if f], root, args.hash)
     session = admin_session(args)
 
-    results, skipped = [], []
+    results, skipped, stale = [], [], []
     for url, image in urls:
-        if url in KNOWN_DEFECTS:
-            skipped.append({"url": url, "reason": KNOWN_DEFECTS[url]})
-            continue
         status, headers, body = session.get(url)
         found = judge_image(status, headers, body) if image else judge(status, headers, body)
+        if url in KNOWN_DEFECTS:
+            # A skip must not outlive its defect: a page that opens cleanly again is reported.
+            (skipped if found else stale).append({"url": url, "reason": KNOWN_DEFECTS[url]})
+            continue
         results.append({"url": url, "status": status, "problems": found})
 
-    report = {"pages": results, "skipped": skipped, "registered_but_missing": missing}
+    report = {"pages": results, "skipped": skipped, "stale_skips": stale, "registered_but_missing": missing}
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=2), encoding="utf-8")
 
@@ -288,10 +287,12 @@ def crawl(args: argparse.Namespace) -> int:
             print(f"       {problem}", file=sys.stderr)
     for entry in skipped:
         print(f"skip {entry['url']}: {entry['reason']}")
+    for entry in stale:
+        print(f"stale skip {entry['url']}: the page opens cleanly now, so delete its KNOWN_DEFECTS entry: {entry['reason']}", file=sys.stderr)
     for name in missing:
         print(f"note: realm file {name} is registered but is not in the tree", file=sys.stderr)
-    print(f"{len(results)} pages crawled, {len(failed)} with problems, {len(skipped)} skipped for known defects.")
-    return 1 if failed else 0
+    print(f"{len(results)} pages crawled, {len(failed)} with problems, {len(skipped)} skipped for known defects, {len(stale)} stale skips.")
+    return 1 if failed or stale else 0
 
 
 def refusals(args: argparse.Namespace) -> int:

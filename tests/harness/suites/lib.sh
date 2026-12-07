@@ -14,6 +14,11 @@ CACHE="${WEATHERMAP_GATE_CACHE:-$GATE_DIR/cache}"
 PEST_REF="${WEATHERMAP_GATE_PEST_REF:-f3ff777992875740e4665fedfe2eff8335f5b894}"
 COMPOSER_IMAGE='composer:2@sha256:4d71c3c2109c61d5415544264b59ad4087e4c5b7244481723664138fd36d5040'
 CACTI_REF="${WEATHERMAP_GATE_CACTI_REF:-1.2.x}"
+CACTI_REPO="${WEATHERMAP_GATE_CACTI_REPO:-https://github.com/Cacti/cacti.git}"
+# The Cacti commit every suite runs against, so a verdict is for one plugin commit
+# and one core commit. Move it by editing tests/harness/cacti-commit, or per run
+# with WEATHERMAP_GATE_CACTI_COMMIT.
+CACTI_COMMIT="${WEATHERMAP_GATE_CACTI_COMMIT:-$(tr -d '[:space:]' < "$GATE_DIR/cacti-commit" 2>/dev/null || true)}"
 
 say() { printf '[gate] %s\n' "$*" >&2; }
 die() { printf '[gate] %s\n' "$*" >&2; exit 1; }
@@ -55,21 +60,31 @@ image() {
 	printf '%s\n' "$tag"
 }
 
-# A Cacti 1.2.x checkout. It carries the committed runtime vendor tree that
-# the unit suite bootstraps from, the jQuery UI build the browser checks load
-# and the schema the live suites install.
+# A Cacti 1.2.x checkout at the pinned commit. It carries the committed runtime
+# vendor tree that the unit suite bootstraps from, the jQuery UI build the
+# browser checks load and the schema the live suites install. The commit is
+# printed on every use, so it lands in each suite's log.
 cacti_tree() {
 	if [[ -n "${WEATHERMAP_GATE_CACTI:-}" ]]; then
+		say "Cacti tree $WEATHERMAP_GATE_CACTI at $(git -C "$WEATHERMAP_GATE_CACTI" rev-parse HEAD 2>/dev/null || printf 'an unrecorded commit')"
 		printf '%s\n' "$WEATHERMAP_GATE_CACTI"
 		return
 	fi
-	if [[ ! -f "$CACHE/cacti/include/cacti_version" ]]; then
-		say "cloning Cacti $CACTI_REF"
-		mkdir -p "$CACHE"
-		git clone --quiet --depth 1 --branch "$CACTI_REF" https://github.com/Cacti/cacti.git "$CACHE/cacti" \
-			|| die "could not clone Cacti $CACTI_REF"
+	[[ "$CACTI_COMMIT" =~ ^[0-9a-f]{40}$ ]] || die "the pinned Cacti commit is not a full commit hash: $CACTI_COMMIT"
+	local dir="$CACHE/cacti"
+	# The cache sits inside the plugin's own checkout, so ask for this directory's own
+	# repository (.git), not whichever one git finds above it.
+	if [[ ! -e "$dir/.git" || "$(git -C "$dir" rev-parse HEAD 2>/dev/null || true)" != "$CACTI_COMMIT" ]]; then
+		say "fetching Cacti $CACTI_REF at $CACTI_COMMIT"
+		mkdir -p "$dir"
+		[[ -e "$dir/.git" ]] || git -C "$dir" init --quiet || die "could not create $dir"
+		git -C "$dir" fetch --quiet --depth 1 "$CACTI_REPO" "$CACTI_COMMIT" \
+			&& git -C "$dir" checkout --quiet --detach FETCH_HEAD \
+			|| die "could not fetch Cacti $CACTI_COMMIT from $CACTI_REPO"
+		[[ "$(git -C "$dir" rev-parse HEAD)" == "$CACTI_COMMIT" ]] || die "the Cacti checkout is not at $CACTI_COMMIT"
 	fi
-	printf '%s\n' "$CACHE/cacti"
+	say "Cacti $CACTI_REF at $CACTI_COMMIT"
+	printf '%s\n' "$dir"
 }
 
 # The locked Pest harness the plugin's CI installs next to the Cacti fixture.
