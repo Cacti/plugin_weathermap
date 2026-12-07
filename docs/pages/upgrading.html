@@ -49,6 +49,8 @@
         <p>Older background/icon paths may be migrated into <code>images/backgrounds/</code> and
         <code>images/objects/</code>, with configuration references updated. Ensure the relevant
         accounts can perform migration, and inspect customised paths and INCLUDE files afterward.
+        INCLUDE now reads only <code>.conf</code> files in <code>configs/</code> or beside the map;
+        move or rename any other included file and update its INCLUDE line.
         Do not move images by hand without updating every reference.</p>
         <p>The old cacti-resources/editor-resources and OverLib dependency are no longer the
         current UI implementation. Do not restore old editor-config.php instructions. Current

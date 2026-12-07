@@ -297,11 +297,14 @@ try {
 		$assetMap->nodes['A']->config_override = "NODE A\n POSITION 20 20\n ICON $spelling\n";
 		image_format_assert(!$assetMap->WriteConfig($config), 'raw override cannot bypass missing-image validation');
 	}
-	$missingInclude = $temporary . '/missing-asset.inc';
+	// INCLUDE reads .conf files beside the map, so the include sits in configs/ with it.
+	$missingInclude = $root . '/configs/missing-asset-' . bin2hex(random_bytes(4)) . '.conf';
 	file_put_contents($missingInclude, "BACKGROUND ./images/backgrounds/$missingName\n");
 	file_put_contents($config, "INCLUDE $missingInclude\n");
-	$copyMap = new WeatherMap; $copyMap->ReadConfig($config);
-	image_format_assert(!$copyMap->WriteConfig($temporary . '/copy.conf', true) && !is_file($temporary . '/copy.conf'), 'copy rejects inherited missing image in normalized spelling');
+	try {
+		$copyMap = new WeatherMap; $copyMap->ReadConfig($config);
+		image_format_assert(!$copyMap->WriteConfig($temporary . '/copy.conf', true) && !is_file($temporary . '/copy.conf'), 'copy rejects inherited missing image in normalized spelling');
+	} finally { unlink($missingInclude); }
 	file_put_contents($config, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
 	$baseline = new WeatherMap; $baseline->ReadConfig($config);
 	$baseline->background = './images/backgrounds/' . basename($protected);

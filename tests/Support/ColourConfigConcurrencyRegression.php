@@ -527,7 +527,8 @@ function wm_fixture_revision($file, $callback) {
 		// Saving preserves root INCLUDE spelling and does not flatten nested includes.
 		$portable = $dir . '/portable'; $copied = $dir . '/portable-copy';
 		mkdir($portable); mkdir($copied);
-		$absoluteInclude = $dir . '/absolute.conf'; file_put_contents($absoluteInclude, "SCALE Absolute 0 100 1 2 3\n");
+		// INCLUDE reads only from configs/ or beside the map; configs/ is the one place both copies share.
+		$absoluteInclude = $plugin . '/configs/wm-portable-' . bin2hex(random_bytes(6)) . '.conf'; file_put_contents($absoluteInclude, "SCALE Absolute 0 100 1 2 3\n");
 		file_put_contents($portable . '/nested.conf', "SCALE Nested 0 100 10 20 30\n");
 		file_put_contents($portable . '/shared.conf', "INCLUDE nested.conf\nSCALE Shared 0 100 30 40 50\n");
 		file_put_contents($portable . '/main.conf', "WIDTH 100\nHEIGHT 100\nINCLUDE shared.conf\nINCLUDE $absoluteInclude\n");
@@ -562,6 +563,7 @@ function wm_fixture_revision($file, $callback) {
 		echo "Colour concurrent configuration regression PASS\n";
 	} finally {
 		$GLOBALS['config_fault'] = '';
+		if (isset($absoluteInclude) && is_file($absoluteInclude)) unlink($absoluteInclude);
 		$cleanup = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
 		foreach ($cleanup as $entry) {
 			if ($entry->isDir() && !$entry->isLink()) rmdir($entry->getPathname()); else unlink($entry->getPathname());

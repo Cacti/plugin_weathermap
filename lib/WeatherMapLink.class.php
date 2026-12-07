@@ -1131,8 +1131,8 @@ class WeatherMapLink extends WeatherMapItem {
 		$js .= '"id":' . $this->id . ', ';
 
 		if (isset($this->a)) {
-			$js .= 'a:"' . $this->a->name . '", ';
-			$js .= 'b:"' . $this->b->name . '", ';
+			$js .= 'a:' . js_escape($this->a->name) . ', ';
+			$js .= 'b:' . js_escape($this->b->name) . ', ';
 		}
 
 		$js .= 'width:"' . $this->width . '", ';
@@ -1192,8 +1192,8 @@ class WeatherMapLink extends WeatherMapItem {
 		$js .= '"id":' . $this->id . ', ';
 
 		if (isset($this->a)) {
-			$js .= '"a":"' . $this->a->name . '", ';
-			$js .= '"b":"' . $this->b->name . '", ';
+			$js .= '"a":' . js_escape($this->a->name) . ', ';
+			$js .= '"b":' . js_escape($this->b->name) . ', ';
 		}
 
 		if ($complete) {

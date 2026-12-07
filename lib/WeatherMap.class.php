@@ -260,6 +260,8 @@ class WeatherMap extends WeatherMapBase {
 	var $included_files = [];
 	// Root directives retain their portable spelling; included_files tracks loaded paths.
 	var $include_directives = [];
+	/** @var array<string> INCLUDE targets that exist but were not read; saving would drop what they define. */
+	var $refused_includes = [];
 	var $colour_overrides = [];
 	/** @var ?array */
 	var $usage_stats    = [];
@@ -2267,6 +2269,40 @@ class WeatherMap extends WeatherMapBase {
 	}
 
 	/**
+	 * Decide whether an INCLUDE directive may be read.
+	 *
+	 * The target must resolve, after symlinks and `..`, to a .conf file inside
+	 * the plugin's configs directory or inside the directory of the main map
+	 * file. A config fragment has no directory of its own, so only configs/
+	 * applies to it. The editor, poller and management pages read maps from
+	 * configs/, so for them both directories are the same.
+	 *
+	 * @param string $path The directive's path, relative to the working directory.
+	 * @return bool Whether the file may be included.
+	 */
+	function include_allowed($path) {
+		$real = realpath($path);
+
+		if ($real === false || !is_file($real) || strtolower(pathinfo($real, PATHINFO_EXTENSION)) !== 'conf') {
+			return false;
+		}
+
+		$roots = [realpath(dirname(__DIR__) . '/configs')];
+
+		if ($this->font_config_file !== '') {
+			$roots[] = realpath(dirname($this->font_config_file));
+		}
+
+		foreach ($roots as $root) {
+			if ($root !== false && strpos($real, rtrim($root, '/\\') . DIRECTORY_SEPARATOR) === 0) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * @param mixed $input
 	 * @param bool $is_include
 	 * @return bool
@@ -2274,7 +2310,7 @@ class WeatherMap extends WeatherMapBase {
 	function ReadConfig($input, $is_include = false) {
 		require_once __DIR__ . '/WeatherMap.config.php';
 		global $config, $weathermap_error_suppress;
-		if (!$is_include) { $this->config_revision = null; if (strpos($input, "\n") === false && strpos($input, "\r") === false) { $this->config_dependencies = []; $this->config_root_identity = []; $this->included_scale_names = []; $this->included_files = []; $this->include_directives = []; $this->has_includes = false; $this->colour_overrides = []; } }
+		if (!$is_include) { $this->config_revision = null; if (strpos($input, "\n") === false && strpos($input, "\r") === false) { $this->config_dependencies = []; $this->config_root_identity = []; $this->included_scale_names = []; $this->included_files = []; $this->include_directives = []; $this->refused_includes = []; $this->has_includes = false; $this->colour_overrides = []; } }
 
 		$curnode    = null;
 		$curlink    = null;
@@ -2715,13 +2751,19 @@ class WeatherMap extends WeatherMapBase {
 						$this->include_directives[] = $matches[1];
 						$this->has_includes = true;
 					}
-					if (file_exists($matches[1])) {
+					// include_allowed() resolves with realpath(), so a refused or missing
+					// path is never opened, and both give the same warning.
+					if ($this->include_allowed($matches[1])) {
 						wm_debug("Including '{$matches[1]}'");
 
 						$this->ReadConfig($matches[1], true);
 						$last_seen = 'GLOBAL';
 					} else {
-						wm_warn("INCLUDE File '{$matches[1]}' not found!");
+						if (realpath($matches[1]) !== false) {
+							$this->refused_includes[] = $matches[1];
+						}
+
+						wm_warn("INCLUDE File '{$matches[1]}' not found, or not a .conf file in the configs directory or beside the map. Skipping it.");
 					}
 
 					$linematched++;
@@ -3707,6 +3749,11 @@ class WeatherMap extends WeatherMapBase {
 	/** Save generated configuration using the existing atomic revision checks. */
 	function WriteConfig($filename, $createOnly = false, $expectedRevision = null, $heldLock = null) {
 		require_once __DIR__ . '/WeatherMap.config.php';
+		if ($this->refused_includes !== []) {
+			// Items defined by a skipped INCLUDE would be rewritten without it.
+			wm_warn('Not saving the map: it has an INCLUDE that was skipped. Move the included file into the configs directory with a .conf name.');
+			return false;
+		}
 		$contents = $this->ConfigText();
 		if ($contents === false) return false;
 

@@ -72,6 +72,11 @@ function wm_editor_read_config($map, $mapfile, $requireRevision = false) {
 		http_response_code(404);
 		return false;
 	}
+	// A skipped INCLUDE makes the map unsaveable; refuse edits before they are attempted.
+	if ($requireRevision && $map->refused_includes !== []) {
+		http_response_code(422);
+		return false;
+	}
 	$revision = get_nfilter_request_var('config_revision');
 	if (($requireRevision && (!is_string($revision) || $revision === '')) || ($revision !== null && $revision !== '' && (!is_string($revision) || !hash_equals(\WeathermapConfig\snapshotRevision($map->config_revision, $map->config_dependencies, $map->config_root_identity), $revision)))) {
 		http_response_code(409);
@@ -329,8 +334,13 @@ function setNodeProperties($mapfile) {
 	$node_name     = get_nfilter_request_var('node_name');
 	$new_node_name = get_nfilter_request_var('node_new_name');
 
+	// A name the editor cannot store safely keeps the current name; the other properties are still saved.
+	if (!wm_editor_valid_node_name($new_node_name)) {
+		$new_node_name = $node_name;
+	}
+
 	// first check if there's a rename...
-	if ($node_name != $new_node_name && strpos($new_node_name, ' ') === false) {
+	if ($node_name != $new_node_name) {
 		if (!isset($map->nodes[$new_node_name])) {
 			// we need to rename the node first.
 			$newnode                    = $map->nodes[$node_name];
@@ -405,7 +415,7 @@ function setNodeProperties($mapfile) {
 	} elseif (get_nfilter_request_var('node_iconfilename') == '--AICON--') {
 		// $map->nodes[$new_node_name]->iconfile = '--AICON--';
 	} else {
-		$iconfile                             = stripslashes(get_nfilter_request_var('node_iconfilename'));
+		$iconfile                             = str_replace(["\r", "\n"], '', stripslashes(get_nfilter_request_var('node_iconfilename')));
 		$map->nodes[$new_node_name]->iconfile = $iconfile;
 	}
 
@@ -598,13 +608,17 @@ function setMapStyle($mapfile) {
 	}
 
 	$map->keyfont             = get_filter_request_var('mapstyle_legendfont');
-	$map->keystyle['DEFAULT'] = get_nfilter_request_var('mapstyle_keystyle');
+	// Only the styles the KEYSTYLE parser reads; anything else keeps the current style.
+	$keystyle = get_nfilter_request_var('mapstyle_keystyle');
+	if (is_string($keystyle) && wm_editor_validate_one_of($keystyle, ['classic', 'horizontal', 'vertical', 'inverted', 'tags'], false)) {
+		$map->keystyle['DEFAULT'] = strtolower($keystyle);
+	}
 
 	$inheritables = [
-		['link', 'labelstyle',    'mapstyle_linklabels', ''],
+		['link', 'labelstyle',    'mapstyle_linklabels', ['bits', 'percent', 'unformatted', 'none']],
 		['link', 'overlibwidth',  'mapstyle_linkwidth',  'int'],
 		['link', 'overlibheight', 'mapstyle_linkheight', 'int'],
-		['link', 'arrowstyle',    'mapstyle_arrowstyle', ''],
+		['link', 'arrowstyle',    'mapstyle_arrowstyle', ['classic', 'compact']],
 
 		['node', 'labelfont',     'mapstyle_nodefont',   'int'],
 		['node', 'overlibwidth',  'mapstyle_nodewidth',  'int'],

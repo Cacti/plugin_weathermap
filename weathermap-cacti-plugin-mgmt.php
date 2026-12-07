@@ -980,7 +980,7 @@ function maplist() {
 		if (($last_started != $last_finished) && ($last_started != '')) {
 			print '<div align="center" class="wm_warning"><p>';
 
-			print __('Last time it ran, Weathermap did NOT complete it\'s run. It failed during processing for \'%s\'', $last_started);
+			print __esc('Last time it ran, Weathermap did NOT complete it\'s run. It failed during processing for \'%s\'', $last_started, 'weathermap');
 
 			print __('This <strong>may</strong> have affected other plugins that run during the poller process.', 'weathermap') . '</p><p>';
 
