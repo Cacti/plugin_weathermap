@@ -243,8 +243,9 @@ function display_datasources() {
  * @return mixed
  */
 function wm_editor_sanitize_uri($str) {
-	static $drop_char_match   =   [' ', '^', '$', '<', '>', '`', '\'', '"', '|', '+', '[', ']', '{', '}', ';', '!', '%'];
-	static $drop_char_replace = ['', '', '',  '',  '',  '',  '',   '',  '',  '',  '',  '',  '',  '',  '',  '', ''];
+	// CR and LF would start a new line in the saved map configuration.
+	static $drop_char_match   =   [' ', '^', '$', '<', '>', '`', '\'', '"', '|', '+', '[', ']', '{', '}', ';', '!', '%', "\r", "\n"];
+	static $drop_char_replace = ['', '', '',  '',  '',  '',  '',   '',  '',  '',  '',  '',  '',  '',  '',  '', '', '', ''];
 
 	return str_replace($drop_char_match, $drop_char_replace, urldecode($str));
 }
@@ -255,8 +256,9 @@ function wm_editor_sanitize_uri($str) {
  * @return mixed
  */
 function wm_editor_sanitize_string($str) {
-	static $drop_char_match   = ['<', '>'];
-	static $drop_char_replace = ['', ''];
+	// CR and LF would start a new line in the saved map configuration.
+	static $drop_char_match   = ['<', '>', "\r", "\n"];
+	static $drop_char_replace = ['', '', '', ''];
 
 	return str_replace($drop_char_match, $drop_char_replace, html_escape($str));
 }
@@ -330,7 +332,8 @@ function wm_editor_option($label, array $attributes = []) {
  * @return bool
  */
 function wm_editor_validate_bandwidth($bw) {
-	if (preg_match('/^(\d+\.?\d*[KMGT]?)$/', $bw)) {
+	// D: a trailing newline would otherwise match and start a new config line.
+	if (preg_match('/^(\d+\.?\d*[KMGT]?)$/D', $bw)) {
 		return true;
 	}
 
@@ -404,6 +407,23 @@ function wm_editor_action_is_permitted($raw_action, $action) {
 	cacti_log('WARNING: Invalid Weathermap editor action rejected: ' . $safe_raw, false, 'WEATHERMAP');
 
 	return false;
+}
+
+/**
+ * Check a new node name entered in the editor.
+ *
+ * Node names are written as `NODE name` and as link ends in `NODES a b`, and
+ * the editor prints them into its inline script. A name must therefore be one
+ * word with no control characters, and no quote, angle bracket or backslash.
+ * A colon is refused too: NODES reads a trailing `:N`, `:NE10` and so on as
+ * an offset, so such a name would not survive a reload.
+ * Names already in a map file are not checked here; they are escaped on output.
+ *
+ * @param  mixed $name The requested name.
+ * @return bool  Whether the name may be used.
+ */
+function wm_editor_valid_node_name($name) {
+	return is_string($name) && $name !== '' && !preg_match('/[\x00-\x20\x7f"\'<>:\\\\]/', $name);
 }
 
 // Labels for Nodes, Links and Scales shouldn't have spaces in
@@ -815,6 +835,10 @@ function wm_editor_image_option($entry, $selected = null) {
 }
 
 /**
+ * Apply map-wide style choices to the DEFAULT node or link and to the items
+ * that still inherit them. The fourth field of each row is 'int', 'float', or
+ * a list of the only values accepted; any other value leaves the field as it is.
+ *
  * @param  WeatherMap $map
  * @param  mixed      $inheritables
  * @return void
@@ -827,7 +851,11 @@ function handle_inheritance(&$map, &$inheritables) {
 
 		$new = get_nfilter_request_var($formname);
 
-		if ($validation != '') {
+		if (is_array($validation)) {
+			if (!in_array($new, $validation, true)) {
+				continue;
+			}
+		} elseif ($validation != '') {
 			switch($validation) {
 				case 'int':
 					$new = intval($new);
@@ -1146,6 +1174,29 @@ function editor_log($str) {
 }
 
 /**
+ * Explain why a map with a skipped INCLUDE cannot be saved from the editor.
+ *
+ * @return string The translated explanation.
+ */
+function wm_editor_skipped_include_text() {
+	return __('This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed.', 'weathermap');
+}
+
+/**
+ * The editor page notice for a map loaded with a skipped INCLUDE.
+ *
+ * @param WeatherMap $map The map the editor loaded.
+ * @return string Escaped HTML, or an empty string when every INCLUDE was read.
+ */
+function wm_editor_skipped_include_notice($map) {
+	if (empty($map->refused_includes)) {
+		return '';
+	}
+
+	return "<div class='wm_warning' id='wm-skipped-include' role='alert'><p>" . html_escape(wm_editor_skipped_include_text()) . '</p></div>';
+}
+
+/**
  * @return void
  */
 function getEditorJs() {
@@ -1198,6 +1249,7 @@ function getEditorJs() {
 		'historyDialog' => __('Save or cancel the open dialog before using Undo or Redo.', 'weathermap'),
 		'historyStorage' => __('Undo and Redo require browser session storage.', 'weathermap'),
 		'saveError' => __('Unable to save changes. Please try again.', 'weathermap'),
+		'skippedInclude' => wm_editor_skipped_include_text(),
 		'staleError' => __('This map has changed since you opened it. Reload the editor before saving your changes.', 'weathermap'),
 		'backgroundColour' => __('Map Background Colour', 'weathermap'),
 		'borderColour' => __('Link Border Colour', 'weathermap'),

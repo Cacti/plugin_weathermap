@@ -44,6 +44,33 @@
 // this is the easiest way to keep it all consistent!
 
 /**
+ * The map list's warning that the last poller run did not finish.
+ *
+ * Shown when the last run took longer than the poller interval and stopped on
+ * a different map from the one it last finished. The map name comes from a
+ * setting written by the poller, so it is encoded.
+ *
+ * @param string $last_started     Config file of the last map started.
+ * @param string $last_finished    Config file of the last map finished.
+ * @param int    $last_start_time  When the last run started (Unix time).
+ * @param int    $last_finish_time When the last run finished (Unix time).
+ * @param int    $poller_interval  Cacti's poller interval in seconds.
+ *
+ * @return string The warning HTML, or an empty string when there is nothing to report.
+ */
+function weathermap_poller_warning_html($last_started, $last_finished, $last_start_time, $last_finish_time, $poller_interval) {
+	if (($last_finish_time - $last_start_time) <= $poller_interval || $last_started == $last_finished || $last_started == '') {
+		return '';
+	}
+
+	return '<div align="center" class="wm_warning"><p>'
+		. __esc('Last time it ran, Weathermap did NOT complete it\'s run. It failed during processing for \'%s\'', $last_started, 'weathermap')
+		. __('This <strong>may</strong> have affected other plugins that run during the poller process.', 'weathermap') . '</p><p>'
+		. __('You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information.', 'weathermap')
+		. '</p></div>';
+}
+
+/**
  * Confines a user-configured output path to the plugin's own output directory.
  *
  * The OUTPUTFILE / HTMLOUTPUTFILE / IMAGEOUTPUTFILE / DATAOUTPUTFILE map

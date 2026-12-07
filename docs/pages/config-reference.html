@@ -3302,6 +3302,15 @@ SET key_hidepercent_DEFAULT 1
           <p>Reads another configuration file. Place INCLUDE in the global section, before the
           first NODE or LINK. Included files may supply global settings, scales, fonts and complete
           node/link templates; define a template before using it.</p>
+          <p>The included file must be a <code>.conf</code> file inside the plugin's
+          <code>configs</code> directory or inside the directory of the map that includes it,
+          after symbolic links and <code>..</code> are resolved. Any other INCLUDE is skipped with
+          a warning, written to the Cacti log or, when the editor code is loaded, to the web
+          server's error log. When a skipped INCLUDE names a file that exists,
+          the map cannot be saved until the INCLUDE is fixed, so the items the file defines are not
+          lost; the editor shows a notice when it opens such a map. An INCLUDE of a missing file is
+          skipped as before and does not block saving. Maps managed by the plugin live in
+          <code>configs</code>, so keep shared include files there too.</p>
           <p>Use paths appropriate to the plugin's working directory and keep the files available
           to both editor and poller. Relative directive paths remain relative when saved. The
           editor tracks included configuration dependencies and refuses stale saves when those

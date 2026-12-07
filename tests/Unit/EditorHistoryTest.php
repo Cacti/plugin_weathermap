@@ -553,7 +553,7 @@ final class EditorHistoryTest extends TestCase {
 	public function testRedoCannotReintroduceADeletedImageUsedOnlyThroughAnExternalInclude(): void {
 		$asset = 'images/objects/history-include-' . bin2hex(random_bytes(6)) . '.png';
 		file_put_contents($asset, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX1sAAAAASUVORK5CYII='));
-		$include = $this->directory . '/external.inc';
+		$include = $this->directory . '/external-include.conf';
 		file_put_contents($include, "NODE included\n LABEL Included\n ICON $asset\n POSITION 300 100\n");
 		$original = file_get_contents($this->file);
 		try {

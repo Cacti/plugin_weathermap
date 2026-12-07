@@ -915,6 +915,11 @@ function form_submit(event) {
 				window.alert(wmEditorText.staleError);
 				return;
 			}
+			// 422 has other causes; the notice is printed only for a map with a skipped INCLUDE.
+			if (xhr && xhr.status === 422 && $('#wm-skipped-include').length && wmEditorText.skippedInclude) {
+				window.alert(wmEditorText.skippedInclude);
+				return;
+			}
 			if (savingNote) {
 				if (noteAction !== 'set_note_properties') show_note(noteTarget);
 				$('#wm-note-error').text(wmEditorText.noteError).show();

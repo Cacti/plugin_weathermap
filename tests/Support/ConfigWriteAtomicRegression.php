@@ -352,7 +352,8 @@ function wm_fixture_revision($file, $callback) {
 		file_put_contents($copyAssetFile, $validAsset); atomic_assert($copyMap->WriteConfig($dir . '/valid-copy.conf', true), 'copy with existing inherited image succeeds');
 		unlink($copyAssetFile); file_put_contents($file, $original);
 
-		$includeAsset = $dir . '/image-include.conf';
+		// In configs/, so both the map beside it and the managed copy in configs/ may INCLUDE it.
+		$includeAsset = $plugin . '/configs/wm-image-include-' . bin2hex(random_bytes(6)) . '.conf';
 		file_put_contents($includeAsset, "NODE Inherited\n POSITION 20 20\n ICON images/objects/missing-included-image.png\n");
 		file_put_contents($file, "INCLUDE " . $includeAsset . "\n" . $original);
 		$includedImageMap = new \WeatherMap; $includedImageMap->ReadConfig($file);
@@ -757,6 +758,7 @@ function wm_fixture_revision($file, $callback) {
 		echo "Atomic configuration write and locking regression PASS\n";
 	} finally {
 		$GLOBALS['config_fault'] = '';
+		if (isset($includeAsset) && is_file($includeAsset)) unlink($includeAsset);
 		foreach (glob($dir . '/*') as $path) unlink($path);
 		foreach (glob($dir . '/.wm-config-*') as $path) unlink($path);
 		if (is_file($dir . '/.weathermap-config.lock')) unlink($dir . '/.weathermap-config.lock');

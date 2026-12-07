@@ -1,5 +1,24 @@
 # CHANGELOG.md
 
+Editor and configuration hardening (unreleased): The editor escapes the node
+names at each end of a link in its map script, as it already did for the other
+link fields. Renaming a node in the editor accepts only a single word with no
+quote, angle bracket, colon, backslash or control character; names already in a
+map file are unchanged and are escaped on output. The map style form accepts
+only the legend, link label and arrow styles the configuration reader knows,
+carriage returns and line feeds are removed from map titles, legend and
+timestamp text, node labels, link comments, icon, background and output file
+names, and link bandwidths must be the whole value, so a value entered in the
+editor stays on its own configuration line. INCLUDE reads only `.conf` files
+inside the plugin's `configs` directory or beside the map that includes them,
+after resolving symbolic links, and logs a warning for any other path. When such
+a skipped INCLUDE names a file that exists, the map is not saved, so the items
+that file defines are not lost; the editor still opens the map, shows a notice
+and explains a refused save. An INCLUDE of a missing file is skipped as before
+and does not block saving. Move other included files into `configs/` with a
+`.conf` name and update the INCLUDE line. The map list's warning about an
+unfinished poller run encodes the configuration file name it shows.
+
 Issue #390 (unreleased): Remove the stray placeholder from the "1 User"
 translations in it-IT, lv-LV, tr-TR, vi-VN, zh-CN and zh-TW, which Cacti filled
 with the text domain. The "%d Minute" poller interval translations in el-GR,

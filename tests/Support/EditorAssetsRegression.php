@@ -301,7 +301,7 @@ try {
 	$precisionReload = new WeatherMap; $precisionReload->ReadConfig($styleRoot);
 	assets_assert($precisionReload->colours['DEFAULT']['0.000001_0.123456']['bottom'] === 0.000001 && $precisionReload->colours['DEFAULT']['0.000001_0.123456']['top'] === 0.123456 && $precisionReload->colours['ExactUnits']['1.5K_2.5K']['bottom'] === 1500.0, 'accepted bounds retain their exact numeric meaning after reload');
 	// Read-only rows bypass editable formatting only after matching the loaded snapshot.
-	$readOnlyFile = $dir . '/read-only.inc'; $readOnlyRoot = $dir . '/read-only.conf';
+	$readOnlyFile = $dir . '/read-only-include.conf'; $readOnlyRoot = $dir . '/read-only.conf';
 	$readOnlyBytes = "BGCOLOR 4 5 6\nSCALE 1n 2n 0 0 255\nSCALE Shared 0.1234567 0.2234567 0 0 255\nSCALE Tiny 1n 2n 0 0 255\n";
 	file_put_contents($readOnlyFile, $readOnlyBytes);
 	file_put_contents($readOnlyRoot, "WIDTH 100\nHEIGHT 100\nINCLUDE $readOnlyFile\n");
@@ -328,7 +328,7 @@ try {
 	$backgroundReload = new WeatherMap; $backgroundReload->ReadConfig($readOnlyRoot);
 	assets_assert(wm_asset_colour_data($backgroundReload)['background'] === '#070809', 'omitted background keeps following future include updates');
 	// Flags describe the winning directive, not any earlier root setting.
-	$firstInclude = $dir . '/first.inc'; $lastInclude = $dir . '/last.inc'; $orderedRoot = $dir . '/ordered.conf';
+	$firstInclude = $dir . '/first-include.conf'; $lastInclude = $dir . '/last-include.conf'; $orderedRoot = $dir . '/ordered.conf';
 	file_put_contents($firstInclude, "BGCOLOR 10 20 30\nSET traffic_pulse 1\n");
 	file_put_contents($lastInclude, "BGCOLOR 40 50 60\nSET traffic_pulse 1\n");
 	file_put_contents($orderedRoot, "INCLUDE $firstInclude\nBGCOLOR 1 2 3\nSET traffic_pulse 0\nINCLUDE $lastInclude\n");
