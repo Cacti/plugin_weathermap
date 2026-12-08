@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-08 18:47-0800\n"
+"POT-Creation-Date: 2026-12-07 03:22+0000\n"
 "PO-Revision-Date: 2026-11-27 18:00-0800\n"
 "Last-Translator: The Cacti Group <developers@cacti.net>\n"
 "Language-Team: French (Senegal) <developers@cacti.net>\n"
@@ -587,6 +587,10 @@ msgstr "Enregistrez ou annulez la boîte de dialogue ouverte avant d'utiliser An
 #: lib/editor.inc.php
 msgid "Undo and Redo require browser session storage."
 msgstr "Annuler et Rétablir nécessitent le stockage de session du navigateur."
+
+#: lib/editor.inc.php
+msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
+msgstr ""
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Unable to save changes. Please try again."
@@ -2412,16 +2416,16 @@ msgstr "Reconstruire toutes les cartes maintenant en arrière-plan"
 msgid "You are using the Boost plugin to update RRD files. Because this delays data being written to the files, it causes issues with Weathermap updates. You can resolve this by using Weathermap's 'poller_output' support, which grabs data directly from the poller. %s You can enable that globally by clicking here %s"
 msgstr "Vous utilisez le plugin Boost pour mettre à jour les fichiers RRD. Étant donné que cela retarde l’écriture des données dans les fichiers, cela entraîne des problèmes avec les mises à jour de Weathermap. Vous pouvez résoudre ce problème en utilisant la prise en charge « poller_output » de Weathermap, qui récupère les données directement à partir de l’enquêteur. %s Vous pouvez l’activer dans le monde entier en cliquant ici %s"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 #, php-format
 msgid "Last time it ran, Weathermap did NOT complete it's run. It failed during processing for '%s'"
 msgstr "La dernière fois qu’il a fonctionné, Weathermap n’a PAS terminé son exécution. Il a échoué lors du traitement de '%s'"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "This <strong>may</strong> have affected other plugins that run during the poller process."
 msgstr "Cela <strong>peut</strong> avoir affecté d’autres plug-ins qui s’exécutent pendant le processus d’interrogation."
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information."
 msgstr "Vous devez soit désactiver cette carte, soit rechercher des erreurs. Les causes possibles incluent des problèmes memory_limit. Le journal peut contenir plus d’informations."
 
