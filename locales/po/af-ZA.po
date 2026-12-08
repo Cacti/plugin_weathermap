@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-08 18:47-0800\n"
+"POT-Creation-Date: 2026-12-07 03:22+0000\n"
 "PO-Revision-Date: 2026-11-27 18:00-0800\n"
 "Last-Translator: The Cacti Group <developers@cacti.net>\n"
 "Language-Team: Afrikaans <developers@cacti.net>\n"
@@ -587,6 +587,10 @@ msgstr "Stoor of kanselleer die oop dialoog voordat jy Ontdoen of Herdoen gebrui
 #: lib/editor.inc.php
 msgid "Undo and Redo require browser session storage."
 msgstr "Ontdoen en Herdoen vereis blaaier-sessieberging."
+
+#: lib/editor.inc.php
+msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
+msgstr ""
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Unable to save changes. Please try again."
@@ -2412,16 +2416,16 @@ msgstr "Herbou alle kaarte nou in die agtergrond"
 msgid "You are using the Boost plugin to update RRD files. Because this delays data being written to the files, it causes issues with Weathermap updates. You can resolve this by using Weathermap's 'poller_output' support, which grabs data directly from the poller. %s You can enable that globally by clicking here %s"
 msgstr "Jy gebruik die Boost-inprop om RRD-lêers op te dateer. Omdat dit die skryf van data na die lêers vertraag, veroorsaak dit probleme met Weathermap-opdaterings. Jy kan dit oplos deur Weathermap se 'poller_output'-ondersteuning te gebruik, wat data direk van die peiler af kry. %s Jy kan dit globaal aktiveer deur hier te klik %s"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 #, php-format
 msgid "Last time it ran, Weathermap did NOT complete it's run. It failed during processing for '%s'"
 msgstr "Die laaste keer wat dit geloop het, het Weathermap NIE sy lopie voltooi nie. Dit het tydens verwerking vir '%s' misluk"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "This <strong>may</strong> have affected other plugins that run during the poller process."
 msgstr "Dit <strong>kon</strong> ander inproppe geraak het wat tydens die peilerproses loop."
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information."
 msgstr "Jy moet óf hierdie kaart deaktiveer, óf foutsporing doen. Moontlike oorsake sluit memory_limit-probleme in. Die logboek het dalk meer inligting."
 
