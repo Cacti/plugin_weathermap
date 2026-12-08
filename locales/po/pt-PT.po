@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2024-07-21 16:17-0400\n"
+"POT-Creation-Date: 2026-12-07 03:22+0000\n"
 "PO-Revision-Date: 2024-07-21 16:38-0400\n"
 "Last-Translator: Ede Willians dos Santos Cavalcante <edewillians10@gmail.com>\n"
 "Language-Team: Portuguese (Portugal) <http://translate.cacti.net/projects/cacti/audit/pt_PT/>\n"
@@ -18,1721 +18,3267 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Poedit 3.4.4\n"
 
-#: lib/editor.inc.php:261
+#: lib/editor.actions.php lib/editor.assets.php lib/editor.inc.php
+msgid "Choose a PNG, JPG or GIF file up to 5 MB."
+msgstr ""
+
+#: lib/editor.actions.php
+msgid "Use POST to save changes."
+msgstr ""
+
+#: lib/editor.actions.php lib/editor.inc.php
+msgid "This map has changed since you opened it. Reload the editor before saving your changes."
+msgstr ""
+
+#: lib/editor.actions.php
+msgid "Cannot read the map configuration."
+msgstr ""
+
+#: lib/editor.actions.php lib/editor.assets.php lib/editor.history.php
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Could not lock map configurations."
+msgstr ""
+
+#: lib/editor.actions.php
+msgid "This image is still referenced by a map configuration."
+msgstr ""
+
+#: lib/editor.actions.php
+msgid "Could not delete the image."
+msgstr ""
+
+#: lib/editor.actions.php
+msgid "Invalid colour settings."
+msgstr ""
+
+#: lib/editor.actions.php weathermap-cacti-plugin-mgmt.php
+msgid "Could not save the map configuration."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "Invalid image category."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "Symbolic links cannot be managed here."
+msgstr ""
+
+#: lib/editor.assets.php
+#, fuzzy
+#| msgid "Background Image Filename"
+msgid "Invalid image filename."
+msgstr "Nome do arquivo da imagem de fundo"
+
+#: lib/editor.assets.php
+msgid "Cannot check configuration references."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "Too many included configurations to check."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "The image directory is not writable."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "Choose a PNG, JPG or GIF image up to 4 million pixels."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "The image could not be read."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "Could not reserve an image filename."
+msgstr ""
+
+#: lib/editor.assets.php
+msgid "Could not save the image."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Choose a valid colour."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Invalid pulse setting."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "The background needs a solid colour."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Keep between 1 and 200 scale rows."
+msgstr ""
+
+#: lib/editor.colours.php
+#, php-format
+msgid "Scale %s is defined in an included configuration and is read-only here. Edit its source file instead."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Invalid scale name."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Invalid scale range."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Range start must be no greater than its end."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Invalid scale label."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "A solid colour label cannot begin with three integers. Add a word first or choose a gradient end colour."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Scale bounds need values that can be saved without rounding. Use up to six decimal places and exact bandwidth units."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Duplicate range in a scale."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Gradients need two colours."
+msgstr ""
+
+#: lib/editor.colours.php
+msgid "Keep at least one DEFAULT traffic range."
+msgstr ""
+
+#: lib/editor.colours.php
+#, php-format
+msgid "A map object still uses scale %s."
+msgstr ""
+
+#: lib/editor.comment-style.php
+#, php-format
+msgid "%s — %s pt (font %s)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Blue (#0000FF)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Dark blue (#003366)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Royal blue (#0040C0)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Teal (#007070)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Green (#008000)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Purple (#8000C0)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Charcoal (#333333)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Red (#C00000)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Black (#000000)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "White (#FFFFFF)"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Automatic contrast with link colour"
+msgstr ""
+
+#: lib/editor.comment-style.php
+#, php-format
+msgid "%s — %s pt"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Bundled fonts"
+msgstr ""
+
+#: lib/editor.comment-style.php
+#, fuzzy
+#| msgid "Link Label Font"
+msgid "Link Comment Font"
+msgstr "Fonte do rótulo do link"
+
+#: lib/editor.comment-style.php
+msgid "Link Comment Style"
+msgstr ""
+
+#: lib/editor.comment-style.php weathermap-cacti-plugin-editor.php
+msgid "Centre"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Edge"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Edge places comments beside the link; Centre places them over the arrow."
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Follow link curve"
+msgstr ""
+
+#: lib/editor.comment-style.php
+#, fuzzy
+msgid "Link Comments"
+msgstr "Comentário"
+
+#: lib/editor.comment-style.php
+msgid "Uses a TrueType font. Tight bends or text longer than the link use straight text."
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Positions along the link: 0% is the first node and 100% is the second. These move the traffic labels, not the comments."
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "Traffic Label Positions"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "IN"
+msgstr ""
+
+#: lib/editor.comment-style.php
+msgid "OUT"
+msgstr ""
+
+#: lib/editor.comment-style.php
+#, fuzzy
+msgid "Comment Style"
+msgstr "Comentário"
+
+#: lib/editor.comment-style.php
+#, fuzzy
+#| msgid "Map Defaults"
+msgid "Use map default"
+msgstr "Padrões do mapa"
+
+#: lib/editor.comment-style.php
+#, fuzzy
+#| msgid "Create Options"
+msgid "Custom positions"
+msgstr "Criar opções"
+
+#: lib/editor.config-delete.php
+#, fuzzy, php-format
+#| msgid "Existing Configuration Files"
+msgid "Delete configuration file %s"
+msgstr "Arquivos de configuração existentes"
+
+#: lib/editor.config-delete.php
+#, php-format
+msgid "Are you sure you want to permanently delete the configuration file \"%s\"?"
+msgstr ""
+
+#: lib/editor.history.php
+msgid "An active session is required for Undo and Redo."
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Could not create private map history storage."
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Map history storage is not private."
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Invalid map history storage."
+msgstr ""
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Add User"
+msgid "Add node"
+msgstr "Utilizador"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Clone"
+msgid "Clone node"
+msgstr "Clonar"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Delete Node"
+msgid "Delete node"
+msgstr "Excluir nó"
+
+#: lib/editor.history.php
+msgid "Move node or note"
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Add link"
+msgstr ""
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Delete Link"
+msgid "Delete link"
+msgstr "Excluir link"
+
+#: lib/editor.history.php
+msgid "Move link via point"
+msgstr ""
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Tidy"
+msgid "Tidy link"
+msgstr "Arrumado"
+
+#: lib/editor.history.php
+msgid "Tidy all links"
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Tidy links"
+msgstr ""
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit note"
+msgstr "Editar"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Un-tidy"
+msgid "Untidy links"
+msgstr "Desarrumado"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit link"
+msgstr "Editar"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit node"
+msgstr "Editar"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "View Configuration"
+msgid "Edit raw link configuration"
+msgstr "Ver configuração"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "View Configuration"
+msgid "Edit raw node configuration"
+msgstr "Ver configuração"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Map Properties"
+msgid "Edit map properties"
+msgstr "Propriedades do Mapa"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Edit Map"
+msgid "Edit map style"
+msgstr "Editar mapa"
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Edit Map Groups"
+msgid "Edit map colours"
+msgstr "Editar grupos de mapas"
+
+#: lib/editor.history.php
+msgid "Move legend"
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Move timestamp"
+msgstr ""
+
+#: lib/editor.history.php
+#, fuzzy
+#| msgid "Edit Map"
+msgid "Edit map"
+msgstr "Editar mapa"
+
+#: lib/editor.history.php
+msgid "No matching history remains. Reload the editor."
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Unable to restore this map. A configuration or image may have changed. Reload the editor."
+msgstr ""
+
+#: lib/editor.history.php
+msgid "Invalid history request."
+msgstr ""
+
+#: lib/editor.history.php
+msgid "This map has changed. Reload the editor before using Undo or Redo."
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Node Defaults"
+msgid "Next results"
+msgstr "Padrões de nó"
+
+#: lib/editor.inc.php
+msgid "Previous results"
+msgstr ""
+
+#: lib/editor.inc.php
 #, php-format
 msgid "Welcome to the PHP Weathermap %s Editor"
 msgstr "Bem-vindo ao PHP Weathermap %s Editor"
 
-#: lib/editor.inc.php:264
-msgid "<b>NOTE:</b> This editor is not finished! There are many features of Weathermap that you will be missing out on if you choose to use the editor only.  These include: curves, node offsets, font definitions, colour changing, per-node/per-link settings and image uploading. You CAN use the editor without damaging these features if you added them by hand, however."
-msgstr "<b>OBSERVAÇÃO:</b> Este editor não terminou! Há muitos recursos do Weathermap que você perderá se optar por usar apenas o editor.  Estes incluem: curvas, deslocamentos de nós, definições de fonte, mudança de cor, configurações por nó/por link e upload de imagens. No entanto, você PODE usar o editor sem danificar esses recursos se os adicionou manualmente."
+#: lib/editor.inc.php
+msgid "Use the editor to manage nodes, links, notes, colours and image uploads. Edit Raw Configuration provides settings beyond the forms. See the local documentation for workflows and configuration details."
+msgstr ""
 
-#: lib/editor.inc.php:270
+#: lib/editor.inc.php
 msgid "Do you want to:"
 msgstr "Pretende:"
 
-#: lib/editor.inc.php:271
+#: lib/editor.inc.php
 msgid "Create A New Map:"
 msgstr "Crie um novo mapa:"
 
-#: lib/editor.inc.php:273
+#: lib/editor.inc.php
 msgid "Named:"
 msgstr "Nomeado:"
 
-#: lib/editor.inc.php:277 weathermap-cacti-plugin-mgmt.php:1263
-#: weathermap-cacti-plugin-mgmt.php:2467
+#: lib/editor.inc.php weathermap-cacti-plugin-mgmt.php
 msgid "Create"
 msgstr "Criar"
 
-#: lib/editor.inc.php:279
-msgid "Note: filenames must contain no spaces and end in .conf"
-msgstr "Nota: os nomes dos ficheiros não devem conter espaços e terminar em .conf"
+#: lib/editor.inc.php
+msgid "Note: filenames must end in .conf and contain no path separators or control characters"
+msgstr ""
 
-#: lib/editor.inc.php:838
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Create"
+msgid "Create Copy"
+msgstr "Criar"
+
+#: lib/editor.inc.php
 msgid "Ok"
 msgstr "OK"
 
-#: lib/editor.inc.php:839
+#: lib/editor.inc.php
 msgid "Operation successful"
 msgstr "Operação bem-sucedida"
 
-#: lib/editor.inc.php:840
+#: lib/editor.inc.php
 msgid "The Operation was successful.  Details are below."
 msgstr "A operação foi bem sucedida.  Os detalhes estão abaixo."
 
-#: lib/editor.inc.php:841
+#: lib/editor.inc.php
 msgid "Pause"
 msgstr "Suspender"
 
-#: lib/editor.inc.php:843
+#: lib/editor.inc.php
 msgid "Click on the map where you would like to move the node to."
 msgstr "Clique no mapa para onde você gostaria de mover o nó."
 
-#: lib/editor.inc.php:844
+#: lib/editor.inc.php
 msgid "Click on the map via which point you want to redirect link."
 msgstr "Clique no mapa através do ponto através do qual você deseja redirecionar o link."
 
-#: lib/editor.inc.php:845
+#: lib/editor.inc.php
 msgid "Click on the first node for the start of the link."
 msgstr "Clique no primeiro nó para o início do link."
 
-#: lib/editor.inc.php:846
+#: lib/editor.inc.php
 msgid "Click on the map where you would like to put the timestamp."
 msgstr "Clique no mapa onde você gostaria de colocar o carimbo de data/hora."
 
-#: lib/editor.inc.php:847
+#: lib/editor.inc.php
 msgid "Click on the map where you would like to put the legend."
 msgstr "Clique no mapa onde você gostaria de colocar a legenda."
 
-#: lib/editor.inc.php:848
+#: lib/editor.inc.php
 msgid "Click on the map where you would like to add a new node."
 msgstr "Clique no mapa onde você gostaria de adicionar um novo nó."
 
-#: lib/editor.inc.php:850
-msgid "WARNING: Pressing 'Delete Node' will delete this Node."
-msgstr "AVISO: Pressionar 'Excluir nó' excluirá este nó."
+#: lib/editor.inc.php
+msgid "−"
+msgstr ""
 
-#: lib/editor.inc.php:851
-msgid "Delete Node Confirmation"
+#: lib/editor.inc.php
+msgid "No images in this library yet."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Choose a PNG, JPG or GIF to upload."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "The request failed. Please try again."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Upload failed."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No gradient"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Custom colour"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Remove range"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy, php-format
+#| msgid "Delete User"
+msgid "Delete %s"
+msgstr "Apagar utilizador"
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Delete image \"%s\" from the server?"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Images: %s"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Uploaded %s"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Label"
+msgid "Label Only"
+msgstr "Etiqueta"
+
+#: lib/editor.inc.php
+msgid "No background"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Used by: %s"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Not used by a map"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No DEFAULT ranges. See Advanced settings for named scales."
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Custom (%s)"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Undo"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Redo"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No map changes to undo or redo."
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Undo: %s steps; Redo: %s steps."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Save or cancel the open dialog before using Undo or Redo."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Undo and Redo require browser session storage."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Unable to save changes. Please try again."
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Map Background Colour"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Link Border Colour"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Scales from included configurations are read-only here. Edit their source files to change them."
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Scale"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "From (usually %)"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "To (usually %)"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Label"
+msgstr "Etiqueta"
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Colour"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Gradient End"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Black"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Blue"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Green"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Grey"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "None"
+msgstr "Nenhum"
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Orange"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Purple"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Re-tidy"
+msgid "Red"
+msgstr "Re-arrumado"
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "White"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Search icons…"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Search node icons"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Node Actions"
+msgid "Node icons"
+msgstr "Ações do nó"
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Choose an existing Group"
+msgid "Choose an icon"
+msgstr "Escolha um Grupo existente"
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Matching icons: %s"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No matching icons"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Current interface"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Map Settings"
+msgid "Advanced settings"
+msgstr "Configurações do Mapa"
+
+#: lib/editor.inc.php
+msgid "Hide advanced settings"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Use interface"
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Traffic interface"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Search device or interface"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No interface selected"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Click on the map where you would like to add a new node."
+msgid "Click on the map where you would like to add a note."
+msgstr "Clique no mapa onde você gostaria de adicionar um novo nó."
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Note"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Delete Node Confirmation"
+msgid "Delete Note Confirmation"
 msgstr "Excluir confirmação de nó"
 
-#: lib/editor.inc.php:852
-msgid "WARNING: Pressing 'Delete Link' will delete this Link."
-msgstr "AVISO: Pressionar 'Excluir link' excluirá este link."
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Delete Node"
+msgid "Delete Note"
+msgstr "Excluir nó"
 
-#: lib/editor.inc.php:853
-msgid "Delete Link Confirmation"
-msgstr "Excluir confirmação de link"
+#: lib/editor.inc.php
+#, fuzzy, php-format
+#| msgid "Delete Node"
+msgid "Delete note \"%s\"?"
+msgstr "Excluir nó"
 
-#: lib/editor.inc.php:854 weathermap-cacti-plugin-editor.php:489
-#: weathermap-cacti-plugin-editor.php:610
-#: weathermap-cacti-plugin-editor.php:681
-#: weathermap-cacti-plugin-editor.php:774 weathermap-cacti-plugin-mgmt.php:491
-#: weathermap-cacti-plugin-mgmt.php:511 weathermap-cacti-plugin-mgmt.php:520
-#: weathermap-cacti-plugin-mgmt.php:529 weathermap-cacti-plugin-mgmt.php:538
-#: weathermap-cacti-plugin-mgmt.php:2739
-msgid "Cancel"
-msgstr "Cancelar"
+#: lib/editor.inc.php
+#, php-format
+msgid "Current graph: %s"
+msgstr ""
 
-#: lib/editor.inc.php:855 weathermap-cacti-plugin-editor.php:606
-msgid "Delete Link"
-msgstr "Excluir link"
+#: lib/editor.inc.php
+msgid "Custom configuration — see Advanced settings"
+msgstr ""
 
-#: lib/editor.inc.php:856
+#: lib/editor.inc.php
+msgid "Choose an interface below"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Bandwidth into %s"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Bandwidth out of %s"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Graph %s — data, click destination and hover graph selected. Save to apply."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Shown first on hover. Use interface sets this automatically; change it only for a custom preview URL."
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Combined traffic from %s sources"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Traffic source added to the map total. Hover and click graphs are unchanged. Save to apply."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "This source is already included. Select a different source in this search box to add more."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Remove source"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Measured source removed. Hover and click graphs are unchanged. Save to apply."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No measured traffic sources selected."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Choose an additional interface from the search results above, then click Add traffic source."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Additional interface selected. Add traffic source keeps the primary interface and other sources."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Primary source — use \"Use interface\" at the top to change"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Choose the primary traffic interface in the main form first."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Add additional traffic sources"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Adjust traffic label positions, or use custom sources and URLs. Leave sources and URLs unchanged for a normal traffic link."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Custom traffic sources changed. Save to apply. Hover graphs and click destination are unchanged."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "One additional image URL maximum. This is the same preview managed under Additional hover graphs."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Traffic sources"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Optional: add other interfaces to the map total. Change the primary interface in the main form; remove extra sources below. Hover and click graphs stay unchanged. A matching aggregate graph must be configured separately in Cacti. Save applies changes."
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Adding a Group"
+msgid "Additional graph"
+msgstr "Adicionar um grupo"
+
+#: lib/editor.inc.php
+msgid "No RRD file listed for this graph"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Custom hover graph"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Remove graph"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "One additional graph maximum. Replace or remove it to choose another."
+msgstr ""
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Additional hover graphs"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Click to Deactivate"
+msgid "Click destination"
+msgstr "Clique para desativar"
+
+#: lib/editor.inc.php
+msgid "Usually leave this set to the traffic graph. Change it only to open a different graph or page when clicking the link. This does not change measured traffic or hover graphs."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Appearance"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Capacity, for example 100M or 1G."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Text along the link; the percentage sets its position."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Appearance and comments"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Help"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Choose a traffic interface and capacity, then Save. Additional hover graphs adds optional previews. Advanced settings contains custom traffic sources and URLs. Edit Raw Configuration edits map syntax directly."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Type a device or interface, or browse all"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Browse all"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Choose a primary interface, then click \"Use interface\". Additional sources and hover graphs are kept. Save applies changes."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Looking up device and interface..."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Custom or unavailable interface"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Interface name unavailable"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Display name"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Icon"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Hover Graph Style"
+msgid "Graph type"
+msgstr "Estilo do gráfico de foco"
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Hover Graph URL(s)"
+msgid "Hover graphs"
+msgstr "URL(s) do gráfico de focalização"
+
+#: lib/editor.inc.php
 msgid "Delete Node"
 msgstr "Excluir nó"
 
-#: lib/editor.inc.php:857 weathermap-cacti-plugin-editor.php:409
+#: lib/editor.inc.php
+msgid "For a node used as a label or icon at the end of a link, the main controls are enough. Advanced adds hover graphs such as CPU, memory or traffic, custom click destinations and the internal node ID."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Display name and icon: Choose what appears on the map. Display name position places the name over the icon. Map position (X, Y) sets the node coordinates; Move lets you place the node on the map."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Hover graphs: Filter by graph type and search for a graph. Add includes another graph; Replace replaces the existing hover graphs. Save applies your changes."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Advanced: The internal name identifies the node in the map configuration. Info URLs set the click destination; Hover Graph URLs set the images shown on hover. Use these for custom destinations or external graphs."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "Search device or graph"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy, php-format
+#| msgid "Hover Graph URL(s)"
+msgid "Hover graphs: %s"
+msgstr "URL(s) do gráfico de focalização"
+
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "Thumbnail Graphs"
+msgid "unavailable graph"
+msgstr "Gráficos em miniatura"
+
+#: lib/editor.inc.php
+msgid "custom images"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "No hover graphs configured"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Internal link ID: %s"
+msgstr ""
+
+#: lib/editor.inc.php
+#, fuzzy, php-format
+#| msgid "Node Actions"
+msgid "Node: %s"
+msgstr "Ações do nó"
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Remove the link between %1$s and %2$s?"
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "The nodes and Cacti graphs will remain."
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Delete %s from this map?"
+msgstr ""
+
+#: lib/editor.inc.php
+#, php-format
+msgid "Connected links to remove: %s."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "The Cacti device and its graphs will remain."
+msgstr ""
+
+#: lib/editor.inc.php
+msgid "WARNING: Pressing 'Delete Node' will delete this Node."
+msgstr "AVISO: Pressionar 'Excluir nó' excluirá este nó."
+
+#: lib/editor.inc.php
+msgid "Delete Node Confirmation"
+msgstr "Excluir confirmação de nó"
+
+#: lib/editor.inc.php
+msgid "WARNING: Pressing 'Delete Link' will delete this Link."
+msgstr "AVISO: Pressionar 'Excluir link' excluirá este link."
+
+#: lib/editor.inc.php
+msgid "Delete Link Confirmation"
+msgstr "Excluir confirmação de link"
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+msgid "Delete Link"
+msgstr "Excluir link"
+
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Position"
 msgstr "Posição"
 
-#: lib/editor.inc.php:859
+#: lib/editor.inc.php
 msgid "Node Actions"
 msgstr "Ações do nó"
 
-#: lib/editor.inc.php:860
+#: lib/editor.inc.php
 msgid "Link Actions"
 msgstr "Ações de link"
 
-#: lib/editor.inc.php:861 weathermap-cacti-plugin-editor.php:485
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Move"
 msgstr "Mover"
 
-#: lib/editor.inc.php:862 weathermap-cacti-plugin-editor.php:487
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Clone"
 msgstr "Clonar"
 
-#: lib/editor.inc.php:863 weathermap-cacti-plugin-editor.php:488
-#: weathermap-cacti-plugin-editor.php:607 weathermap-cacti-plugin-mgmt.php:2464
-msgid "Edit"
-msgstr "Editar"
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "View Configuration"
+msgid "Edit Raw Configuration"
+msgstr "Ver configuração"
 
-#: lib/editor.inc.php:864 weathermap-cacti-plugin-editor.php:486
-#: weathermap-cacti-plugin-mgmt.php:52
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Delete"
 msgstr "Apagar"
 
-#: lib/editor.inc.php:865 weathermap-cacti-plugin-editor.php:609
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Via"
 msgstr "Via"
 
-#: lib/editor.inc.php:866 weathermap-cacti-plugin-editor.php:608
+#: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Tidy"
 msgstr "Arrumado"
 
-#: lib/editor.inc.php:867
+#: lib/editor.inc.php
 msgid "Properties"
 msgstr "Propriedades"
 
-#: lib/editor.inc.php:872
+#: lib/editor.inc.php
 msgid "Where should Weathermap get data for this link? This can either be an RRD file, or an HTML with special comments in it (normally from MRTG)."
 msgstr "Onde o Weathermap deve obter dados para este link? Isso pode ser um arquivo RRD ou um HTML com comentários especiais (normalmente do MRTG)."
 
-#: lib/editor.inc.php:873
+#: lib/editor.inc.php
 msgid "How wide the link arrow will be drawn, in pixels."
 msgstr "Quão larga será desenhada a seta do link, em pixels."
 
-#: lib/editor.inc.php:874
+#: lib/editor.inc.php
 msgid "If you are using the 'overlib' HTML style then this is the URL that will be opened when you click on the link"
 msgstr "Se você estiver usando o estilo HTML 'overlib', então este é o URL que será aberto quando você clicar no link"
 
-#: lib/editor.inc.php:875
+#: lib/editor.inc.php
 msgid "If you are using the 'overlib' HTML style then this is the URL of the image that will be shown when you hover over the link"
 msgstr "Se você estiver usando o estilo HTML 'overlib', então este é o URL da imagem que será mostrado quando você passar o mouse sobre o link"
 
-#: lib/editor.inc.php:876
+#: lib/editor.inc.php
 msgid "The bandwidth from the first node to the second node"
 msgstr "A largura de banda do primeiro nó para o segundo nó"
 
-#: lib/editor.inc.php:877
+#: lib/editor.inc.php
 msgid "The bandwidth from the second node to the first node (if that is different)"
 msgstr "A largura de banda do segundo nó para o primeiro nó (se for diferente)"
 
-#: lib/editor.inc.php:878 lib/editor.inc.php:879
+#: lib/editor.inc.php
 msgid "The text that will appear alongside the link"
 msgstr "O texto que aparecerá ao lado do link"
 
-#: lib/editor.inc.php:880
+#: lib/editor.inc.php
 msgid "If you are using the 'overlib' HTML style then this is the URL that will be opened when you click on the node"
 msgstr "Se você estiver usando o estilo HTML 'overlib', então este é o URL que será aberto quando você clicar no nó"
 
-#: lib/editor.inc.php:881
+#: lib/editor.inc.php
 msgid "If you are using the 'overlib' HTML style then this is the URL of the image that will be shown when you hover over the node"
 msgstr "Se você estiver usando o estilo HTML 'overlib', então este é o URL da imagem que será mostrado quando você passar o mouse sobre o nó"
 
-#: lib/editor.inc.php:882
+#: lib/editor.inc.php
 msgid "How far from the left to position the node, in pixels"
 msgstr "Distância da esquerda para posicionar o nó, em pixels"
 
-#: lib/editor.inc.php:883
+#: lib/editor.inc.php
 msgid "How far from the top to position the node, in pixels"
 msgstr "Quão longe do topo para posicionar o nó, em pixels"
 
-#: lib/editor.inc.php:884
+#: lib/editor.inc.php
 msgid "The text that appears on the node"
 msgstr "O texto que aparece no nó"
 
-#: lib/editor.inc.php:885
+#: lib/editor.inc.php
 msgid "The name used for this node when defining links"
 msgstr "O nome usado para este nó ao definir links"
 
-#: lib/editor.inc.php:886
+#: lib/editor.inc.php
 msgid "Change to a different file, or start creating a new one."
 msgstr "Mude para um arquivo diferente ou comece a criar um novo."
 
-#: lib/editor.inc.php:887
+#: lib/editor.inc.php
 msgid "Add a new node to the map"
 msgstr "Adicionar um novo nó ao mapa"
 
-#: lib/editor.inc.php:888
+#: lib/editor.inc.php
 msgid "Add a new link to the map, by joining two nodes together."
 msgstr "Adicione um novo link ao mapa, unindo dois nós."
 
-#: lib/editor.inc.php:889
+#: lib/editor.inc.php
 msgid "Select a different map to edit, or start a new one."
 msgstr "Selecione um mapa diferente para editar ou inicie um novo."
 
-#: lib/editor.inc.php:893
+#: lib/editor.inc.php
 msgid "This is where help appears for links"
 msgstr "É aqui que aparece a ajuda para links"
 
-#: lib/editor.inc.php:894
+#: lib/editor.inc.php
 msgid "This is where help appears for maps"
 msgstr "É aqui que aparece a ajuda para os mapas"
 
-#: lib/editor.inc.php:895
+#: lib/editor.inc.php
 msgid "This is where help appears for nodes"
 msgstr "É aqui que aparece a ajuda para os nós"
 
-#: lib/editor.inc.php:896
-msgid "or click a Node or Link to edit it's properties"
+#: lib/editor.inc.php
+#, fuzzy
+#| msgid "or click a Node or Link to edit it's properties"
+msgid "or click a Node or Link to edit its properties"
 msgstr "ou clique em um Nó ou Link para editar suas propriedades"
 
-#: setup.php:208 setup.php:602 setup.php:748 setup.php:755 setup.php:762
-#: setup.php:769 setup.php:776
+#: lib/viewer.controls.php weathermap-cacti-plugin-mgmt.php
+msgid "Docs"
+msgstr ""
+
+#: lib/viewer.controls.php
+#, fuzzy
+#| msgid "Manage Weathermap"
+msgid "Manage Weathermaps"
+msgstr "Gerenciar mapa meteorológico"
+
+#: lib/viewer.controls.php setup.php weathermap-cacti-plugin-mgmt.php
+msgid "Map Settings"
+msgstr "Configurações do Mapa"
+
+#: lib/viewer.controls.php
+msgid "Map Permissions"
+msgstr "Permissões de mapa"
+
+#: lib/viewer.controls.php setup.php
+msgid "Edit Map"
+msgstr "Editar mapa"
+
+#: setup.php
 msgid "Weathermap"
 msgstr "Mapa meteorológico"
 
-#: setup.php:212 weathermap-cacti-plugin.php:476
-#: weathermap-cacti-plugin.php:570
+#: setup.php weathermap-cacti-plugin.php
 msgid "Network Weathermap"
 msgstr "Mapa meteorológico da rede"
 
-#: setup.php:216
+#: setup.php
+#, fuzzy
+#| msgid "Debug"
+msgid "Debug Mode"
+msgstr "Saída de depuração personalizada"
+
+#: setup.php
+msgid "If you wish to see detailed status information in your Cacti log about the weathermap generation process, check this box."
+msgstr ""
+
+#: setup.php
+#, fuzzy
+#| msgid "Info URL(s)"
+msgid "Info URL Style"
+msgstr "URL(s) de informação"
+
+#: setup.php
+msgid "When adding Graphs for a Node or Link, what click through do you wish to redirect to using the Info URL?  If using the Standard Graph View, you can have multiple Graphs.  For the Time Graph View, you may only have one Graph."
+msgstr ""
+
+#: setup.php
+msgid "Standard Graph View"
+msgstr ""
+
+#: setup.php
+msgid "Time Graph View"
+msgstr ""
+
+#: setup.php
 msgid "Page style"
 msgstr "Estilo da Página"
 
-#: setup.php:217
+#: setup.php
 msgid "How to display multiple maps."
 msgstr "Como exibir vários mapas."
 
-#: setup.php:220
+#: setup.php
 msgid "Thumbnail Overview"
 msgstr "Visão geral da miniatura"
 
-#: setup.php:221
+#: setup.php
 msgid "Full Images"
 msgstr "Imagens Completas"
 
-#: setup.php:222
+#: setup.php
 msgid "Show Only First"
 msgstr "Mostrar apenas primeiro"
 
-#: setup.php:226
+#: setup.php
 msgid "Thumbnail Maximum Size"
 msgstr "Tamanho máximo da miniatura"
 
-#: setup.php:227
+#: setup.php
 msgid "The maximum width or height for thumbnails in thumbnail view, in pixels. Takes effect after the next poller run."
 msgstr "A largura ou altura máxima para miniaturas na visualização de miniaturas, em pixels. Entra em vigor após a próxima corrida do poller."
 
-#: setup.php:233
+#: setup.php
 msgid "Hover Graph Default Width"
 msgstr "Largura padrão do gráfico de foco"
 
-#: setup.php:234
-msgid "The default width of the RRDtool Graphs that appear when you over on a Link."
+#: setup.php
+#, fuzzy
+#| msgid "The default width of the RRDtool Graphs that appear when you over on a Link."
+msgid "The default width of the RRDtool Graphs that appear when you hover on a Link."
 msgstr "A largura padrão dos gráficos RRDtool que aparecem quando você passa em um link."
 
-#: setup.php:241
+#: setup.php
 msgid "Hover Graph Default Height"
 msgstr "Altura padrão do gráfico de foco"
 
-#: setup.php:242
-msgid "The default height of the RRDtool Graphs that appear when you over on a Link."
+#: setup.php
+#, fuzzy
+#| msgid "The default height of the RRDtool Graphs that appear when you over on a Link."
+msgid "The default height of the RRDtool Graphs that appear when you hover on a Link."
 msgstr "A altura padrão dos gráficos RRDtool que aparecem quando você passa em um link."
 
-#: setup.php:249
+#: setup.php
 msgid "Hover Graph Style"
 msgstr "Estilo do gráfico de foco"
 
-#: setup.php:250
-msgid "When hovering over the Links or Nodes, what style of Graph would you like displayed?"
+#: setup.php
+#, fuzzy
+#| msgid "When hovering over the Links or Nodes, what style of Graph would you like displayed?"
+msgid "When hovering over the Links or Nodes, what style of Graph is to be displayed?"
 msgstr "Ao passar o mouse sobre os Links ou Nós, qual estilo de gráfico você gostaria de exibir?"
 
-#: setup.php:253
+#: setup.php
 msgid "Thumbnail Graphs"
 msgstr "Gráficos em miniatura"
 
-#: setup.php:254
+#: setup.php
 msgid "Full Graphs"
 msgstr "Gráficos completos"
 
-#: setup.php:258
-msgid "Refresh Time"
-msgstr "Filtros Set/Refresh"
+#: setup.php
+msgid "Map Processing Timeout"
+msgstr ""
 
-#: setup.php:259
-msgid "How often to refresh the page in Cycle mode. Automatic makes all available maps fit into 5 minutes."
-msgstr "Com que frequência atualizar a página no modo Ciclo. Automático faz com que todos os mapas disponíveis caibam em 5 minutos."
+#: setup.php
+msgid "How much time should be allowed before timing out the periodic map generation process."
+msgstr ""
 
-#: setup.php:262
-msgid "Automatic"
-msgstr "Automático"
-
-#: setup.php:263 setup.php:264 setup.php:265
-#, php-format
-msgid "%d Seconds"
-msgstr "%d segundos"
-
-#: setup.php:266
-#, php-format
-msgid "%d Minute"
-msgstr "Minuto %d"
-
-#: setup.php:267 setup.php:268
+#: setup.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Minutos %d"
 
-#: setup.php:272
+#: setup.php
+msgid "Refresh Time"
+msgstr "Filtros Set/Refresh"
+
+#: setup.php
+msgid "How often to refresh the page in Cycle mode. Automatic makes all available maps fit into 5 minutes."
+msgstr "Com que frequência atualizar a página no modo Ciclo. Automático faz com que todos os mapas disponíveis caibam em 5 minutos."
+
+#: setup.php
+msgid "Automatic"
+msgstr "Automático"
+
+#: setup.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d segundos"
+
+#: setup.php
+#, php-format
+msgid "%d Minute"
+msgstr "Minuto %d"
+
+#: setup.php
 msgid "Output Format"
 msgstr "Formato de saída"
 
-#: setup.php:273
+#: setup.php
 msgid "What format do you prefer for the generated map images and thumbnails?"
 msgstr "Que formato prefere para as imagens e miniaturas de mapas geradas?"
 
-#: setup.php:276
+#: setup.php
 msgid "PNG (default)"
 msgstr "Padrão"
 
-#: setup.php:277
+#: setup.php
 msgid "JPEG"
 msgstr "JPEG"
 
-#: setup.php:278
+#: setup.php
 msgid "GIF"
 msgstr "GIF"
 
-#: setup.php:282
+#: setup.php
 msgid "Map Rendering Interval"
 msgstr "Intervalo de renderização do mapa"
 
-#: setup.php:283
+#: setup.php
 msgid "How often do you want Weathermap to recalculate it's maps? You should not touch this unless you know what you are doing! It is mainly needed for people with non-standard polling setups."
 msgstr "Com que frequência pretende que o Weathermap recalcule os seus mapas? Você não deve tocar nisso, a menos que saiba o que está fazendo! É necessário principalmente para pessoas com configurações de votação fora do padrão."
 
-#: setup.php:286
+#: setup.php
 msgid "Never (manual updates)"
 msgstr "Nunca (atualizações manuais)"
 
-#: setup.php:287
+#: setup.php
 msgid "Every Poller Cycle (default)"
 msgstr "Cada ciclo de poller (padrão)"
 
-#: setup.php:288 setup.php:289 setup.php:290 setup.php:291 setup.php:292
-#: setup.php:293 setup.php:294 setup.php:295 setup.php:296 setup.php:297
-#: setup.php:298
+#: setup.php
 #, php-format
 msgid "Every %d Poller Cycles"
 msgstr "Todos os %d Ciclos de Poller"
 
-#: setup.php:302
+#: setup.php
 msgid "Show Weathermap Help Links"
 msgstr "Mostrar Links de Ajuda do Mapa do Tempo"
 
-#: setup.php:303
+#: setup.php
 msgid "If checked, all Weathermap pages will include a link to documentation."
 msgstr "Se estiver marcada, todas as páginas do Weathermap incluirão um link para a documentação."
 
-#: setup.php:308
+#: setup.php
 msgid "Show 'All' Tab"
 msgstr "Mostrar separador 'Todos'"
 
-#: setup.php:309
+#: setup.php
 msgid "When using groups, add an 'All Maps' tab to the tab bar."
 msgstr "Ao utilizar grupos, adicione um separador 'Todos os Mapas' à barra de separadores."
 
-#: setup.php:312
+#: setup.php
 msgid "No (default)"
 msgstr "Padrão"
 
-#: setup.php:313 weathermap-cacti-plugin-mgmt.php:1001
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Yes"
 msgstr "Sim"
 
-#: setup.php:317
+#: setup.php
 msgid "Show Map Selector"
 msgstr "Mostrar Seletor de Mapa"
 
-#: setup.php:318
+#: setup.php
 msgid "Show a combo-box map selector on the full-screen map view."
 msgstr "Mostrar um seletor de mapa de caixa de combinação na visualização de mapa em tela cheia."
 
-#: setup.php:321 weathermap-cacti-plugin-mgmt.php:1008
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "No"
 msgstr "Não"
 
-#: setup.php:322
+#: setup.php
 msgid "Yes (default)"
 msgstr "Yes (por defeito)"
 
-#: setup.php:326
+#: setup.php
 msgid "Quiet Logging"
 msgstr "Configurações do log de auditoria"
 
-#: setup.php:327
+#: setup.php
 msgid "By default, even in LOW level logging, Weathermap logs normal activity. This makes it REALLY log only errors in LOW mode."
 msgstr "Por padrão, mesmo no registro de nível BAIXO, o Weathermap registra a atividade normal. Isso faz com que ele realmente registre apenas erros no modo LOW."
 
-#: setup.php:330
+#: setup.php
 msgid "Chatty (default)"
 msgstr "Chatty (padrão)"
 
-#: setup.php:331
+#: setup.php
 msgid "Quiet"
 msgstr "Sossegado"
 
-#: setup.php:612 setup.php:783 setup.php:804
+#: setup.php
 msgid "Weathermaps"
 msgstr "Mapas meteorológicos"
 
-#: setup.php:613
+#: setup.php
 msgid "Weathermap Groups"
 msgstr "Grupos de mapas meteorológicos"
 
-#: setup.php:616
+#: setup.php
 msgid "Management"
 msgstr "Gestão"
 
-#: setup.php:620
+#: setup.php
 msgid "View Weathermaps"
 msgstr "Ver Mapas Meteorológicos"
 
-#: setup.php:621
+#: setup.php
 msgid "Edit Weathermaps"
 msgstr "Editar mapas meteorológicos"
 
-#: setup.php:622
+#: setup.php
 msgid "Manage Weathermap"
 msgstr "Gerenciar mapa meteorológico"
 
-#: setup.php:626 setup.php:627
+#: setup.php
 msgid "General Administration"
 msgstr "Administração Geral"
 
-#: setup.php:628
+#: setup.php
 msgid "Normal User"
 msgstr "Utilizador normal"
 
-#: setup.php:649 setup.php:689 weathermap-cacti-plugin.php:386
-#: weathermap-cacti-plugin.php:520 weathermap-cacti-plugin.php:642
+#: setup.php weathermap-cacti-plugin.php
 #, php-format
 msgid "Map for config file: %s"
 msgstr "Mapa para o arquivo de configuração: %s"
 
-#: setup.php:705
+#: setup.php
 msgid "Choose which weathermap to add to the tree."
 msgstr "Escolha qual mapa meteorológico adicionar à árvore."
 
-#: setup.php:705
+#: setup.php
 msgid "Map"
 msgstr "Mapa"
 
-#: setup.php:713
+#: setup.php
 msgid "How should the map be displayed?"
 msgstr "Como deve ser apresentado o mapa?"
 
-#: setup.php:713
+#: setup.php
 msgid "Style"
 msgstr "Estilo"
 
-#: setup.php:716
+#: setup.php
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: setup.php:717
+#: setup.php
 msgid "Full Size"
 msgstr "Tamanho original"
 
-#: setup.php:790
+#: setup.php
 msgid "View Map Image"
 msgstr "Ver imagem do mapa"
 
-#: setup.php:797
+#: setup.php
 msgid "View Map Thumbnail"
 msgstr "Ver miniatura do mapa"
 
-#: setup.php:811 setup.php:825
+#: setup.php
 msgid "Add Map"
 msgstr "Adicionar Mapa"
 
-#: setup.php:818
+#: setup.php
 msgid "View Configuration"
 msgstr "Ver configuração"
 
-#: setup.php:832 weathermap-cacti-plugin.php:396
-msgid "Edit Map"
-msgstr "Editar mapa"
-
-#: setup.php:839 weathermap-cacti-plugin-mgmt.php:567
+#: setup.php
 msgid "Weathermap Editor"
 msgstr "Editor de mapas meteorológicos"
 
-#: setup.php:846
+#: setup.php
 msgid "Edit Permissions"
 msgstr "Editar Permissões"
 
-#: setup.php:853 setup.php:860 weathermap-cacti-plugin-mgmt.php:730
-#: weathermap-cacti-plugin.php:394
-msgid "Map Settings"
-msgstr "Configurações do Mapa"
-
-#: setup.php:867
+#: setup.php
 msgid "Map Settings Delete"
 msgstr "Excluir configurações do mapa"
 
-#: setup.php:874
+#: setup.php
 msgid "Map Settings Update"
 msgstr "Atualização das configurações do mapa"
 
-#: setup.php:881
+#: setup.php
 msgid "Map Settings Add"
 msgstr "Configurações do mapa Adicionar"
 
-#: setup.php:888
+#: setup.php
 msgid "Permissions Edit"
 msgstr "Permissões Editar"
 
-#: setup.php:895
+#: setup.php
 msgid "Add User"
 msgstr "Utilizador"
 
-#: setup.php:902
+#: setup.php
 msgid "Delete User"
 msgstr "Apagar utilizador"
 
-#: setup.php:909
+#: setup.php
 msgid "Delete Map"
 msgstr "Excluir mapa"
 
-#: setup.php:916 setup.php:923 weathermap-cacti-plugin-mgmt.php:1031
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Move Map Up"
 msgstr "Mover mapa para cima"
 
-#: setup.php:930 weathermap-cacti-plugin-mgmt.php:2700
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Move Group Down"
 msgstr "Mover grupo para baixo"
 
-#: setup.php:937 weathermap-cacti-plugin-mgmt.php:2694
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Move Group Up"
 msgstr "Mover grupo para cima"
 
-#: setup.php:944
+#: setup.php
 msgid "Group Edit"
 msgstr "Edição de Grupo"
 
-#: setup.php:951 setup.php:986
+#: setup.php
 msgid "Group Update"
 msgstr "Atualização de grupo"
 
-#: setup.php:958
+#: setup.php
 msgid "Activate Map"
 msgstr "Ativar Mapa"
 
-#: setup.php:965
+#: setup.php
 msgid "Deactivate Map"
 msgstr "Desativar Mapa"
 
-#: setup.php:972 weathermap-cacti-plugin-mgmt.php:58
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Rebuild Now"
 msgstr "Reconstruir agora"
 
-#: setup.php:979 weathermap-cacti-plugin-mgmt.php:2597
+#: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Change Group"
 msgstr "Grupo de Alterações"
 
-#: setup.php:993
+#: setup.php
 msgid "Group Admin"
 msgstr "Admin da turma"
 
-#: setup.php:1000
+#: setup.php
 msgid "Group Admin Delete"
 msgstr "Exclusão de administrador de grupo"
 
-#: weathermap-cacti-plugin-editor.php:330
+#: setup.php
+#, fuzzy
+#| msgid "Management"
+msgid "Manage"
+msgstr "Gestão"
+
+#: setup.php weathermap-cacti-plugin-mgmt.php
+msgid "Settings"
+msgstr "Configurações"
+
+#: setup.php
+#, fuzzy
+#| msgid "Automatic"
+msgid "Automatically cycle"
+msgstr "Automático"
+
+#: setup.php weathermap-cacti-plugin-mgmt.php weathermap-cacti-plugin.php
+msgid "Local Documentation"
+msgstr "Documentação Local"
+
+#: setup.php
+#, php-format
+msgid "This is version %s"
+msgstr "Esta é a versão %s"
+
+#: setup.php
+msgid "Weathermap Website"
+msgstr "Site do mapa meteorológico"
+
+#: weathermap-cacti-plugin-editor.php
 #, php-format
 msgid "PHP Weathermap Editor %s"
 msgstr "Editor PHP Weathermap %s"
 
-#: weathermap-cacti-plugin-editor.php:336
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Return to Main Page"
+msgid "Return to Map"
+msgstr "Voltar à Página Principal"
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Return to Main Page"
+msgid "Return to Manage"
+msgstr "Voltar à Página Principal"
+
+#: weathermap-cacti-plugin-editor.php
 msgid "Change<br>File"
 msgstr "Alteração<br>Ficheiro"
 
-#: weathermap-cacti-plugin-editor.php:337
+#: weathermap-cacti-plugin-editor.php
 msgid "Add<br>Node"
 msgstr "Adicionar<br>Nó"
 
-#: weathermap-cacti-plugin-editor.php:338
+#: weathermap-cacti-plugin-editor.php
 msgid "Add<br>Link"
 msgstr "Adicionar<br>Ligação"
 
-#: weathermap-cacti-plugin-editor.php:339
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Add<br>Node"
+msgid "Add<br>Note"
+msgstr "Adicionar<br>Nó"
+
+#: weathermap-cacti-plugin-editor.php
 msgid "Position<br>Legend"
 msgstr "Posição<br>Lenda"
 
-#: weathermap-cacti-plugin-editor.php:340
+#: weathermap-cacti-plugin-editor.php
 msgid "Position<br>Timestamp"
 msgstr "Posição<br>Carimbo de data/hora"
 
-#: weathermap-cacti-plugin-editor.php:341
+#: weathermap-cacti-plugin-editor.php
 msgid "Map<br>Properties"
 msgstr "Mapa<br>Propriedades"
 
-#: weathermap-cacti-plugin-editor.php:342
+#: weathermap-cacti-plugin-editor.php
 msgid "Map<br>Style"
 msgstr "Mapa<br>Estilo"
 
-#: weathermap-cacti-plugin-editor.php:343
+#: weathermap-cacti-plugin-editor.php
 msgid "Manage<br>Colors"
 msgstr "Gerir<br>Cores"
 
-#: weathermap-cacti-plugin-editor.php:344
+#: weathermap-cacti-plugin-editor.php
 msgid "Manage<br>Images"
 msgstr "Gerir<br>Imagens"
 
-#: weathermap-cacti-plugin-editor.php:345
+#: weathermap-cacti-plugin-editor.php
 msgid "Editor<br>Settings"
 msgstr "Direção<br>Configurações"
 
-#: weathermap-cacti-plugin-editor.php:346
+#: weathermap-cacti-plugin-editor.php
 msgid "Position<br>---, ---"
 msgstr "Posição<br>---, ---"
 
-#: weathermap-cacti-plugin-editor.php:348
-msgid "Select a menu item or either right-click or click on a Node or Link to edit it's properties"
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Select a menu item or either right-click or click on a Node or Link to edit it's properties"
+msgid "Select a menu item or either right-click or click on a Node or Link to edit its properties"
 msgstr "Selecione um item de menu ou clique com o botão direito do mouse ou clique em um Nó ou Link para editar suas propriedades"
 
-#: weathermap-cacti-plugin-editor.php:358
+#: weathermap-cacti-plugin-editor.php
 msgid "Debug"
 msgstr "Saída de depuração personalizada"
 
-#: weathermap-cacti-plugin-editor.php:359
+#: weathermap-cacti-plugin-editor.php
 msgid "Re-tidy ALL"
 msgstr "Re-arrumar tudo"
 
-#: weathermap-cacti-plugin-editor.php:360
+#: weathermap-cacti-plugin-editor.php
 msgid "Re-tidy"
 msgstr "Re-arrumado"
 
-#: weathermap-cacti-plugin-editor.php:361
+#: weathermap-cacti-plugin-editor.php
 msgid "Un-tidy"
 msgstr "Desarrumado"
 
-#: weathermap-cacti-plugin-editor.php:362
+#: weathermap-cacti-plugin-editor.php
 msgid "Do Nothing"
 msgstr "Não faça nada"
 
-#: weathermap-cacti-plugin-editor.php:364
+#: weathermap-cacti-plugin-editor.php
 msgid "mapfile"
 msgstr "arquivo de mapa"
 
-#: weathermap-cacti-plugin-editor.php:368
+#: weathermap-cacti-plugin-editor.php
 #, fuzzy
 msgid "action"
 msgstr "Acção"
 
-#: weathermap-cacti-plugin-editor.php:372
+#: weathermap-cacti-plugin-editor.php
 msgid "param"
 msgstr "param"
 
-#: weathermap-cacti-plugin-editor.php:376
+#: weathermap-cacti-plugin-editor.php
 msgid "param2"
 msgstr "Param2"
 
-#: weathermap-cacti-plugin-editor.php:380
+#: weathermap-cacti-plugin-editor.php
 msgid "debug"
 msgstr "depuração"
 
-#: weathermap-cacti-plugin-editor.php:383
+#: weathermap-cacti-plugin-editor.php
 msgid "See config"
 msgstr "Ver configuração"
 
-#: weathermap-cacti-plugin-editor.php:399
-msgid "Node Properties"
-msgstr "Propriedades do nó"
+#: weathermap-cacti-plugin-editor.php
+msgid "Text"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:413
-msgid "Internal Name"
-msgstr "Nome Interno"
+#: weathermap-cacti-plugin-editor.php
+msgid "Left"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:417
-msgid "Label"
-msgstr "Etiqueta"
+#: weathermap-cacti-plugin-editor.php
+msgid "Right"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:421
-msgid "Icon Filename"
-msgstr "Nome do ficheiro do ícone"
+#: weathermap-cacti-plugin-editor.php
+msgid "Text alignment"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:445
-#: weathermap-cacti-plugin-editor.php:539
-msgid "Info URL(s)"
-msgstr "URL(s) de informação"
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Node Font"
+msgid "Font"
+msgstr "Fonte do nó"
 
-#: weathermap-cacti-plugin-editor.php:451
-#: weathermap-cacti-plugin-editor.php:545
-msgid "Hover Graph URL(s)"
-msgstr "URL(s) do gráfico de focalização"
+#: weathermap-cacti-plugin-editor.php
+msgid "Note colour"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:457
-#: weathermap-cacti-plugin-editor.php:551
-msgid "Graph Template"
-msgstr "Modelo de gráfico"
-
-#: weathermap-cacti-plugin-editor.php:461
-#: weathermap-cacti-plugin-editor.php:555 weathermap-cacti-plugin-mgmt.php:1832
-msgid "All"
-msgstr "Todos"
-
-#: weathermap-cacti-plugin-editor.php:476
-#: weathermap-cacti-plugin-editor.php:570
-msgid "Graph Selector"
-msgstr "Seletor de gráficos"
-
-#: weathermap-cacti-plugin-editor.php:490
-#: weathermap-cacti-plugin-editor.php:611
-#: weathermap-cacti-plugin-editor.php:682
-#: weathermap-cacti-plugin-editor.php:775
+#: weathermap-cacti-plugin-editor.php
 msgid "Save"
 msgstr "Guardar"
 
-#: weathermap-cacti-plugin-editor.php:494
+#: weathermap-cacti-plugin-editor.php
+msgid "Node Properties"
+msgstr "Propriedades do nó"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Map position (X, Y)"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Internal Name"
+msgstr "Nome Interno"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Bottom"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "View Configuration"
+msgid "Custom (raw configuration)"
+msgstr "Ver configuração"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Display name position"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Middle"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Top"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Icon Filename"
+msgstr "Nome do ficheiro do ícone"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Info URL(s)"
+msgstr "URL(s) de informação"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Hover Graph URL(s)"
+msgstr "URL(s) do gráfico de focalização"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Graph Template"
+msgstr "Modelo de gráfico"
+
+#: weathermap-cacti-plugin-editor.php weathermap-cacti-plugin-mgmt.php
+msgid "All"
+msgstr "Todos"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Graph Selector"
+msgstr "Seletor de gráficos"
+
+#: weathermap-cacti-plugin-editor.php
 msgid "You can modify the Weathermap Node from here.  The Position columns are the X,Y position on the Map.  The Internal Name is the unique ID given to the Node.  The Label is the external name of the Node that you provide to users.  The Icon Filename is the Graphic that you want to represent the Node Object.  The INFO URL is a link that you can provide when clicking on the active Map Node.  The Hover Graph URL's are Cacti or other Graphs URL's that can will appear when hovering over the Node.  The Graph Selector is a helper for selecting Cacti Graphs for the Graph URL's.   There are several other Node properties possible.  However, today we are only supporting those included above."
 msgstr "Você pode modificar o nó Weathermap a partir daqui.  As colunas Posição são a posição X,Y no Mapa.  O Nome Interno é a ID exclusiva dada ao Nó.  O Rótulo é o nome externo do Nó que você fornece aos usuários.  O nome do arquivo do ícone é o gráfico que você deseja representar o objeto do nó.  O URL INFO é um link que você pode fornecer ao clicar no nó de mapa ativo.  Os URLs do Hover Graph são Cacti ou outros URLs do Graphs que podem aparecer ao passar o mouse sobre o nó.  O Seletor de gráficos é um auxiliar para selecionar gráficos de cactos para os URLs do gráfico.   Existem várias outras propriedades de nó possíveis.  No entanto, hoje só apoiamos os incluídos acima."
 
-#: weathermap-cacti-plugin-editor.php:501
+#: weathermap-cacti-plugin-editor.php
 msgid "Link Properties"
 msgstr "Propriedades do link"
 
-#: weathermap-cacti-plugin-editor.php:523
-msgid "Data Source(s)"
+#: weathermap-cacti-plugin-editor.php
+msgid "Into"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Default Link Bandwidth"
+msgid "Maximum Bandwidth"
+msgstr "Largura de banda de link padrão"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Out of"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Map Style"
+msgid "Via Style"
+msgstr "Estilo do mapa"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Curved"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Angled"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Data Source(s)"
+msgid "Measured traffic source(s)"
 msgstr "Fonte(s) de dados"
 
-#: weathermap-cacti-plugin-editor.php:529
+#: weathermap-cacti-plugin-editor.php
 msgid "Data Source Selector"
 msgstr "Seletor de fonte de dados"
 
-#: weathermap-cacti-plugin-editor.php:535
+#: weathermap-cacti-plugin-editor.php
+msgid "Add traffic source"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
 msgid "Link Width"
 msgstr "Largura do link"
 
-#: weathermap-cacti-plugin-editor.php:576
+#: weathermap-cacti-plugin-editor.php
+msgid "Click destination URL"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Hover Graph URL(s)"
+msgid "Main hover graph URL"
+msgstr "URL(s) do gráfico de focalização"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Shown first. Set by Use interface; additional graphs appear below it."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Show up to two hover graphs: the main traffic graph and one additional CPU, latency or other preview. Replace changes only the additional graph."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Hover Graph URL(s)"
+msgid "Additional graph URL(s)"
+msgstr "URL(s) do gráfico de focalização"
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Hover Graph URL(s)"
+msgid "Additional hover graph URLs"
+msgstr "URL(s) do gráfico de focalização"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Filter by graph type"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Choose hover graph"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Add hover graph"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Replace hover graphs"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
 #, fuzzy
 msgid "IN Comment"
 msgstr "Comentário"
 
-#: weathermap-cacti-plugin-editor.php:589
+#: weathermap-cacti-plugin-editor.php
 msgid "OUT Comment"
 msgstr "OUT Comentário"
 
-#: weathermap-cacti-plugin-editor.php:615
-msgid "You can modify the Weathermap Link from here.  The Maximum Bandwidth refers to the Maximum Bandwidth attainable.  Supported suffixes are K, M, G, and T.  Data Sources is a location where you can add RRDfile locations including some RRDfile math.  See the documentation for that.  The Data Source Selector is a helper for picking Cacti Graphs to represent the target or targets.  Link width is the Width of the link arrow.  The INFO URL is a link that you can provide when clicking on the active Map Link.  The Hover Graph URL's are Cacti or other Graphs URL's that can will appear when hovering over the Link.  The Graph Selector is a helper for selecting Cacti Graphs for the Graph URL's. The IN and OUT Comments appear on the Links with the Links.  There are several other Link properties possible.  However, today we are only supporting those included above."
-msgstr "Você pode modificar o link do mapa meteorológico aqui.  A largura de banda máxima refere-se à largura de banda máxima alcançável.  Os sufixos suportados são K, M, G e T.  Fontes de Dados é um local onde você pode adicionar locais de arquivos RRD, incluindo algumas matemáticas de arquivos RRD.  Consulte a documentação para isso.  O Seletor de Fonte de Dados é um auxiliar para selecionar Gráficos de Cactos para representar o destino ou destinos.  A largura do link é a largura da seta do link.  O URL INFO é um link que você pode fornecer ao clicar no link do mapa ativo.  Os URLs do Hover Graph são Cacti ou outros URLs do Graphs que podem aparecer ao passar o mouse sobre o link.  O Seletor de gráficos é um auxiliar para selecionar gráficos de cactos para os URLs do gráfico. Os Comentários IN e OUT aparecem nos Links com os Links.  Existem várias outras propriedades Link possíveis.  No entanto, hoje só apoiamos os incluídos acima."
+#: weathermap-cacti-plugin-editor.php
+msgid ""
+"<p><strong>Bandwidth:</strong> Set the capacity used to calculate utilisation, for example 100M or 1G. K, M, G and T are supported. Select Same As &quot;In&quot; when both directions have equal capacity.</p>\n"
+"<p><strong>Traffic interface:</strong> Search by device, port or description, or select Browse all. Choose an interface, then click Use interface to set the primary measured source, click destination and main hover graph. Additional measured sources and hover graphs are kept.</p>\n"
+"<p><strong>Appearance and comments:</strong> Via Style controls curved or angled bends; Link Width controls arrow thickness. IN Comment and OUT Comment add text along each direction. The percentage sets the text position along the link. Comment Style places comments beside the link (Edge) or over the arrow (Centre); Use map default follows Map Style.</p>\n"
+"<p><strong>Additional hover graphs:</strong> Show a maximum of two hover graphs: the main traffic graph and one extra, such as CPU, latency or another interface. Filter by graph type narrows the choices. Add hover graph adds the extra; Replace hover graphs changes it; Remove graph removes it. The main traffic graph, measured traffic and link click destination stay unchanged. In the viewer, each Cacti preview opens its own full graph when clicked.</p>\n"
+"<p><strong>Advanced settings:</strong> Optional controls for moving the IN/OUT traffic labels, combining measured sources, changing the click destination and entering custom hover image URLs. Traffic label positions move the utilisation boxes along the link, independently of comment positions. Use map default follows Map Style. A normal traffic link usually needs no changes here.</p>\n"
+"<p><strong>Combining traffic sources:</strong> Add traffic source adds another interface to the map total, separately for IN and OUT. Remove source removes an additional source. Change the primary source using Use interface at the top. The combined traffic is compared with the configured bandwidth to calculate utilisation. No combined Cacti graph is created automatically; create a matching aggregate graph in Cacti and enter its click and hover URLs if needed. Separate map links are usually clearer for primary and backup connections.</p>\n"
+"<p><strong>Manual sources and URLs:</strong> The source text box edits the complete measured-source list, including the primary source. Click destination URL controls where clicking the map link goes. Main hover graph URL sets the first preview; Additional graph URL(s) accepts one extra image URL. This extra is also managed under Additional hover graphs.</p>\n"
+"<p><strong>Tidy and Via:</strong> Tidy adjusts the link layout. Via lets you place a bend point on the map.</p>\n"
+"<p><strong>Edit Raw Configuration:</strong> Edit the underlying map syntax for settings beyond this form.</p>"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:622
+#: weathermap-cacti-plugin-editor.php
 msgid "Map Properties"
 msgstr "Propriedades do Mapa"
 
-#: weathermap-cacti-plugin-editor.php:627
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Map Defaults"
+msgid "Map Details"
+msgstr "Padrões do mapa"
+
+#: weathermap-cacti-plugin-editor.php weathermap-cacti-plugin-mgmt.php
 msgid "Map Title"
 msgstr "Título do Mapa"
 
-#: weathermap-cacti-plugin-editor.php:631
+#: weathermap-cacti-plugin-editor.php
 msgid "Legend Text"
 msgstr "Texto da legenda"
 
-#: weathermap-cacti-plugin-editor.php:635
-msgid "Background Image Filename"
-msgstr "Nome do arquivo da imagem de fundo"
-
-#: weathermap-cacti-plugin-editor.php:657
+#: weathermap-cacti-plugin-editor.php
 msgid "Timestamp Text"
 msgstr "Texto do carimbo de data/hora"
 
-#: weathermap-cacti-plugin-editor.php:661
-msgid "Default Link Width"
-msgstr "Largura do link padrão"
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Background Image Filename"
+msgid "Background and Canvas"
+msgstr "Nome do arquivo da imagem de fundo"
 
-#: weathermap-cacti-plugin-editor.php:662
-#: weathermap-cacti-plugin-editor.php:674
-msgid "pixels"
-msgstr "pixels"
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Background Image Filename"
+msgid "Background Image"
+msgstr "Nome do arquivo da imagem de fundo"
 
-#: weathermap-cacti-plugin-editor.php:665
-msgid "Default Link Bandwidth"
-msgstr "Largura de banda de link padrão"
+#: weathermap-cacti-plugin-editor.php
+msgid "(no images are available)"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:667
-msgid "bit/sec in"
-msgstr "bit/seg em"
+#: weathermap-cacti-plugin-editor.php
+msgid "--NO BACKGROUND--"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:667
-msgid "bit/sec out"
-msgstr "saída bit/seg"
+#: weathermap-cacti-plugin-editor.php
+msgid "Use Map Background Colour"
+msgstr ""
 
-#: weathermap-cacti-plugin-editor.php:671
+#: weathermap-cacti-plugin-editor.php
+msgid "Shown without an image, or through its transparent areas."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Background Image Filename"
+msgid "Background sizing"
+msgstr "Nome do arquivo da imagem de fundo"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Fit to map"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Stretch to map"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Use image size"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
 msgid "Map Size"
 msgstr "Tamanho do mapa"
 
-#: weathermap-cacti-plugin-editor.php:686
-msgid "This dialog controls overall Map Properties.  Supported by the Editor are the following: Title, Legend Text, Background Image, Timestamp Text, Default Link Width, Default Link Bandwidth, and Map Size.  There are several additional Map defaults possible.  But in this version of the Editor, we are only supporting those included."
-msgstr "Esta caixa de diálogo controla as Propriedades gerais do mapa.  Suportados pelo Editor são os seguintes: Título, Texto da Legenda, Imagem de Fundo, Texto de Carimbo de Data/Hora, Largura de Link Padrão, Largura de Banda de Link Padrão e Tamanho do Mapa.  Há vários padrões de mapa adicionais possíveis.  Mas nesta versão do Editor, estamos apenas apoiando os incluídos."
+#: weathermap-cacti-plugin-editor.php
+msgid "pixels"
+msgstr "pixels"
 
-#: weathermap-cacti-plugin-editor.php:693
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Default Link Width"
+msgid "Default Link Capacity"
+msgstr "Largura do link padrão"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Default Link Bandwidth"
+msgstr "Largura de banda de link padrão"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "bit/sec in"
+msgstr "bit/seg em"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "bit/sec out"
+msgstr "saída bit/seg"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Set the map’s title, legend, timestamp, background and canvas size, plus the default bandwidth for links. Map dimensions are measured in pixels; link appearance defaults are in Map Style."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
 msgid "Map Style"
 msgstr "Estilo do mapa"
 
-#: weathermap-cacti-plugin-editor.php:698
+#: weathermap-cacti-plugin-editor.php
 msgid "Map Defaults"
 msgstr "Padrões do mapa"
 
-#: weathermap-cacti-plugin-editor.php:701
+#: weathermap-cacti-plugin-editor.php
 msgid "HTML Style"
 msgstr "Estilo HTML"
 
-#: weathermap-cacti-plugin-editor.php:704
+#: weathermap-cacti-plugin-editor.php
 msgid "Dynamic HTML"
 msgstr "HTML dinâmico"
 
-#: weathermap-cacti-plugin-editor.php:705
+#: weathermap-cacti-plugin-editor.php
 msgid "Static HTML"
 msgstr "HTML estático"
 
-#: weathermap-cacti-plugin-editor.php:710
-msgid "Legend Font"
-msgstr "Fonte da legenda"
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Style"
+msgid "Key Style"
+msgstr "Estilo"
 
-#: weathermap-cacti-plugin-editor.php:714
-msgid "Node Defaults"
-msgstr "Padrões de nó"
-
-#: weathermap-cacti-plugin-editor.php:717
-msgid "Node Font"
-msgstr "Fonte do nó"
-
-#: weathermap-cacti-plugin-editor.php:721
-#: weathermap-cacti-plugin-editor.php:759
-msgid "Graph Width"
-msgstr "Largura do gráfico"
-
-#: weathermap-cacti-plugin-editor.php:727
-#: weathermap-cacti-plugin-editor.php:765
-msgid "Graph Height"
-msgstr "Altura do gráfico"
-
-#: weathermap-cacti-plugin-editor.php:733
-msgid "Link Defaults"
-msgstr "Padrões de link"
-
-#: weathermap-cacti-plugin-editor.php:736
-msgid "Link Labels"
-msgstr "Rótulos de link"
-
-#: weathermap-cacti-plugin-editor.php:739
-msgid "Bits/sec"
-msgstr "Bits/seg"
-
-#: weathermap-cacti-plugin-editor.php:740
-msgid "Percentage"
-msgstr "Percentagem"
-
-#: weathermap-cacti-plugin-editor.php:741
-msgid "None"
-msgstr "Nenhum"
-
-#: weathermap-cacti-plugin-editor.php:746
-msgid "Arrow Style"
-msgstr "Estilo de seta"
-
-#: weathermap-cacti-plugin-editor.php:749
+#: weathermap-cacti-plugin-editor.php
 msgid "Classic"
 msgstr "Clássico"
 
-#: weathermap-cacti-plugin-editor.php:750
+#: weathermap-cacti-plugin-editor.php
+msgid "Horizontal"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Vertical"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Inverted"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Tags"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Legend Font"
+msgstr "Fonte da legenda"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Node Defaults"
+msgstr "Padrões de nó"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Node Font"
+msgstr "Fonte do nó"
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Link Defaults"
+msgid "Link Appearance Defaults"
+msgstr "Padrões de link"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Default Link Width"
+msgstr "Largura do link padrão"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Link Labels"
+msgstr "Rótulos de link"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Bits/sec"
+msgstr "Bits/seg"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Percentage"
+msgstr "Percentagem"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Arrow Style"
+msgstr "Estilo de seta"
+
+#: weathermap-cacti-plugin-editor.php
 msgid "Compact"
 msgstr "Compactar"
 
-#: weathermap-cacti-plugin-editor.php:755
-msgid "Link Label Font"
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Link Label Font"
+msgid "Traffic Label Font"
 msgstr "Fonte do rótulo do link"
 
-#: weathermap-cacti-plugin-mgmt.php:53
+#: weathermap-cacti-plugin-editor.php
+msgid "Hover dimensions use pixels. Set 0 for automatic sizing. Width limits the preview size; height is a legacy hint and may not change the displayed height. Graph URLs can specify their own image dimensions."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Node Properties"
+msgid "Node Hover Width (pixels)"
+msgstr "Propriedades do nó"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Node Hover Height (pixels)"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Link Properties"
+msgid "Link Hover Width (pixels)"
+msgstr "Propriedades do link"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Link Hover Height (pixels)"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Manage<br>Colors"
+msgid "Manage Colors"
+msgstr "Gerir<br>Cores"
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Link Properties"
+msgid "Link Appearance"
+msgstr "Propriedades do link"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Link Comment Colour"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid " Pulse links at 80%+"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Links at 80% utilisation or above pulse in their traffic colour."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Traffic Load Colours"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Colour preset"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Custom"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Default (Classic)"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Green / Amber / Red"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Midwinter Ice"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Modern Greens"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Ocean Blues"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Purple / Orange / Red"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Sunrise Amber"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Colours show how much of a link's bandwidth is being used. For example, 75% means three quarters of its capacity."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Presets replace the DEFAULT traffic scale when you Save. Other named scales are kept."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Each row is a colour range. From and To are its limits, Colour is the fill, and Gradient End blends towards another colour. Label adds optional legend text. Scale names group ranges; DEFAULT is the usual traffic scale. Custom scales can use other units."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Add Map"
+msgid "Add range"
+msgstr "Adicionar Mapa"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Scale ranges use the units configured for each link or node; traffic links normally use percentages."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Manage<br>Images"
+msgid "Manage Images"
+msgstr "Gerir<br>Imagens"
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Node Actions"
+msgid "Node Icons"
+msgstr "Ações do nó"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Upload Node Icon"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Upload node icon"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Existing node icons"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Background Image Filename"
+msgid "Background Images"
+msgstr "Nome do arquivo da imagem de fundo"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Upload Background"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Upload background"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Existing Configuration Files"
+msgid "Existing background images"
+msgstr "Arquivos de configuração existentes"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Close"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "PNG, JPG/JPEG or GIF files up to 5 MB and 4 million pixels. GIF uploads use the first frame. Uploads are saved immediately. Images referenced by a map configuration cannot be deleted."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Add the configuration file %s to Weathermap"
+msgid "Edit the raw configuration for this map object."
+msgstr "Adicionar o arquivo de configuração %s ao Weathermap"
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Advanced: changes are saved directly to the map configuration without syntax validation. Use Properties for the normal editing controls."
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+msgid "Overlays"
+msgstr ""
+
+#: weathermap-cacti-plugin-editor.php
+#, fuzzy
+#| msgid "Management"
+msgid "Placement"
+msgstr "Gestão"
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Duplicate"
 msgstr "Duplicar"
 
-#: weathermap-cacti-plugin-mgmt.php:54
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Disable"
 msgstr "Desativar"
 
-#: weathermap-cacti-plugin-mgmt.php:55
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Enable"
 msgstr "Ativar"
 
-#: weathermap-cacti-plugin-mgmt.php:62
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Grant Access"
 msgstr "Conceder Acesso"
 
-#: weathermap-cacti-plugin-mgmt.php:63
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Revoke Access"
 msgstr "Acesso Revogado"
 
-#: weathermap-cacti-plugin-mgmt.php:266 weathermap-cacti-plugin-mgmt.php:290
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No such file."
 msgstr "Nenhum desses ficheiros."
 
-#: weathermap-cacti-plugin-mgmt.php:319
+#: weathermap-cacti-plugin-mgmt.php
+#, fuzzy, php-format
+#| msgid "Add the configuration file %s to Weathermap"
+msgid "Configuration file %s deleted."
+msgstr "Adicionar o arquivo de configuração %s ao Weathermap"
+
+#: weathermap-cacti-plugin-mgmt.php
+#, php-format
+msgid "Configuration file %s is used by a map. Remove that map first."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Unable to delete the configuration file."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "All Maps have been Rebuilt in %0.2f Seconds!"
 msgstr "Todos os mapas foram reconstruídos em %0.2f segundos!"
 
-#: weathermap-cacti-plugin-mgmt.php:337
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Editor directory permissions are not correct!"
 msgstr "As permissões do diretório do editor não estão corretas!"
 
-#: weathermap-cacti-plugin-mgmt.php:337
+#: weathermap-cacti-plugin-mgmt.php
 msgid "The Web Service account must have access to the WeatherMap config directory which it does not have.  Correct this issue, and then relaunch the Editor"
 msgstr "A conta do Serviço Web deve ter acesso ao diretório de configuração WeatherMap que não possui.  Corrija este problema e, em seguida, reinicie o Editor"
 
-#: weathermap-cacti-plugin-mgmt.php:337
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Weathermap Permission Error"
 msgstr "Erro de permissão de mapa meteorológico"
 
-#: weathermap-cacti-plugin-mgmt.php:451
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Continue"
+msgstr "Continuar"
+
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "The %d Selected Maps have been Rebuilt in %0.2f Seconds!"
 msgstr "Os %d mapas selecionados foram reconstruídos em %0.2f segundos!"
 
-#: weathermap-cacti-plugin-mgmt.php:486
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click 'Continue' to delete the following Weather Map."
 msgid_plural "Click 'Continue' to delete following Weather Maps."
 msgstr[0] "Clique em 'Continuar' para eliminar o seguinte Mapa meteorológico."
 msgstr[1] "Clique em 'Continuar' para eliminar os seguintes Mapas meteorológicos."
 
-#: weathermap-cacti-plugin-mgmt.php:491 weathermap-cacti-plugin-mgmt.php:511
-#: weathermap-cacti-plugin-mgmt.php:520 weathermap-cacti-plugin-mgmt.php:529
-#: weathermap-cacti-plugin-mgmt.php:538
-msgid "Continue"
-msgstr "Continuar"
-
-#: weathermap-cacti-plugin-mgmt.php:491
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Delete Weather Map"
 msgid_plural "Delete Weather Maps"
 msgstr[0] "Excluir mapa meteorológico"
 msgstr[1] "Excluir mapas meteorológicos"
 
-#: weathermap-cacti-plugin-mgmt.php:495
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click 'Continue' to duplicate the following Weather Map. You can optionally change the title format for the new Weather Map."
 msgid_plural "Click 'Continue' to duplicate following Weather Maps. You can optionally change the title format for the new Weather Maps."
 msgstr[0] "Clique em 'Continuar' para duplicar o seguinte Mapa Meteorológico. Opcionalmente, pode alterar o formato do título do novo Mapa meteorológico."
 msgstr[1] "Clique em 'Continuar' para duplicar seguindo os Mapas Meteorológicos. Opcionalmente, pode alterar o formato do título dos novos Mapas Meteorológicos."
 
-#: weathermap-cacti-plugin-mgmt.php:497
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Title Format:"
 msgstr "Formato do título:"
 
-#: weathermap-cacti-plugin-mgmt.php:503
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Config File Format:"
 msgstr "Formato de arquivo de configuração:"
 
-#: weathermap-cacti-plugin-mgmt.php:511
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Duplicate Weather Map"
 msgid_plural "Duplicate Weather Maps"
 msgstr[0] "Mapa meteorológico duplicado"
 msgstr[1] "Mapas meteorológicos duplicados"
 
-#: weathermap-cacti-plugin-mgmt.php:515
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click 'Continue' to disable the following Weather Map. You can optionally change the title format for the new Weather Map."
 msgid_plural "Click 'Continue' to disable following Weather Maps. You can optionally change the title format for the new Weather Maps."
 msgstr[0] "Clique em 'Continuar' para desativar o seguinte Mapa Meteorológico. Opcionalmente, pode alterar o formato do título do novo Mapa meteorológico."
 msgstr[1] "Clique em 'Continuar' para desativar os seguintes Mapas meteorológicos. Opcionalmente, pode alterar o formato do título dos novos Mapas Meteorológicos."
 
-#: weathermap-cacti-plugin-mgmt.php:520
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Disable Weather Map"
 msgid_plural "Disable Weather Maps"
 msgstr[0] "Desativar Mapa Meteorológico"
 msgstr[1] "Desativar mapas meteorológicos"
 
-#: weathermap-cacti-plugin-mgmt.php:524
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click 'Continue' to enable the following Weather Map. You can optionally change the title format for the new Weather Map."
 msgid_plural "Click 'Continue' to enable following Weather Maps. You can optionally change the title format for the new Weather Maps."
 msgstr[0] "Clique em 'Continuar' para ativar o seguinte Mapa meteorológico. Opcionalmente, pode alterar o formato do título do novo Mapa meteorológico."
 msgstr[1] "Clique em 'Continuar' para ativar os seguintes Mapas meteorológicos. Opcionalmente, pode alterar o formato do título dos novos Mapas Meteorológicos."
 
-#: weathermap-cacti-plugin-mgmt.php:529
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Enable Weather Map"
 msgid_plural "Enable Weather Maps"
 msgstr[0] "Ativar Mapa Meteorológico"
 msgstr[1] "Ativar mapas meteorológicos"
 
-#: weathermap-cacti-plugin-mgmt.php:533
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click 'Continue' to Rebuild the following Weather Map. You can optionally change the title format for the new Weather Map."
 msgid_plural "Click 'Continue' to Rebuild the following Weather Maps. You can optionally change the title format for the new Weather Maps."
 msgstr[0] "Clique em 'Continuar' para reconstruir o seguinte mapa meteorológico. Opcionalmente, pode alterar o formato do título do novo Mapa meteorológico."
 msgstr[1] "Clique em 'Continuar' para reconstruir os seguintes mapas meteorológicos. Opcionalmente, pode alterar o formato do título dos novos Mapas Meteorológicos."
 
-#: weathermap-cacti-plugin-mgmt.php:538
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rebuild Weather Map"
 msgid_plural "Rebuild Weather Maps"
 msgstr[0] "Reconstruir Mapa Meteorológico"
 msgstr[1] "Reconstruir mapas meteorológicos"
 
-#: weathermap-cacti-plugin-mgmt.php:567 weathermap-cacti-plugin.php:720
-msgid "Local Documentation"
-msgstr "Documentação Local"
-
-#: weathermap-cacti-plugin-mgmt.php:567
-#, php-format
-msgid "This is version %s"
-msgstr "Esta é a versão %s"
-
-#: weathermap-cacti-plugin-mgmt.php:567
-msgid "Weathermap Website"
-msgstr "Site do mapa meteorológico"
-
-#: weathermap-cacti-plugin-mgmt.php:697
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Weather Maps [ Run Details: %s ]"
 msgstr "Mapas meteorológicos [ Detalhes da corrida: %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:705 weathermap-cacti-plugin-mgmt.php:1188
-#: weathermap-cacti-plugin-mgmt.php:1822
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Search"
 msgstr "Pesquisar"
 
-#: weathermap-cacti-plugin-mgmt.php:711 weathermap-cacti-plugin-mgmt.php:908
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Maps"
 msgstr "Mapas"
 
-#: weathermap-cacti-plugin-mgmt.php:715 weathermap-cacti-plugin-mgmt.php:1198
-#: weathermap-cacti-plugin-mgmt.php:1842
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Default"
 msgstr "Padrão"
 
-#: weathermap-cacti-plugin-mgmt.php:727 weathermap-cacti-plugin-mgmt.php:1864
+#: weathermap-cacti-plugin-mgmt.php
 msgctxt "Button: use filter settings"
 msgid "Go"
 msgstr "Ir"
 
-#: weathermap-cacti-plugin-mgmt.php:728 weathermap-cacti-plugin-mgmt.php:1865
+#: weathermap-cacti-plugin-mgmt.php
 msgctxt "Button: reset filter settings"
 msgid "Clear"
 msgstr "Limpar"
 
-#: weathermap-cacti-plugin-mgmt.php:729
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Group Settings"
 msgstr "Configurações de grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:730
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Cacti Weathermap Map Settings"
 msgstr "Configurações do mapa meteorológico de Cacti"
 
-#: weathermap-cacti-plugin-mgmt.php:731
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Cacti Weathermap Settings"
 msgstr "Configurações do Cacti Weathermap"
 
-#: weathermap-cacti-plugin-mgmt.php:731 weathermap-cacti-plugin-mgmt.php:934
-#: weathermap-cacti-plugin-mgmt.php:2656
-msgid "Settings"
-msgstr "Configurações"
-
-#: weathermap-cacti-plugin-mgmt.php:732
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rebuild All"
 msgstr "Reconstruir tudo"
 
-#: weathermap-cacti-plugin-mgmt.php:732
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rebuild all maps now in background"
 msgstr "Reconstrua todos os mapas agora em segundo plano"
 
-#: weathermap-cacti-plugin-mgmt.php:845
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "You are using the Boost plugin to update RRD files. Because this delays data being written to the files, it causes issues with Weathermap updates. You can resolve this by using Weathermap's 'poller_output' support, which grabs data directly from the poller. %s You can enable that globally by clicking here %s"
 msgstr "Você está usando o plugin Boost para atualizar arquivos RRD. Como isso atrasa a gravação de dados nos arquivos, causa problemas com as atualizações do Weathermap. Você pode resolver isso usando o suporte 'poller_output' do Weathermap, que captura dados diretamente do poller. %s Você pode habilitar isso globalmente clicando aqui %s"
 
-#: weathermap-cacti-plugin-mgmt.php:855
+#: lib/poller-common.php
 #, php-format
 msgid "Last time it ran, Weathermap did NOT complete it's run. It failed during processing for '%s'"
 msgstr "Da última vez que correu, o Weathermap NÃO completou a sua execução. Falhou durante o processamento para '%s'"
 
-#: weathermap-cacti-plugin-mgmt.php:857
+#: lib/poller-common.php
 msgid "This <strong>may</strong> have affected other plugins that run during the poller process."
 msgstr "Isso <strong>pode</strong> ter afetado outros plugins que são executados durante o processo de poller."
 
-#: weathermap-cacti-plugin-mgmt.php:859
+#: lib/poller-common.php
 msgid "You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information."
 msgstr "Você deve desativar este mapa ou encontrar falhas. As possíveis causas incluem problemas memory_limit. O log pode ter mais informações."
 
-#: weathermap-cacti-plugin-mgmt.php:918 weathermap-cacti-plugin-mgmt.php:1407
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Title"
 msgstr "Título"
 
-#: weathermap-cacti-plugin-mgmt.php:921 weathermap-cacti-plugin-mgmt.php:1411
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Config File"
 msgstr "Arquivo de configuração"
 
-#: weathermap-cacti-plugin-mgmt.php:924
+#: weathermap-cacti-plugin-mgmt.php
 msgid "ID"
 msgstr "ID"
 
-#: weathermap-cacti-plugin-mgmt.php:928
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Group"
 msgstr "Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:931
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Enabled"
 msgstr "Activado"
 
-#: weathermap-cacti-plugin-mgmt.php:937 weathermap-cacti-plugin-mgmt.php:2656
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Sort Order"
 msgstr "Ordenar por"
 
-#: weathermap-cacti-plugin-mgmt.php:941
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Order"
 msgstr "Encomenda"
 
-#: weathermap-cacti-plugin-mgmt.php:945
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Accessible By"
 msgstr "Acessível por"
 
-#: weathermap-cacti-plugin-mgmt.php:948
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Last Duration"
 msgstr "Última Duração"
 
-#: weathermap-cacti-plugin-mgmt.php:952
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Last Runtime"
 msgstr "Último tempo de execução"
 
-#: weathermap-cacti-plugin-mgmt.php:963
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Anyone"
 msgstr "Qualquer um"
 
-#: weathermap-cacti-plugin-mgmt.php:975
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click to start editor with this file"
 msgstr "Clique para iniciar o editor com este arquivo"
 
-#: weathermap-cacti-plugin-mgmt.php:983
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Check cacti.log for this Map"
 msgstr "Verifique cacti.log para este Mapa"
 
-#: weathermap-cacti-plugin-mgmt.php:993
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click to change group"
 msgstr "Clique para alterar o grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:999
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click to Deactivate"
 msgstr "Clique para desativar"
 
-#: weathermap-cacti-plugin-mgmt.php:1006
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click to Activate"
 msgstr "Clique para ativar"
 
-#: weathermap-cacti-plugin-mgmt.php:1022 weathermap-cacti-plugin-mgmt.php:2685
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "%d Specials"
 msgstr "%d Promoções"
 
-#: weathermap-cacti-plugin-mgmt.php:1024 weathermap-cacti-plugin-mgmt.php:2687
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Standard"
 msgstr "Standard"
 
-#: weathermap-cacti-plugin-mgmt.php:1036
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Move Map Down"
 msgstr "Mover mapa para baixo"
 
-#: weathermap-cacti-plugin-mgmt.php:1054
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Click to edit permissions"
 msgstr "Clique para editar permissões"
 
-#: weathermap-cacti-plugin-mgmt.php:1058
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No Users"
 msgstr "Utilizadores"
 
-#: weathermap-cacti-plugin-mgmt.php:1063 weathermap-cacti-plugin-mgmt.php:2163
+#: weathermap-cacti-plugin-mgmt.php
 msgid "All Users"
 msgstr "Todos os Utilizadores"
 
-#: weathermap-cacti-plugin-mgmt.php:1067
-#, php-format
-msgid "%s Groups"
+#: weathermap-cacti-plugin-mgmt.php
+#, fuzzy, php-format
+#| msgid "%s Groups"
+msgid "%d Groups"
 msgstr "%s Grupos"
 
-#: weathermap-cacti-plugin-mgmt.php:1067
+#: weathermap-cacti-plugin-mgmt.php
 msgid "1 Group"
 msgstr "1 Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:1071
-#, php-format
-msgid "%s Users"
+#: weathermap-cacti-plugin-mgmt.php
+#, fuzzy, php-format
+#| msgid "%s Users"
+msgid "%d Users"
 msgstr "%s Utilizadores"
 
-#: weathermap-cacti-plugin-mgmt.php:1071
+#: weathermap-cacti-plugin-mgmt.php
 msgid "1 User"
 msgstr "1  Utilizador"
 
-#: weathermap-cacti-plugin-mgmt.php:1089
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No Weathermaps Found"
 msgstr "Nenhum mapa meteorológico encontrado"
 
-#: weathermap-cacti-plugin-mgmt.php:1169
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "There is no directory named %s.  You must create it, and set it to be readable by the webserver. If you want to upload configuration files from inside Cacti, then it must be <i>writable</i> by the webserver too."
 msgstr "Não há nenhum diretório chamado %s.  Você deve criá-lo e configurá-lo para ser legível pelo servidor web. Se você quiser fazer upload de arquivos de configuração de dentro do Cacti, então ele deve ser <i>gravável</i> pelo servidor web também."
 
-#: weathermap-cacti-plugin-mgmt.php:1179
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Existing Configuration Files"
 msgstr "Arquivos de configuração existentes"
 
-#: weathermap-cacti-plugin-mgmt.php:1194
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Num Files"
 msgstr "Arquivos Num"
 
-#: weathermap-cacti-plugin-mgmt.php:1211
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Has Maps"
 msgstr "Tem mapas"
 
-#: weathermap-cacti-plugin-mgmt.php:1216
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Go"
 msgstr "Ir"
 
-#: weathermap-cacti-plugin-mgmt.php:1216
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Set/Refresh Filters"
 msgstr "Filtros Set/Refresh"
 
-#: weathermap-cacti-plugin-mgmt.php:1217
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Clear"
 msgstr "Limpar"
 
-#: weathermap-cacti-plugin-mgmt.php:1217
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Clear Filters"
 msgstr "Limpar Filtros"
 
-#: weathermap-cacti-plugin-mgmt.php:1229
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Create Options"
 msgstr "Criar opções"
 
-#: weathermap-cacti-plugin-mgmt.php:1238 weathermap-cacti-plugin.php:721
+#: weathermap-cacti-plugin-mgmt.php weathermap-cacti-plugin.php
 msgid "New Map"
 msgstr "Novo Mapa"
 
-#: weathermap-cacti-plugin-mgmt.php:1241
-msgid "Name including the \\.conf"
+#: weathermap-cacti-plugin-mgmt.php
+#, fuzzy
+#| msgid "Name including the \\.conf"
+msgid "Name including .conf"
 msgstr "Nome incluindo o \\.conf"
 
-#: weathermap-cacti-plugin-mgmt.php:1244
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Optional map title"
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Source Map"
 msgstr "Mapa de Origem"
 
-#: weathermap-cacti-plugin-mgmt.php:1248
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Empty File"
 msgstr "Arquivo vazio"
 
-#: weathermap-cacti-plugin-mgmt.php:1404 weathermap-cacti-plugin-mgmt.php:2656
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Actions"
 msgstr "Acções"
 
-#: weathermap-cacti-plugin-mgmt.php:1415
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Create Date"
 msgstr "Data Criação"
 
-#: weathermap-cacti-plugin-mgmt.php:1420
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Last Modified"
 msgstr "A data da última modificação do objecto, no fuso horário do site."
 
-#: weathermap-cacti-plugin-mgmt.php:1425
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Size"
 msgstr "Tamanho"
 
-#: weathermap-cacti-plugin-mgmt.php:1431
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Config Files"
 msgstr "Arquivos de configuração"
 
-#: weathermap-cacti-plugin-mgmt.php:1450
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Add the configuration file %s to Weathermap"
 msgstr "Adicionar o arquivo de configuração %s ao Weathermap"
 
-#: weathermap-cacti-plugin-mgmt.php:1461
+#: weathermap-cacti-plugin-mgmt.php
 msgid " Copy"
 msgstr " Copiar"
 
-#: weathermap-cacti-plugin-mgmt.php:1463
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Duplicate the configuration file %s and add to Weathermap as %s"
 msgstr "Duplique o arquivo de configuração %s e adicione ao Weathermap conforme %s"
 
-#: weathermap-cacti-plugin-mgmt.php:1468
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "View the configuration file %s in a new window"
 msgstr "Exibir o arquivo de configuração %s em uma nova janela"
 
-#: weathermap-cacti-plugin-mgmt.php:1477
+#: weathermap-cacti-plugin-mgmt.php
 msgid "NOTE: Already in use. Click duplicate to create a new file."
 msgstr "NOTA: Já em uso. Clique em duplicar para criar um novo arquivo."
 
-#: weathermap-cacti-plugin-mgmt.php:1495
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No files were found in the configs directory."
 msgstr "Nenhum arquivo foi encontrado no diretório configs."
 
-#: weathermap-cacti-plugin-mgmt.php:1514
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "The path %s is not in the config directory."
 msgstr "O caminho %s não está no diretório config."
 
-#: weathermap-cacti-plugin-mgmt.php:1519
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Preview of %s"
 msgstr "Pré-visualização do %s"
 
-#: weathermap-cacti-plugin-mgmt.php:1536
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "The path %s does not appear to exist in the config directory"
 msgstr "O caminho %s não parece existir no diretório config"
 
-#: weathermap-cacti-plugin-mgmt.php:1559
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Path mismatch"
 msgstr "Incompatibilidade de caminho"
 
-#: weathermap-cacti-plugin-mgmt.php:1593
+#: weathermap-cacti-plugin-mgmt.php
+#, fuzzy
+#| msgid "Add the configuration file %s to Weathermap"
+msgid "The configuration file is unavailable. Please retry."
+msgstr "Adicionar o arquivo de configuração %s ao Weathermap"
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "(No Title)"
 msgstr "(Sem título)"
 
-#: weathermap-cacti-plugin-mgmt.php:1721
-#, php-format
-msgid "The new Map with the name %s was created using config file %s"
-msgstr "O novo mapa com o nome %s foi criado usando o arquivo de configuração %s"
-
-#: weathermap-cacti-plugin-mgmt.php:1736
-#, php-format
-msgid "The new Map with the name %s was unable to create the config file %s"
-msgstr "O novo mapa com o nome %s não pôde criar o arquivo de configuração %s"
-
-#: weathermap-cacti-plugin-mgmt.php:1740
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "The new Map with the name %s was unable to locate the config file %s to copy"
 msgstr "O novo mapa com o nome %s não conseguiu localizar o arquivo de configuração %s copiar"
 
-#: weathermap-cacti-plugin-mgmt.php:1814
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Could not register the new map."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Could not create the map copy. Please try again."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
+#, php-format
+msgid "The new Map with the name %s was created using config file %s"
+msgstr "O novo mapa com o nome %s foi criado usando o arquivo de configuração %s"
+
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Weathermap Permissions for Map [ %s ]"
 msgstr "Permissões do mapa meteorológico para o mapa [ %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:1828
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Type"
 msgstr "Tipo"
 
-#: weathermap-cacti-plugin-mgmt.php:1833
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Users"
 msgstr "Utilizadores"
 
-#: weathermap-cacti-plugin-mgmt.php:1834
+#: weathermap-cacti-plugin-mgmt.php
 msgid "User Groups"
 msgstr "Grupos de utilizadores"
 
-#: weathermap-cacti-plugin-mgmt.php:1838
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rows"
 msgstr "Linhas"
 
-#: weathermap-cacti-plugin-mgmt.php:1859
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Has Permissions"
 msgstr "Tem permissões"
 
-#: weathermap-cacti-plugin-mgmt.php:2112
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Users or Groups"
 msgstr "Utilizadores ou Grupos"
 
-#: weathermap-cacti-plugin-mgmt.php:2122
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Account Type"
 msgstr "Tipo de conta"
 
-#: weathermap-cacti-plugin-mgmt.php:2125
+#: weathermap-cacti-plugin-mgmt.php
 msgid "User/Group"
 msgstr "Utilizador/Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2128
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Login Realm"
 msgstr "Login Realm"
 
-#: weathermap-cacti-plugin-mgmt.php:2131
+#: weathermap-cacti-plugin-mgmt.php
 msgid "UID/GID"
 msgstr "UID/GID"
 
-#: weathermap-cacti-plugin-mgmt.php:2135
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Full Name/Description"
 msgstr "Nome Completo/Descrição"
 
-#: weathermap-cacti-plugin-mgmt.php:2138
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Allowed"
 msgstr "Permitido"
 
-#: weathermap-cacti-plugin-mgmt.php:2159
+#: weathermap-cacti-plugin-mgmt.php
 msgid "User"
 msgstr "Utilizador"
 
-#: weathermap-cacti-plugin-mgmt.php:2161
+#: weathermap-cacti-plugin-mgmt.php
 msgid "User Group"
 msgstr "Grupo de utilizadores"
 
-#: weathermap-cacti-plugin-mgmt.php:2169
+#: weathermap-cacti-plugin-mgmt.php
 msgid "N/A"
 msgstr "N/D"
 
-#: weathermap-cacti-plugin-mgmt.php:2171
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Local"
 msgstr "Local"
 
-#: weathermap-cacti-plugin-mgmt.php:2173
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Web Basic"
 msgstr "Web Básico"
 
-#: weathermap-cacti-plugin-mgmt.php:2175
+#: weathermap-cacti-plugin-mgmt.php
 msgid "LDAP/AD"
 msgstr "LDAP/AD"
 
-#: weathermap-cacti-plugin-mgmt.php:2185
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Not Permitted"
 msgstr "Não permitido"
 
-#: weathermap-cacti-plugin-mgmt.php:2187
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Permitted"
 msgstr "Permitido"
 
-#: weathermap-cacti-plugin-mgmt.php:2195
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No Users have Access to this Map"
 msgstr "Nenhum usuário tem acesso a este mapa"
 
-#: weathermap-cacti-plugin-mgmt.php:2218 weathermap-cacti-plugin-mgmt.php:2296
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Global Settings [ All Maps ]"
 msgstr "Configurações Globais [ Todos os Mapas ]"
 
-#: weathermap-cacti-plugin-mgmt.php:2220
+#: weathermap-cacti-plugin-mgmt.php
 msgid "There are no Settings for All Maps yet. You can add some by pressing the plus sign '+' in the top-right, or choose a single Map from the management screen to add Settings for that Map."
 msgstr "Ainda não existem Definições para Todos os Mapas. Você pode adicionar alguns pressionando o sinal de mais '+' no canto superior direito, ou escolher um único Mapa na tela de gerenciamento para adicionar Configurações para esse Mapa."
 
-#: weathermap-cacti-plugin-mgmt.php:2236
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Edit Group Settings [ Group: %s ]"
 msgstr "Editar configurações do grupo [ Grupo: %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:2238
+#: weathermap-cacti-plugin-mgmt.php
 msgid "There are no per Group Settings for this Group yet. You can add some by pressing the plus sign '+' in the top-right."
 msgstr "Ainda não existem definições por grupo para este grupo. Você pode adicionar alguns pressionando o sinal de mais '+' no canto superior direito."
 
-#: weathermap-cacti-plugin-mgmt.php:2257
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Edit Map Settings [ Weathermap: %s ]"
 msgstr "Editar configurações do mapa [ Mapa meteorológico: %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:2259
+#: weathermap-cacti-plugin-mgmt.php
 msgid "There are no per Map settings for this Map yet. You can add some by pressing the plus sign '+' in the top-right."
 msgstr "Ainda não existem configurações por Mapa para este Mapa. Você pode adicionar alguns pressionando o sinal de mais '+' no canto superior direito."
 
-#: weathermap-cacti-plugin-mgmt.php:2273
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Usage Notes"
 msgstr "Nome da página"
 
-#: weathermap-cacti-plugin-mgmt.php:2280
+#: weathermap-cacti-plugin-mgmt.php
 msgid "All Maps in this Group are also affected by the following Global Settings (Group overrides Global, Map overrides Group, but BOTH override SET commands within the Map Config File)"
 msgstr "Todos os Mapas neste Grupo também são afetados pelas seguintes Configurações Globais (Grupo substitui Global, Mapa substitui Grupo, mas AMBOS substituem comandos SET dentro do Arquivo de Configuração do Mapa)"
 
-#: weathermap-cacti-plugin-mgmt.php:2288
+#: weathermap-cacti-plugin-mgmt.php
 msgid "This Map is also affected by the following Global and Group Settings (Group overrides Global, Map overrides Group, but BOTH override SET commands within the Map Config File)"
 msgstr "Este Mapa também é afetado pelas seguintes Configurações Globais e de Grupo (Grupo substitui Global, Mapa substitui Grupo, mas AMBOS substituem comandos SET dentro do Arquivo de Configuração do Mapa)"
 
-#: weathermap-cacti-plugin-mgmt.php:2300 weathermap-cacti-plugin-mgmt.php:2473
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Group Settings [ Group: %s ]"
 msgstr "Configurações do Grupo [ Grupo: %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:2300
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No Group"
 msgstr "Sem Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2307
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Action"
 msgstr "Acção"
 
-#: weathermap-cacti-plugin-mgmt.php:2307 weathermap-cacti-plugin-mgmt.php:2378
-#: weathermap-cacti-plugin-mgmt.php:2449
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Name"
 msgstr "Nome"
 
-#: weathermap-cacti-plugin-mgmt.php:2307 weathermap-cacti-plugin-mgmt.php:2378
-#: weathermap-cacti-plugin-mgmt.php:2456
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Value"
 msgstr "Valor"
 
-#: weathermap-cacti-plugin-mgmt.php:2314
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Edit this definition"
 msgstr "Editar esta definição"
 
-#: weathermap-cacti-plugin-mgmt.php:2324 weathermap-cacti-plugin-mgmt.php:2708
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Remove this definition from this Map"
 msgstr "Remover esta definição deste Mapa"
 
-#: weathermap-cacti-plugin-mgmt.php:2350
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Back to Group Admin"
 msgstr "Voltar para Administrador do Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2354
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Back to Map Admin"
 msgstr "Voltar para Map Admin"
 
-#: weathermap-cacti-plugin-mgmt.php:2396
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No Settings Found"
 msgstr "Nenhuma configuração encontrada"
 
-#: weathermap-cacti-plugin-mgmt.php:2439
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Map ID"
 msgstr "ID do mapa"
 
-#: weathermap-cacti-plugin-mgmt.php:2444
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Setting ID"
 msgstr "ID da configuração"
 
-#: weathermap-cacti-plugin-mgmt.php:2452
+#: weathermap-cacti-plugin-mgmt.php
 msgid "The name of the map-global SET variable"
 msgstr "O nome da variável map-global SET"
 
-#: weathermap-cacti-plugin-mgmt.php:2459
+#: weathermap-cacti-plugin-mgmt.php
 msgid "What to set it to"
 msgstr "Para que definir"
 
-#: weathermap-cacti-plugin-mgmt.php:2471
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Edit"
+msgstr "Editar"
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Global Setting for all Maps"
 msgstr "Configuração global para todos os mapas"
 
-#: weathermap-cacti-plugin-mgmt.php:2475
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Map Setting [ Weathermap: %s ]"
 msgstr "Definição do Mapa [ Mapa meteorológico: %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:2575
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Edit Map Group for Weathermap [ %s ]"
 msgstr "Editar grupo de mapas para mapa meteorológico [ %s ]"
 
-#: weathermap-cacti-plugin-mgmt.php:2580
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Choose an existing Group"
 msgstr "Escolha um Grupo existente"
 
-#: weathermap-cacti-plugin-mgmt.php:2602
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Or Create a New Group using the %s Group Management interface %s"
 msgstr "Ou crie um novo grupo usando a interface %s Gerenciamento de Grupo %s"
 
-#: weathermap-cacti-plugin-mgmt.php:2617
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Adding a Group"
 msgstr "Adicionar um grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2624
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Editing Group: %s"
 msgstr "Grupo de edição: %s"
 
-#: weathermap-cacti-plugin-mgmt.php:2635 weathermap-cacti-plugin-mgmt.php:2639
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Group Name:"
 msgstr "Nome do Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2639
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Update"
 msgstr "Atualizar"
 
-#: weathermap-cacti-plugin-mgmt.php:2641
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Add"
 msgstr "Adicionar"
 
-#: weathermap-cacti-plugin-mgmt.php:2654
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Edit Map Groups"
 msgstr "Editar grupos de mapas"
 
-#: weathermap-cacti-plugin-mgmt.php:2656
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Group Name"
 msgstr "Nome do Grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2666
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rename this Group"
 msgstr "Renomear este grupo"
 
-#: weathermap-cacti-plugin-mgmt.php:2675
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Edit Group Settings"
 msgstr "Configurações do log de auditoria"
 
-#: weathermap-cacti-plugin-mgmt.php:2722
+#: weathermap-cacti-plugin-mgmt.php
 msgid "No Groups are defined"
 msgstr "Nenhum grupo é definido"
 
-#: weathermap-cacti-plugin-mgmt.php:2730
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rename Weathermap Group"
 msgstr "Renomear Grupo Weathermap"
 
-#: weathermap-cacti-plugin-mgmt.php:2731
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Enter a new name for the Weathermap Group."
 msgstr "Insira um novo nome para o Grupo Weathermap."
 
-#: weathermap-cacti-plugin-mgmt.php:2734
+#: weathermap-cacti-plugin-mgmt.php
 msgid "New Group Name"
 msgstr "Utilizador"
 
-#: weathermap-cacti-plugin-mgmt.php:2740
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Rename"
 msgstr "Renomear"
 
-#: weathermap-cacti-plugin-mgmt.php:2836
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Unable to delete the last remaining Map Group."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
+msgid "Map title is too long. Use at most 4088 bytes after escaping."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "The New Map File name %s already exists!"
 msgstr "O nome do novo arquivo de mapa já %s existe!"
 
-#: weathermap-cacti-plugin-mgmt.php:2847
+#: weathermap-cacti-plugin-mgmt.php
+msgid "The Source Map File name is not readable or does not exist!"
+msgstr "O nome do arquivo do mapa de origem não é legível ou não existe!"
+
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "New Map file %s created from %s"
 msgstr "Novo arquivo de mapa %s criado a partir de %s"
 
-#: weathermap-cacti-plugin-mgmt.php:2849
-msgid "The Source Map File name is not readable or does not exist!"
-msgstr "O nome do arquivo do mapa de origem não é legível ou não existe!"
-
-#: weathermap-cacti-plugin-mgmt.php:2853
+#: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "New Map file %s created."
 msgstr "Novo arquivo de mapa %s criado."
 
-#: weathermap-cacti-plugin-mgmt.php:2856
+#: weathermap-cacti-plugin-mgmt.php
 msgid "You must include a Map File name to Create"
 msgstr "Você deve incluir um nome de arquivo de mapa para criar"
 
-#: weathermap-cacti-plugin.php:393 weathermap-cacti-plugin.php:400
-msgid "Return to Main Page"
-msgstr "Voltar à Página Principal"
+#: weathermap-cacti-plugin.php
+#, fuzzy, php-format
+#| msgid "Network Weathermaps"
+msgid "Network Weathermap named \"%s\""
+msgstr "Mapas meteorológicos de rede"
 
-#: weathermap-cacti-plugin.php:395
-msgid "Map Permissions"
-msgstr "Permissões de mapa"
-
-#: weathermap-cacti-plugin.php:414 weathermap-cacti-plugin.php:665
+#: weathermap-cacti-plugin.php
 msgid "This map hasn't been created yet."
 msgstr "Este mapa ainda não foi criado."
 
-#: weathermap-cacti-plugin.php:446
+#: weathermap-cacti-plugin.php
 msgid "Manage Maps"
 msgstr "Gerir Mapas"
 
-#: weathermap-cacti-plugin.php:480
+#: weathermap-cacti-plugin.php
 #, php-format
 msgid "Network Weathermaps [ %sAutomatically Cycle%s ]"
 msgstr "Mapas meteorológicos de rede [ %sCiclo automático%s ]"
 
-#: weathermap-cacti-plugin.php:528
+#: weathermap-cacti-plugin.php
 msgid "(thumbnail for map not created yet)"
 msgstr "(miniatura do mapa ainda não criado)"
 
-#: weathermap-cacti-plugin.php:532
+#: weathermap-cacti-plugin.php
 msgid "(Live View)"
 msgstr "(Visualização ao vivo)"
 
-#: weathermap-cacti-plugin.php:541 weathermap-cacti-plugin.php:695
+#: weathermap-cacti-plugin.php
 msgid "You Have No Maps"
 msgstr "Você não tem mapas"
 
-#: weathermap-cacti-plugin.php:544
+#: weathermap-cacti-plugin.php
 #, php-format
 msgid "To add a map to the schedule, go to the %s Manage...Weathermaps page %s and add one."
 msgstr "Para adicionar um mapa à agenda, vá para o %s Gerenciar... A página Mapas meteorológicos %s e adicione uma."
 
-#: weathermap-cacti-plugin.php:572
+#: weathermap-cacti-plugin.php
 msgid "Network Weathermaps"
 msgstr "Mapas meteorológicos de rede"
 
-#: weathermap-cacti-plugin.php:592
+#: weathermap-cacti-plugin.php
 #, php-format
 msgid "Showing %s %s of %s %s. Cycling all available maps in this group."
 msgstr "Mostrando %s %s de %s %s. Ciclismo todos os mapas disponíveis neste grupo."
 
-#: weathermap-cacti-plugin.php:594
+#: weathermap-cacti-plugin.php
 #, php-format
 msgid "Showing %s %s of %s %s. Cycling all available maps."
 msgstr "Mostrando %s %s de %s %s. Andar de bicicleta todos os mapas disponíveis."
 
-#: weathermap-cacti-plugin.php:716
+#: weathermap-cacti-plugin.php
 #, php-format
 msgid "Powered by %s PHP Weathermap Version %s %s"
 msgstr "Desenvolvido por %s PHP Weathermap Versão %s %s"
 
-#: weathermap-cacti-plugin.php:719
-msgid "Go to the map management page"
+#: weathermap-cacti-plugin.php
+#, fuzzy
+#| msgid "Go to the map management page"
+msgid "Go to the Map Management page"
 msgstr "Ir para a página de gestão de mapas"
 
-#: weathermap-cacti-plugin.php:719
+#: weathermap-cacti-plugin.php
 msgid "Weathermap Management"
 msgstr "Gestão de Mapas Meteorológicos"
 
-#: weathermap-cacti-plugin.php:795
-msgid "Weathermap Filter"
-msgstr "Limpar Filtros"
-
-#: weathermap-cacti-plugin.php:804
+#: weathermap-cacti-plugin.php
 msgid "Map to View"
 msgstr "Mapa para ver"
 
-#: weathermap-cacti-plugin.php:909
+#: weathermap-cacti-plugin.php
 msgid "All Maps"
 msgstr "Todos os mapas"
+
+#: weathermap-cacti-plugin.php
+msgid "Stop cycling"
+msgstr ""
+
+#: weathermap-cacti-plugin.php
+#, fuzzy
+#| msgid "Preview of %s"
+msgid "Previous"
+msgstr "Pré-visualização do %s"
+
+#: weathermap-cacti-plugin.php
+msgid "Pause / resume"
+msgstr ""
+
+#: weathermap-cacti-plugin.php
+msgid "Next"
+msgstr ""
+
+#: weathermap-cacti-plugin.php
+msgid "Exit full screen"
+msgstr ""
+
+#: weathermap-cacti-plugin.php
+#, fuzzy
+#| msgid "Full Size"
+msgid "Full screen"
+msgstr "Tamanho original"
+
+#: weathermap-cacti-plugin.php
+#, php-format
+msgid "Next map in %ss"
+msgstr ""
+
+#: weathermap-cacti-plugin.php
+#, fuzzy
+#| msgid "Pause"
+msgid "Paused"
+msgstr "Suspender"
+
+#~ msgid "<b>NOTE:</b> This editor is not finished! There are many features of Weathermap that you will be missing out on if you choose to use the editor only.  These include: curves, node offsets, font definitions, colour changing, per-node/per-link settings and image uploading. You CAN use the editor without damaging these features if you added them by hand, however."
+#~ msgstr "<b>OBSERVAÇÃO:</b> Este editor não terminou! Há muitos recursos do Weathermap que você perderá se optar por usar apenas o editor.  Estes incluem: curvas, deslocamentos de nós, definições de fonte, mudança de cor, configurações por nó/por link e upload de imagens. No entanto, você PODE usar o editor sem danificar esses recursos se os adicionou manualmente."
+
+#~ msgid "Note: filenames must contain no spaces and end in .conf"
+#~ msgstr "Nota: os nomes dos ficheiros não devem conter espaços e terminar em .conf"
+
+#~ msgid "You can modify the Weathermap Link from here.  The Maximum Bandwidth refers to the Maximum Bandwidth attainable.  Supported suffixes are K, M, G, and T.  Data Sources is a location where you can add RRDfile locations including some RRDfile math.  See the documentation for that.  The Data Source Selector is a helper for picking Cacti Graphs to represent the target or targets.  Link width is the Width of the link arrow.  The INFO URL is a link that you can provide when clicking on the active Map Link.  The Hover Graph URL's are Cacti or other Graphs URL's that can will appear when hovering over the Link.  The Graph Selector is a helper for selecting Cacti Graphs for the Graph URL's. The IN and OUT Comments appear on the Links with the Links.  There are several other Link properties possible.  However, today we are only supporting those included above."
+#~ msgstr "Você pode modificar o link do mapa meteorológico aqui.  A largura de banda máxima refere-se à largura de banda máxima alcançável.  Os sufixos suportados são K, M, G e T.  Fontes de Dados é um local onde você pode adicionar locais de arquivos RRD, incluindo algumas matemáticas de arquivos RRD.  Consulte a documentação para isso.  O Seletor de Fonte de Dados é um auxiliar para selecionar Gráficos de Cactos para representar o destino ou destinos.  A largura do link é a largura da seta do link.  O URL INFO é um link que você pode fornecer ao clicar no link do mapa ativo.  Os URLs do Hover Graph são Cacti ou outros URLs do Graphs que podem aparecer ao passar o mouse sobre o link.  O Seletor de gráficos é um auxiliar para selecionar gráficos de cactos para os URLs do gráfico. Os Comentários IN e OUT aparecem nos Links com os Links.  Existem várias outras propriedades Link possíveis.  No entanto, hoje só apoiamos os incluídos acima."
+
+#~ msgid "This dialog controls overall Map Properties.  Supported by the Editor are the following: Title, Legend Text, Background Image, Timestamp Text, Default Link Width, Default Link Bandwidth, and Map Size.  There are several additional Map defaults possible.  But in this version of the Editor, we are only supporting those included."
+#~ msgstr "Esta caixa de diálogo controla as Propriedades gerais do mapa.  Suportados pelo Editor são os seguintes: Título, Texto da Legenda, Imagem de Fundo, Texto de Carimbo de Data/Hora, Largura de Link Padrão, Largura de Banda de Link Padrão e Tamanho do Mapa.  Há vários padrões de mapa adicionais possíveis.  Mas nesta versão do Editor, estamos apenas apoiando os incluídos."
+
+#~ msgid "Graph Width"
+#~ msgstr "Largura do gráfico"
+
+#~ msgid "Graph Height"
+#~ msgstr "Altura do gráfico"
+
+#, php-format
+#~ msgid "The new Map with the name %s was unable to create the config file %s"
+#~ msgstr "O novo mapa com o nome %s não pôde criar o arquivo de configuração %s"
+
+#~ msgid "Weathermap Filter"
+#~ msgstr "Limpar Filtros"
