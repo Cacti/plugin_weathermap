@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-08 18:47-0800\n"
+"POT-Creation-Date: 2026-12-07 03:22+0000\n"
 "PO-Revision-Date: 2026-11-27 18:00-0800\n"
 "Last-Translator: The Cacti Group <developers@cacti.net>\n"
 "Language-Team: Igbo <developers@cacti.net>\n"
@@ -587,6 +587,10 @@ msgstr "Chekwaa ma ọ bụ kagbuo igbe okwu mepere emepe tupu i jiri Megharịa
 #: lib/editor.inc.php
 msgid "Undo and Redo require browser session storage."
 msgstr "Megharịa azụ na Megharịa ọzọ chọrọ ebe nchekwa oge nke ihe nchọgharị (browser session storage)."
+
+#: lib/editor.inc.php
+msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
+msgstr ""
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Unable to save changes. Please try again."
@@ -2402,16 +2406,16 @@ msgstr "Wugharịa maapụ niile ugbu a n'azụ"
 msgid "You are using the Boost plugin to update RRD files. Because this delays data being written to the files, it causes issues with Weathermap updates. You can resolve this by using Weathermap's 'poller_output' support, which grabs data directly from the poller. %s You can enable that globally by clicking here %s"
 msgstr "Ị na-eji mgbakwunye Boost emelite faịlụ RRD. N'ihi na nke a na-egbu oge ide data na faịlụ, ọ na-akpata nsogbu na mmelite Weathermap. Ị nwere ike idozi nke a site na iji nkwado 'poller_output' nke Weathermap, nke na-eweta data ozugbo site na poller. %s Ị nwere ike ịgbanye nke ahụ n'ụwa niile site na ịpị ebe a %s"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 #, php-format
 msgid "Last time it ran, Weathermap did NOT complete it's run. It failed during processing for '%s'"
 msgstr "Oge ikpeazụ ọ gbara, Weathermap EMECHAGHỊ ọrụ ya. Ọ dara ada mgbe ọ na-ahazi '%s'"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "This <strong>may</strong> have affected other plugins that run during the poller process."
 msgstr "Nke a <strong>nwere ike</strong> metụtala mgbakwunye ndị ọzọ na-agba n'oge usoro poller."
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information."
 msgstr "Ị kwesịrị ịgbanyụ Maapụ a, ma ọ bụ chọpụta nsogbu ya. Ihe nwere ike ịkpata ya gụnyere nsogbu memory_limit. Ndekọ nwere ike inwe ozi ndị ọzọ."
 
