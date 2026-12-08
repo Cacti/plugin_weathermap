@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-08 18:47-0800\n"
+"POT-Creation-Date: 2026-12-07 03:22+0000\n"
 "PO-Revision-Date: 2026-11-27 18:00-0800\n"
 "Last-Translator: The Cacti Group <developers@cacti.net>\n"
 "Language-Team: Georgian <https://translate.cacti.net/projects/cacti/core/ka/>\n"
@@ -587,6 +587,10 @@ msgstr "დაბრუნების ან გამეორების გ
 #: lib/editor.inc.php
 msgid "Undo and Redo require browser session storage."
 msgstr "დაბრუნებისა და გამეორებისთვის საჭიროა ბრაუზერის სესიის საცავი."
+
+#: lib/editor.inc.php
+msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
+msgstr ""
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Unable to save changes. Please try again."
@@ -2412,16 +2416,16 @@ msgstr "ყველა რუკის ახლავე თავიდან
 msgid "You are using the Boost plugin to update RRD files. Because this delays data being written to the files, it causes issues with Weathermap updates. You can resolve this by using Weathermap's 'poller_output' support, which grabs data directly from the poller. %s You can enable that globally by clicking here %s"
 msgstr "თქვენ იყენებთ Boost პლაგინს RRD ფაილების გასაახლებლად. რადგან ეს აყოვნებს ფაილებში მონაცემების ჩაწერას, იწვევს პრობლემებს Weathermap-ის განახლებებში. ამის მოგვარება შეგიძლიათ Weathermap-ის 'poller_output' მხარდაჭერის გამოყენებით, რომელიც მონაცემებს პირდაპირ Poller-იდან იღებს. %s ამის გლობალურად ჩართვა შეგიძლიათ აქ დაწკაპუნებით %s"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 #, php-format
 msgid "Last time it ran, Weathermap did NOT complete it's run. It failed during processing for '%s'"
 msgstr "ბოლო გაშვებისას Weathermap-მა ვერ დაასრულა მუშაობა. შეცდომა მოხდა '%s'-ის დამუშავებისას"
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "This <strong>may</strong> have affected other plugins that run during the poller process."
 msgstr "ამან <strong>შესაძლოა</strong> გავლენა მოახდინა სხვა პლაგინებზე, რომლებიც Poller-ის პროცესში ეშვება."
 
-#: weathermap-cacti-plugin-mgmt.php
+#: lib/poller-common.php
 msgid "You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information."
 msgstr "თქვენ უნდა გათიშოთ ეს რუკა ან მოძებნოთ გაუმართაობის მიზეზი. შესაძლო მიზეზებს შორისაა memory_limit პრობლემები. ჟურნალში შესაძლოა მეტი ინფორმაცია იყოს."
 
