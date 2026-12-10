@@ -4525,6 +4525,13 @@ class WeatherMap extends WeatherMapBase {
 		if ($standalone) {
 			$theme = get_selected_theme();
 
+			// Version plugin assets by content so browsers drop a stale cached copy on upgrade.
+			$asset = function ($file) use ($path) {
+				$hash = @md5_file(dirname(__DIR__) . '/' . $file);
+
+				return htmlspecialchars($path . '/plugins/weathermap/' . $file . ($hash ? '?' . $hash : ''), ENT_QUOTES, 'UTF-8');
+			};
+
 			$html .= '<!DOCTYPE html>' . PHP_EOL;
 			$html .= '<html>' . PHP_EOL;
 			$html .= "\t<head>" . PHP_EOL;
@@ -4533,8 +4540,8 @@ class WeatherMap extends WeatherMapBase {
 			$html .= sprintf("\t\t<script type='text/javascript' src='%s/include/js/jquery.js'></script>", $path) . PHP_EOL;
 			$html .= sprintf("\t\t<script type='text/javascript' src='%s/include/js/jquery-ui.js'></script>", $path) . PHP_EOL;
 			$html .= sprintf("\t\t<script type='text/javascript' src='%s/include/js/pace.js'></script>", $path) . PHP_EOL;
-			$html .= sprintf("\t\t<script type='text/javascript' src='%s/plugins/weathermap/js/weathermap.js'></script>", $path) . PHP_EOL;
-			$html .= sprintf("\t\t<link rel='stylesheet' href='%s/plugins/weathermap/css/weathermap.css' />", $path) . PHP_EOL;
+			$html .= sprintf("\t\t<script type='text/javascript' src='%s'></script>", $asset('js/weathermap.js')) . PHP_EOL;
+			$html .= sprintf("\t\t<link rel='stylesheet' href='%s' />", $asset('css/weathermap.css')) . PHP_EOL;
 			$html .= sprintf("\t\t<link rel='stylesheet' href='%s/include/themes/%s/main.css' />", $path, $theme) . PHP_EOL;
 
 			$html .= "\t</head>" . PHP_EOL;
