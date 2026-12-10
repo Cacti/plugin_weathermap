@@ -21,6 +21,7 @@ describe('weathermap_tree_item_render', function (): void {
 		$_SESSION['sess_user_id']                  = 1;
 		$GLOBALS['__test_db_fetch_row_prepared']   = fn () => [
 			'id'         => 0,
+			'filehash'   => '0123456789abcdef0123',
 			'titlecache' => '<img src=x onerror=alert(1)> Core',
 			'configfile' => 'core.conf',
 		];

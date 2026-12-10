@@ -209,13 +209,17 @@ function drawMap($mapfile, $selected, $use_overlay, $use_relative_overlay) {
 
 	if ($selected != '') {
 		if (substr($selected, 0, 5) == 'NODE:') {
-			$nodename                        = substr($selected, 5);
-			$map->nodes[$nodename]->selected = 1;
+			$nodename = substr($selected, 5);
+			if (isset($map->nodes[$nodename])) {
+				$map->nodes[$nodename]->selected = 1;
+			}
 		}
 
 		if (substr($selected, 0, 5) == 'LINK:') {
-			$linkname                        = substr($selected, 5);
-			$map->links[$linkname]->selected = 1;
+			$linkname = substr($selected, 5);
+			if (isset($map->links[$linkname])) {
+				$map->links[$linkname]->selected = 1;
+			}
 		}
 	}
 
@@ -230,8 +234,16 @@ function drawMap($mapfile, $selected, $use_overlay, $use_relative_overlay) {
 function showConfig($mapfile) {
 	header('Content-type: text/plain');
 
-	$fd = fopen($mapfile,'r');
-	assert($fd !== false);
+	if (!is_file($mapfile)) {
+		http_response_code(404);
+		return;
+	}
+
+	$fd = @fopen($mapfile, 'r');
+	if ($fd === false) {
+		http_response_code(404);
+		return;
+	}
 
 	while (!feof($fd)) {
 		$buffer = fgets($fd, 4096);

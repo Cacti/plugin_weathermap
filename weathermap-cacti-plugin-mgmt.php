@@ -366,7 +366,7 @@ switch (get_request_var('action')) {
 		$mapdir = $config['base_path'] . '/plugins/weathermap/configs';
 
 		if (!is_writable($mapdir)) {
-			cacti_log("FATAL: The map config directory ($mapdir) is not writable by the web server user. You will not be able to edit any files until this is corrected. [WMEDIT01]", true, 'WEATERMAP');
+			cacti_log("FATAL: The map config directory ($mapdir) is not writable by the web server user. You will not be able to edit any files until this is corrected. [WMEDIT01]", true, 'WEATHERMAP');
 
 			raise_message_javascript(__('Weathermap Permission Error', 'weathermap'), __('Editor directory permissions are not correct!', 'weathermap'), __('The Web Service account must have access to the WeatherMap config directory which it does not have.  Correct this issue, and then relaunch the Editor', 'weathermap'));
 		}
@@ -427,6 +427,12 @@ function weathermap_action_confirm_row($message, $list) {
  */
 function weathermap_form_actions() {
 	global $actions;
+
+	$action = get_nfilter_request_var('drp_action');
+	if (!is_scalar($action) || !isset($actions[$action])) {
+		http_response_code(400);
+		return;
+	}
 
 	$save_html = '';
 
@@ -565,7 +571,7 @@ function weathermap_form_actions() {
 
 	form_start('weathermap-cacti-plugin-mgmt.php', 'actions');
 
-	html_start_box($actions[get_nfilter_request_var('drp_action')], '60%', false, 3, 'center', '');
+	html_start_box($actions[$action], '60%', false, 3, 'center', '');
 
 	if (isset($array)) {
 		if (get_nfilter_request_var('drp_action') === '1') { // delete
@@ -3232,7 +3238,7 @@ function weathermap_group_form($id = 0) {
 	print __('Group Name:', 'weathermap') . '<input class="ui-state-default ui-corner-all" size="40" name="gname" value="' . html_escape($grouptext) . '"/>';
 
 	if ($id > 0) {
-		print '<input type="hidden" name="id" value="' . $id . ' />';
+		print '<input type="hidden" name="id" value="' . $id . '" />';
 		print __('Group Name:', 'weathermap') . '<button type="submit">' . __esc('Update', 'weathermap') . '</button>';
 	} else {
 		print '<button type="submit">' . __esc('Add', 'weathermap') . '</button>';

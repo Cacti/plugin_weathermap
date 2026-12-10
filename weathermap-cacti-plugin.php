@@ -81,14 +81,25 @@ switch (get_request_var('action')) {
 						$imagefile = __DIR__ . '/output/' . $map['filehash'] . '.thumb.' . $imageformat;
 					}
 
+					if (!is_file($imagefile)) {
+						http_response_code(404);
+						break;
+					}
+
+					$image = @fopen($imagefile, 'rb');
+					if ($image === false) {
+						http_response_code(404);
+						break;
+					}
+
 					$orig_cwd = (string) getcwd();
 					chdir(__DIR__);
 
 					$mime_map = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'gif' => 'image/gif'];
 					header('Content-type: ' . ($mime_map[$imageformat] ?? 'image/png'));
 
-					// readfile_chunked($imagefile);
-					readfile($imagefile);
+					fpassthru($image);
+					fclose($image);
 
 					chdir($orig_cwd);
 				} else {
