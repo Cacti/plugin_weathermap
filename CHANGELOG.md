@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+Issue #399 (unreleased): Fix the group edit form and tree map HTML filename.
+Ignore stale editor selections, return 404 for missing or unreadable map
+configuration/image files, reject invalid bulk actions, and correct the
+WEATHERMAP log label.
+
 Editor and configuration hardening (unreleased): The editor escapes the node
 names at each end of a link in its map script, as it already did for the other
 link fields. Renaming a node in the editor accepts only a single word with no

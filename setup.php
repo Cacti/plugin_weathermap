@@ -701,7 +701,7 @@ function weathermap_tree_item_render($leaf) {
 		[$_SESSION['sess_user_id'], $leaf['item_id']]);
 
 	if (cacti_sizeof($map)) {
-		$htmlfile = $outdir . 'weathermap_' . $map['id'] . '.html';
+		$htmlfile = $outdir . $map['filehash'] . '.html';
 		$maptitle = $map['titlecache'];
 
 		if ($maptitle == '') {

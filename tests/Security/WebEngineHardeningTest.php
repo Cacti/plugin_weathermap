@@ -223,12 +223,12 @@ describe('weathermap page output', function (): void {
 	});
 
 	it('prints the tree view HTML without running it', function (): void {
-		$file = dirname(__DIR__, 2) . '/output/weathermap_987654.html';
+		$file = dirname(__DIR__, 2) . '/output/0123456789abcdef9876.html';
 
 		file_put_contents($file, "<p><?php print 'ran'; ?></p>");
 
 		$_SESSION['sess_user_id']                = 1;
-		$GLOBALS['__test_db_fetch_row_prepared'] = fn () => ['id' => 987654, 'titlecache' => 'Tree', 'configfile' => 'tree.conf'];
+		$GLOBALS['__test_db_fetch_row_prepared'] = fn () => ['id' => 987654, 'filehash' => '0123456789abcdef9876', 'titlecache' => 'Tree', 'configfile' => 'tree.conf'];
 
 		ob_start();
 		weathermap_tree_item_render(['item_id' => 987654]);
