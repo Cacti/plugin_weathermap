@@ -73,7 +73,13 @@ class WeatherMapDataSource_tabfile extends WeatherMapDataSource {
 
 		$matches = 0;
 
-		$fd = fopen($targetstring, 'r');
+		$fd = false;
+
+		if (wm_is_local_target_path($targetstring)) {
+			$fd = fopen($targetstring, 'r');
+		} else {
+			wm_warn("TabText ReadData: Target ($targetstring) must be a local file path. [WMTABDATA01]");
+		}
 
 		if ($fd) {
 			while (!feof($fd)) {

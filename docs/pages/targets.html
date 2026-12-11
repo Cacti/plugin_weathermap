@@ -264,7 +264,9 @@
       to create one text file for the entire map from some outside source. Traffic in & out values
       can use the same "K,M,G,T" abbreviated forms as the <a href=
       "config-reference.html#LINK_BANDWIDTH">BANDWIDTH</a> configuration command. The file should
-      have an extension of .txt or .tsv to be recognised as a tab-delimited file by Weathermap.</p>
+      have an extension of .txt or .tsv to be recognised as a tab-delimited file by Weathermap.
+      The target must be a path to a file on the Cacti server; URLs such as <code>http://</code>
+      are refused.</p>
       <div class="example">
         <h5>A suitable tab-delimited data file</h5>
         <pre>link1 3M 4M
@@ -280,7 +282,8 @@ link3 34.6K 113</pre>
       intended mainly for people using the 'old-style' MRTG .log files. If you are using MRTG with
       an RRDtool backend, then it's probably better to use the RRDtool plugin.</p>
       <p>The file should have an extension of .html or .htm to be recognised as an MRTG file by
-      Weathermap.</p>
+      Weathermap. The target must be a path to a file on the Cacti server; URLs such as
+      <code>http://</code> are refused, so copy or mount remote MRTG output locally.</p>
       <p>Since 0.95, there are a few hint variables that will adjust the behaviour of this
       datasaource:</p>
       <ul>
