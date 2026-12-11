@@ -107,7 +107,10 @@ final class DocumentationExampleHoverTest extends TestCase {
 			$src = $script->getAttribute('src');
 
 			if (str_starts_with($src, $pluginScriptPrefix)) {
-				$this->assertFileExists($plugin . '/' . substr($src, strlen($pluginScriptPrefix)), "$src is shipped");
+				[$file, $version] = explode('?', substr($src, strlen($pluginScriptPrefix)), 2) + [1 => ''];
+				$this->assertFileExists($plugin . '/' . $file, "$src is shipped");
+				// Issue #237: an unversioned URL let browsers keep running a stale weathermap.js.
+				$this->assertSame(md5_file($plugin . '/' . $file), $version, "$src is versioned by content");
 			} else {
 				$this->assertContains($src, $cactiProvided, "$src is a Cacti core script");
 			}

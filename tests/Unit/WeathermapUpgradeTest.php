@@ -53,11 +53,10 @@ final class WeathermapUpgradeTest extends TestCase {
 		);
 	}
 
-	/** Recover the failed 2.1 migration without rerunning unrelated upgrades. */
+	/** Recover a failed debug column migration without rerunning unrelated upgrades. */
 	public function testCurrentVersionRepairsMissingDebugColumn(): void {
 		$GLOBALS['__test_config_options']['weathermap_db_version'] = plugin_weathermap_numeric_version();
 		$GLOBALS['__test_table_exists']['weathermap_maps'] = true;
-		self::assertSame('2.1', plugin_weathermap_numeric_version());
 
 		weathermap_setup_table();
 		self::assertSame([

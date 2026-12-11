@@ -1004,11 +1004,11 @@ function weathermap_tabs($current_tab) {
 		$show_all = intval(read_config_option('weathermap_all_tab'));
 
 		if ($show_all == 1) {
-			$tabs['-2'] = __('All Maps', 'weathermaps');
+			$tabs['-2'] = __('All Maps', 'weathermap');
 		}
 
 		foreach (array_keys($tabs) as $tab_short_name) {
-			print "<li class='subTab'><a " . (($tab_short_name == $current_tab) ? "class='selected pic'" : "class='pic'") . " href='" . html_escape($config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?group_id=' . $tab_short_name) . "'>" . $tabs[$tab_short_name] . '</a></li>' . PHP_EOL;
+			print "<li class='subTab'><a " . (($tab_short_name == $current_tab) ? "class='selected pic'" : "class='pic'") . " href='" . html_escape($config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?group_id=' . $tab_short_name) . "'>" . html_escape($tabs[$tab_short_name]) . '</a></li>' . PHP_EOL;
 		}
 
 		print '</ul></nav></div>' . PHP_EOL;

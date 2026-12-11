@@ -150,6 +150,23 @@ function is_weathermap_allowed($mapid, $userid) {
 }
 
 /**
+ * Reports whether a file data source target names a local file.
+ *
+ * MRTG and tab-file targets are opened with fopen(), which would otherwise follow
+ * any stream wrapper and let a map editor make the poller fetch internal URLs.
+ * A one-letter prefix is allowed so Windows drive paths such as C:\ still work, but
+ * UNC paths (\\host\share or //host/share) are refused because they reach the network.
+ *
+ * @param string $target The target file path from the map config.
+ * @return bool True when the target has no URL scheme, network prefix or NUL byte.
+ */
+function wm_is_local_target_path($target) {
+	return is_string($target) && $target !== '' && strpos($target, "\0") === false
+		&& !preg_match('/^[a-z][a-z0-9+.\-]+:/i', $target)
+		&& !preg_match('#^[\\\\/]{2}#', $target);
+}
+
+/**
  * @param string $string
  * @return void
  */

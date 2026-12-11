@@ -107,7 +107,7 @@ Use Cacti's `db_*` / `db_*_prepared()` functions; do not introduce a separate da
 
 ## Internationalization
 
-Wrap user-facing strings in `__()`/`__n()` with the `'weathermap'` text domain where the surrounding code already does so.
+Wrap user-facing strings in Cacti's translation helpers with the `'weathermap'` text domain as the final argument (see the i18n text domain rule under Security & Quality Conventions).
 
 ## Plugin Architecture
 
@@ -187,9 +187,10 @@ existing code or adding new code, not just in dedicated cleanup passes:
 - **Use `html_escape_request_var()`.** Prefer it over the `html_escape(get_request_var(...))` call
   chain.
 - **Harden `unserialize()`.** Always pass `['allow_classes' => false]` as the second argument.
-- **i18n text domain.** Every `__()`/`__esc()` call must include this plugin's text domain as the
-  final argument, except when deliberately comparing against a literal, untranslated Cacti-core
-  label.
+- **i18n text domain.** Every translation helper call — `__()`, `__esc()`, `__n()`, `__esc_n()`,
+  `__x()`, `__esc_x()`, `__xn()`, `__esc_xn()` and `__gettext()` — must include this plugin's
+  `'weathermap'` text domain as the final argument, except when deliberately comparing against a
+  literal, untranslated Cacti-core label.
 - **Plugin table-creation API.** Use `api_plugin_db_table_create()`/`api_plugin_db_add_column()`
   (from Cacti core's `lib/plugins.php`) instead of raw `CREATE TABLE`/`ALTER TABLE ... ADD COLUMN`.
   Both are idempotent (safe no-ops when already applied), so the same call can run unconditionally

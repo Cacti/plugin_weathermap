@@ -84,7 +84,13 @@ class WeatherMapDataSource_mrtg extends WeatherMapDataSource {
 			$matchperiod = 'd';
 		}
 
-		$fd = fopen($targetstring, 'r');
+		$fd = false;
+
+		if (wm_is_local_target_path($targetstring)) {
+			$fd = fopen($targetstring, 'r');
+		} else {
+			wm_warn("MRTG ReadData: Target ($targetstring) must be a local file path. [WMMRTG01]");
+		}
 
 		if ($fd) {
 			while (!feof($fd)) {

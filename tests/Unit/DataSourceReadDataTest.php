@@ -10,6 +10,23 @@
 require_once __DIR__ . '/../Helpers/DataSourceHarness.php';
 require_once dirname(__DIR__, 2) . '/lib/datasources/WeatherMapDataSource_cacti.php';
 require_once dirname(__DIR__, 2) . '/lib/datasources/WeatherMapDataSource_wmdata.php';
+require_once dirname(__DIR__, 2) . '/lib/datasources/WeatherMapDataSource_mrtg.php';
+require_once dirname(__DIR__, 2) . '/lib/datasources/WeatherMapDataSource_tabfile.php';
+
+/**
+ * Build an item for the MRTG reader, which reads its match hints from the item.
+ *
+ * @return object
+ */
+function wm_test_hinted_item() {
+	return new class {
+		public $name = 'testitem';
+
+		public function get_hint($name) {
+			return '';
+		}
+	};
+}
 
 describe('datasource ReadData runs without a fatal error', function () {
 	it('cacti datasource returns a three element array', function () {
@@ -72,5 +89,62 @@ describe('datasource ReadData runs without a fatal error', function () {
 
 		expect($ds->Recognise('wmdata:/tmp/file.txt:name'))->toBeTrue();
 		expect($ds->Recognise('cacti:123'))->toBeFalse();
+	});
+
+	it('mrtg datasource reads a local file', function () {
+		$base = tempnam(sys_get_temp_dir(), 'wmmrtg');
+		$file = $base . '.html';
+		file_put_contents($file, "<!-- cuin d 5 -->\n<!-- cuout d 6 -->\n");
+
+		$ds   = new WeatherMapDataSource_mrtg();
+		$map  = new stdClass();
+		$item = wm_test_hinted_item();
+
+		$result = $ds->ReadData($file, $map, $item);
+
+		unlink($file);
+		unlink($base);
+
+		expect($result[IN])->toEqual(40)
+			->and($result[OUT])->toEqual(48);
+	});
+
+	it('tabfile datasource reads a local file', function () {
+		$base = tempnam(sys_get_temp_dir(), 'wmtab');
+		$file = $base . '.txt';
+		file_put_contents($file, "testitem\t1\t2\n");
+
+		$ds   = new WeatherMapDataSource_tabfile();
+		$map  = new stdClass();
+		$item = wm_test_item();
+
+		$result = $ds->ReadData($file, $map, $item);
+
+		unlink($file);
+		unlink($base);
+
+		expect($result[IN])->toEqual('1')
+			->and($result[OUT])->toEqual('2');
+	});
+
+	it('file datasources refuse URL targets so the poller cannot be used for SSRF', function () {
+		$map  = new stdClass();
+		$item = wm_test_hinted_item();
+		$mrtg = 'data://text/plain,' . rawurlencode('<!-- cuin d 5 -->') . '.html';
+		$tab  = 'data://text/plain,' . rawurlencode("testitem\t1\t2") . '.txt';
+
+		$ds = new WeatherMapDataSource_mrtg();
+		expect($ds->ReadData($mrtg, $map, $item)[IN])->toBeNull();
+
+		$ds = new WeatherMapDataSource_tabfile();
+		expect($ds->ReadData($tab, $map, $item)[IN])->toBeNull();
+
+		expect(wm_is_local_target_path('https://10.0.0.5/x.html'))->toBeFalse()
+			->and(wm_is_local_target_path('php://filter/resource=/etc/passwd.txt'))->toBeFalse()
+			->and(wm_is_local_target_path('\\\\10.0.0.5\\share\\core.html'))->toBeFalse()
+			->and(wm_is_local_target_path('//10.0.0.5/share/core.txt'))->toBeFalse()
+			->and(wm_is_local_target_path("/tmp/a\0.txt"))->toBeFalse()
+			->and(wm_is_local_target_path('C:\\mrtg\\core.html'))->toBeTrue()
+			->and(wm_is_local_target_path('/var/www/mrtg/core.html'))->toBeTrue();
 	});
 });

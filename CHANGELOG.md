@@ -1,92 +1,5 @@
 # CHANGELOG.md
 
-Issue #399 (unreleased): Fix the group edit form and tree map HTML filename.
-Ignore stale editor selections, return 404 for missing or unreadable map
-configuration/image files, reject invalid bulk actions, and correct the
-WEATHERMAP log label.
-
-Editor and configuration hardening (unreleased): The editor escapes the node
-names at each end of a link in its map script, as it already did for the other
-link fields. Renaming a node in the editor accepts only a single word with no
-quote, angle bracket, colon, backslash or control character; names already in a
-map file are unchanged and are escaped on output. The map style form accepts
-only the legend, link label and arrow styles the configuration reader knows,
-carriage returns and line feeds are removed from map titles, legend and
-timestamp text, node labels, link comments, icon, background and output file
-names, and link bandwidths must be the whole value, so a value entered in the
-editor stays on its own configuration line. INCLUDE reads only `.conf` files
-inside the plugin's `configs` directory or beside the map that includes them,
-after resolving symbolic links, and logs a warning for any other path. When such
-a skipped INCLUDE names a file that exists, the map is not saved, so the items
-that file defines are not lost; the editor still opens the map, shows a notice
-and explains a refused save. An INCLUDE of a missing file is skipped as before
-and does not block saving. Move other included files into `configs/` with a
-`.conf` name and update the INCLUDE line. The map list's warning about an
-unfinished poller run encodes the configuration file name it shows.
-
-Issue #390 (unreleased): Remove the stray placeholder from the "1 User"
-translations in it-IT, lv-LV, tr-TR, vi-VN, zh-CN and zh-TW, which Cacti filled
-with the text domain. The "%d Minute" poller interval translations in el-GR,
-sv-SE and tr-TR use `%d` again, with the word for minute. A unit test now
-compares the printf placeholders of every translation with its source string.
-
-Issue #388 (unreleased): Relative TrueType font paths in FONTDEFINE, such as
-`./Vera.ttf`, resolve to an absolute path when the file exists relative to the
-map's configuration directory, the working directory or the plugin directory,
-tried in that order, so they open with the GD bundled in PHP 8.5 and later. A
-FONTDEFINE inside an INCLUDEd map file is checked against the main map's
-directory, the one the font is drawn from.
-
-Issue #389 (unreleased): `check.php` shows the loaded php.ini path under a web
-server and no longer logs an undefined array key on each visit. The parsed
-`phpinfo()` keys and values are trimmed.
-
-Issue #391 (unreleased): `infection.json` mutates `lib` and `cli`, the source
-directories `phpunit.xml` covers, instead of a `src` directory that does not
-exist. `.gitattributes` export-ignores `.github`, `tests`, `phpunit.xml`,
-`infection.json`, `BACKLOG.md`, `SECURITY-AUDIT.md`, `.gitattributes` and
-`.gitignore`, so `git archive` and release tarballs no longer ship development
-files or put `tests/` PHP in the web root. `manifest.json` no longer expects the three files that are left out,
-and `tests/bin/validate-manifest.php` skips entries `.gitattributes`
-export-ignores.
-
-Issue #392 (unreleased): The "Weathermap Groups" console menu entry opens
-`weathermap-cacti-plugin-mgmt.php?action=groupadmin`, where group
-administration is served, instead of a page that does not exist, and only that
-entry is selected on the group page. New installs no longer register the missing
-`weathermap-cacti-plugin-mgmt-groups.php` in the Manage Weathermap realm, and the
-upgrade step no longer adds it to older installs; it drops the name from a
-realm that still lists it.
-
-Editor node moves (unreleased): Moving a relatively positioned node keeps its
-anchor after saving and reloading the map. Cartesian offsets are rounded to
-whole pixels. Polar moves use the nearest integer bearing and radius, and
-linked VIA points use the saved endpoint. Undo restores the original map.
-
-Map item positions (unreleased): `WeatherMapItem` declares native PHP types for
-`x` and `y`, inherited by nodes and links. `WeatherMapNode` also types
-`original_x`, `original_y`, `relative_to`, `relative_resolved`, and `polar`.
-Extensions that redeclare any of these public properties must match the parent
-type or inherit the property. The map reader resolves anchors in dependency
-order and each node applies its Cartesian or polar offset. Existing map files
-keep their `POSITION` syntax. Saving a node preserves its anchor when it
-happens to share coordinates with a differently anchored or absolute template.
-
-Issue #373 (unreleased): Offer MikroTik plugin interface graphs (RxBytes/TxBytes) in the link traffic interface and data source pickers, writing TARGETs that name those data sources for both the RRD and DSStats readers. Interfaces whose data query has no speed borrow ifSpeed/ifHighSpeed from the device's SNMP interface data query by name. The traffic interface picker now lists only graphs of each interface data query's traffic data sources.
-
-CI update (unreleased): Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.
-
-Documentation update (unreleased): Refresh README release/source compatibility,
-installation guidance and source-checked behavior.
-
-CI fix (unreleased): Model the existing debug column in the thumbnail-default
-test so its healthy-installation assertion does not trigger a schema repair.
-
-Issue #382 (unreleased): `WMLineSegment` now types its two endpoints and direction
-vector. `WMVector` types its components and geometry methods. Numeric-string
-components retain their original spelling. Extensions that redeclare these
-properties or override the methods must use compatible PHP declarations.
-
 ## Background
 
 This version of Weathermap is a fork of the original work by Howard Jones, and brings his 0.98x version
@@ -101,6 +14,35 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 ## Changes
 
+--- 3.0 ---
+
+* security: Escape the node names at each end of a link in the editor's map script, and accept a renamed node only as a single word with no quote, angle bracket, colon, backslash or control character; names already in a map file are unchanged and are escaped on output
+* security: Keep editor input on its own map configuration line by removing carriage returns and line feeds from map titles, legend and timestamp text, node labels, link comments and icon, background and output file names, requiring a link bandwidth to be the whole value, and accepting only the legend, link label and arrow styles the configuration reader knows
+* security: Read an INCLUDE only when it names a `.conf` file inside the plugin `configs` directory or beside the including map, after resolving symbolic links, and log a warning for any other path; a map whose skipped INCLUDE names an existing file is not saved, so the items that file defines are not lost. Move other included files into `configs/` with a `.conf` name and update the INCLUDE line
+* security: Validate the RRD file path before running rrdtool, build fping commands from validated targets, and reject an unknown editor action with HTTP 400
+* security: Encode the configuration file name shown in the map list's unfinished poller run warning
+* security: Escape map group names in the viewer's group tabs, so a group name set by a map manager cannot run script in another user's session
+* security: Accept only local file paths as MRTG (.html/.htm) and tab-delimited (.txt/.tsv) TARGETs, so a map cannot make the poller or live view fetch URLs on the internal network
+* issue#237: Version the standalone map page's weathermap.js and weathermap.css URLs by content, so a browser such as Firefox no longer runs a stale cached script that shows the raw hover data instead of the hover graph after an upgrade
+* issue#259: Require the plugin text domain on every translation helper in the contributor guidance, not only `__()` and `__esc()`
+* issue#373: Offer MikroTik plugin interface graphs (RxBytes/TxBytes) in the link traffic interface and data source pickers, writing TARGETs that name those data sources for both the RRD and DSStats readers; interfaces whose data query has no speed borrow ifSpeed/ifHighSpeed from the device's SNMP interface data query by name, and the traffic interface picker lists only graphs of each interface data query's traffic data sources
+* issue#373: Open the editor on Cacti versions whose translation helper recognises positional placeholders, which previously failed on the link deletion prompt
+* issue#373: Run the interface picker query under ONLY_FULL_GROUP_BY, and keep separate RRD targets on one graph with their own labels
+* issue#373: Initialise the editor context menu with jQuery 4 on Cacti 1.3
+* issue#380: Read complete fping summaries so latency and packet loss are reported instead of unknown, counting each timeout toward packet loss
+* issue#382: Type the `WMLineSegment` endpoints and direction vector and the `WMVector` components and geometry methods; extensions that redeclare these properties or override the methods must use compatible PHP declarations
+* issue#388: Resolve relative TrueType font paths in FONTDEFINE, such as `./Vera.ttf`, against the map's configuration directory, the working directory and then the plugin directory, so they open with the GD bundled in PHP 8.5 and later; a FONTDEFINE in an INCLUDEd file is checked against the main map's directory
+* issue#389: Show the loaded php.ini path in `check.php` under a web server, trim the parsed `phpinfo()` keys and values, and stop logging an undefined array key on each visit
+* issue#390: Remove the stray placeholder from the "1 User" translations in it-IT, lv-LV, tr-TR, vi-VN, zh-CN and zh-TW, and restore `%d` in the "%d Minute" translations in el-GR, sv-SE and tr-TR
+* issue#391: Keep development files, including `tests/` PHP, out of `git archive` and release archives, and point `infection.json` at the `lib` and `cli` sources
+* issue#392: Open group administration from the "Weathermap Groups" console menu entry, and drop the missing `weathermap-cacti-plugin-mgmt-groups.php` from the Manage Weathermap realm on install and upgrade
+* issue#399: Fix the group edit form and the tree map HTML file name, ignore stale editor selections, return 404 for a missing or unreadable map configuration or image file, reject invalid bulk actions and correct the WEATHERMAP log label
+* issue: Keep a relatively positioned node's anchor when it is moved in the editor and the map is saved and reloaded; Cartesian offsets round to whole pixels, polar moves use the nearest integer bearing and radius, linked VIA points use the saved endpoint and Undo restores the original map
+* issue: Refresh the README's release and source compatibility, installation guidance and screenshots
+* issue: Retry adding a missing debug column to weathermap_maps on any installed version, not only 2.1
+* issue: Type the `x` and `y` map item positions and the node anchor properties, and resolve anchors in dependency order; extensions that redeclare these public properties must match the parent type or inherit the property, and existing map files keep their `POSITION` syntax
+* feature#338: Version the editor node cache file names so a future cache format cannot collide with existing files
+* feature: Add the 20 missing Cacti locale catalogs so the plugin ships all 42 Cacti locales
 --- 2.1 ---
 
 * security: Require the Manage Weathermap realm to view check.php, which previously disclosed the PHP version, host name, kernel, ini paths and loaded extensions to any anonymous requester
