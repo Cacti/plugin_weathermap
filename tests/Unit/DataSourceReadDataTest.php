@@ -139,8 +139,10 @@ describe('datasource ReadData runs without a fatal error', function () {
 		$ds = new WeatherMapDataSource_tabfile();
 		expect($ds->ReadData($tab, $map, $item)[IN])->toBeNull();
 
-		expect(wm_is_local_target_path('http://10.0.0.5/x.html'))->toBeFalse()
+		expect(wm_is_local_target_path('https://10.0.0.5/x.html'))->toBeFalse()
 			->and(wm_is_local_target_path('php://filter/resource=/etc/passwd.txt'))->toBeFalse()
+			->and(wm_is_local_target_path('\\\\10.0.0.5\\share\\core.html'))->toBeFalse()
+			->and(wm_is_local_target_path('//10.0.0.5/share/core.txt'))->toBeFalse()
 			->and(wm_is_local_target_path("/tmp/a\0.txt"))->toBeFalse()
 			->and(wm_is_local_target_path('C:\\mrtg\\core.html'))->toBeTrue()
 			->and(wm_is_local_target_path('/var/www/mrtg/core.html'))->toBeTrue();

@@ -147,6 +147,44 @@ describe('map hover graphs', function (): void {
 	});
 });
 
+describe('standalone map page', function (): void {
+	it('versions the plugin script and stylesheet by content so browsers drop a stale copy (#237)', function (): void {
+		if (!function_exists('get_selected_theme')) {
+			/**
+			 * Stand in for Cacti's theme lookup used by standalone HTML.
+			 *
+			 * @return string The theme directory name.
+			 */
+			function get_selected_theme() {
+				return 'modern';
+			}
+		}
+
+		$plugin = dirname(__DIR__, 2);
+		$cwd    = getcwd();
+		$png    = sys_get_temp_dir() . '/wm-standalone-' . bin2hex(random_bytes(6)) . '.png';
+
+		try {
+			chdir($plugin);
+
+			$map          = new WeatherMap();
+			$map->rrdtool = PHP_BINARY;
+			$map->ReadConfig("WIDTH 200\nHEIGHT 200\nNODE a\n\tLABEL a\n\tPOSITION 50 50\n");
+			$map->DrawMap($png);
+			$html = $map->MakeHTML('wm_standalone', true);
+		} finally {
+			chdir($cwd);
+
+			if (is_file($png)) {
+				unlink($png);
+			}
+		}
+
+		expect($html)->toContain("src='/cacti/plugins/weathermap/js/weathermap.js?" . md5_file($plugin . '/js/weathermap.js') . "'")
+			->and($html)->toContain("href='/cacti/plugins/weathermap/css/weathermap.css?" . md5_file($plugin . '/css/weathermap.css') . "'");
+	});
+});
+
 describe('INCLUDE', function (): void {
 	it('does not copy lines of an included file into the log', function (): void {
 		$dir = sys_get_temp_dir() . '/wm-inc-' . bin2hex(random_bytes(6));

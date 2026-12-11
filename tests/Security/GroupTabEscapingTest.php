@@ -36,7 +36,7 @@ final class GroupTabEscapingTest extends TestCase {
 		$start  = strpos($source, 'function weathermap_tabs(');
 		$end    = strpos($source, "\n/**", $start);
 		$this->assertNotFalse($start);
-		eval(substr($source, $start, $end - $start));
+		eval(substr($source, $start, $end - $start)); // NOSONAR - loads the plugin's own function source for an isolated render
 
 		ob_start();
 		weathermap_tabs(1);
