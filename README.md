@@ -7,7 +7,7 @@ on his 0.98 series framework.
 
 The editor supports interface assignment, editable notes, curved link comments,
 traffic colour presets, icon/background libraries, hover graphs and saved-edit
-Undo/Redo. The 3.0 release confines INCLUDE files to the plugin's `configs`
+Undo/Redo. The 2.2 release confines INCLUDE files to the plugin's `configs`
 directory, keeps editor input on its own configuration line, adds MikroTik
 interface graphs as traffic sources and fixes fping, PHP 8.5 font and Cacti 1.3
 editor compatibility. Plugin extensions that redeclare map item or geometry
@@ -45,7 +45,7 @@ This README describes the `develop` source branch.
 
 | Code | Plugin version | Minimum Cacti declared in `INFO` |
 | --- | --- | --- |
-| [Source branch](https://github.com/Cacti/plugin_weathermap/blob/develop/INFO) | 3.0 | 1.2.29 |
+| [Source branch](https://github.com/Cacti/plugin_weathermap/blob/develop/INFO) | 2.2 | 1.2.29 |
 | [Published v2.1](https://github.com/Cacti/plugin_weathermap/releases/tag/v2.1) | 2.1 | 1.2.29 |
 
 Use the published release’s assets and tagged documentation when installing that
