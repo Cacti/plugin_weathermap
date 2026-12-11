@@ -16,3 +16,19 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+  - package-ecosystem: npm
+    directory: /tests/Browser
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: friday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        patterns: ["*"]
+    labels: [dependencies, javascript]
+    commit-message:
+      prefix: build
+      include: scope
