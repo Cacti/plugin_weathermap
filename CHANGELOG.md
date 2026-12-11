@@ -14,7 +14,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 ## Changes
 
---- 3.0 ---
+--- 2.2 ---
 
 * security: Escape the node names at each end of a link in the editor's map script, and accept a renamed node only as a single word with no quote, angle bracket, colon, backslash or control character; names already in a map file are unchanged and are escaped on output
 * security: Keep editor input on its own map configuration line by removing carriage returns and line feeds from map titles, legend and timestamp text, node labels, link comments and icon, background and output file names, requiring a link bandwidth to be the whole value, and accepting only the legend, link label and arrow styles the configuration reader knows
