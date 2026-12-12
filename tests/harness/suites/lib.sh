@@ -38,9 +38,9 @@ php_matrix() {
 	python3 - "$workflow" <<'PY'
 import re, sys
 text = open(sys.argv[1], encoding="utf-8").read()
-match = re.search(r"^\s*php:\s*\[([^\]]+)\]", text, re.M)
+match = re.search(r"^\s*php(?:_versions)?:\s*'?\[([^\]]+)\]", text, re.M)
 if not match:
-    sys.exit("no php: [...] matrix in " + sys.argv[1])
+    sys.exit("no php: [...] or php_versions: '[...]' in " + sys.argv[1])
 for version in re.findall(r"[0-9]+\.[0-9]+", match.group(1)):
     print(version)
 PY
