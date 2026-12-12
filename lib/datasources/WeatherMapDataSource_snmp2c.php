@@ -84,26 +84,26 @@ class WeatherMapDataSource_snmp2c extends WeatherMapDataSource {
 				)
 			) {
 				if ($in_oid != '-') {
-					$in_result = cacti_snmp_get($host, $community, $in_oid, '2', '', '', '', '', '', '', '', $timeout, $retries);
+					$in_result = cacti_snmp_get($host, $community, $in_oid, '2', '', '', '', '', '', '', '', wm_snmp_timeout_ms($timeout), $retries);
 
-					if ($in_result !== false) {
+					if (!wm_snmp_failed($in_result)) {
 						$data[IN] = floatval($in_result);
 						$item->add_hint('snmp_in_raw', $in_result);
 					} else {
-						$this->down_cache[$host]++;
+						$this->down_cache[$host] = ($this->down_cache[$host] ?? 0) + 1;
 					}
 				}
 
 				if ($out_oid != '-') {
-					$out_result = cacti_snmp_get($host, $community, $out_oid, '2', '', '', '', '', '', '', '', $timeout, $retries);
+					$out_result = cacti_snmp_get($host, $community, $out_oid, '2', '', '', '', '', '', '', '', wm_snmp_timeout_ms($timeout), $retries);
 
-					if ($out_result !== false) {
+					if (!wm_snmp_failed($out_result)) {
 						// use floatval() here to force the output to be *some* kind of number
 						// just in case the stupid formatting stuff doesn't stop net-snmp returning 'down' instead of 2
 						$data[OUT] = floatval($out_result);
 						$item->add_hint('snmp_out_raw', $out_result);
 					} else {
-						$this->down_cache[$host]++;
+						$this->down_cache[$host] = ($this->down_cache[$host] ?? 0) + 1;
 					}
 				}
 

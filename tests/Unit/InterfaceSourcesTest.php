@@ -134,8 +134,16 @@ it('reads MikroTik byte counters and the borrowed speed through dsstats', functi
 		return [['host_id' => '7', 'field_name' => 'intName', 'field_value' => 'ether1']];
 	};
 
-	$link = wm_interface_test_link(true);
+	$link    = wm_interface_test_link(true);
+	$options = $GLOBALS['__test_config_options'] ?? [];
+	$GLOBALS['__test_config_options']['dsstats_enable'] = 'on';
 
-	expect((new WeatherMapDataSource_dsstats())->ReadData('dsstats:42:RxBytes:TxBytes', $link->owner, $link))->toBe(['125000', '250000', 0])
+	try {
+		$result = (new WeatherMapDataSource_dsstats())->ReadData('dsstats:42:RxBytes:TxBytes', $link->owner, $link);
+	} finally {
+		$GLOBALS['__test_config_options'] = $options;
+	}
+
+	expect($result)->toBe(['125000', '250000', 0])
 		->and($link->owner->links['uplink']->max_bandwidth_in)->toBe(1000000000);
 });

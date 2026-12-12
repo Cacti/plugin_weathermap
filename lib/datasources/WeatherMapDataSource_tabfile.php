@@ -88,11 +88,13 @@ class WeatherMapDataSource_tabfile extends WeatherMapDataSource {
 				// strip out any Windows line-endings that have gotten in here
 				$buffer = str_replace("\r", '', $buffer);
 
-				if (preg_match("/^$itemname\t(\d+\.?\d*[KMGT]*)\t(\d+\.?\d*[KMGT]*)/", $buffer, $matches)) {
+				if (preg_match('/^' . preg_quote($itemname, '/') . "\t(\\d+\\.?\\d*[KMGT]*)\t(\\d+\\.?\\d*[KMGT]*)/", $buffer, $matches)) {
 					$data[IN]  = unformat_number($matches[1]);
 					$data[OUT] = unformat_number($matches[2]);
 				}
 			}
+
+			fclose($fd);
 
 			$stats     = stat($targetstring);
 			assert($stats !== false);
