@@ -108,11 +108,22 @@ try {
 	}
 	wm_engine_assert(file_get_contents($directory . '/source.conf') === $before, 'oversized copied-map override leaves its source untouched');
 
+	$messages = [];
+	$GLOBALS['__test_raise_message'] = function ($id, $text) use (&$messages) { $messages[] = $text; };
+	newMap('', '', 'Blank name');
+	unset($GLOBALS['__test_raise_message']);
+	wm_engine_assert(!file_exists($directory . '/.conf'), 'a blank map file name creates no hidden .conf file');
+	wm_engine_assert($messages[0] === 'You must include a Map File name to Create', 'a blank map file name is reported');
+
 	print "PASS\n";
 } finally {
 	foreach (glob($directory . '/*') as $file) {
 		unlink($file);
 	}
-	if (is_file($directory . '/.weathermap-config.lock')) unlink($directory . '/.weathermap-config.lock');
+	foreach (['.weathermap-config.lock', '.conf'] as $hidden) {
+		if (is_file($directory . '/' . $hidden)) {
+			unlink($directory . '/' . $hidden);
+		}
+	}
 	rmdir($directory);
 }

@@ -95,6 +95,28 @@ function get_allowed_weathermaps($userid, $group_id = null) {
 }
 
 /**
+ * Build the SQL condition that keeps weathermap_auth rows granting a map to a user.
+ *
+ * A row grants the map when it names everyone (userid 0), the user, or an
+ * enabled user group the user belongs to (the group id negated), matching
+ * is_weathermap_allowed(). The condition takes the user id twice as parameters.
+ *
+ * @param string $alias The weathermap_auth table alias used in the query.
+ *
+ * @return string The SQL condition, with two placeholders for the user id.
+ */
+function weathermap_grant_sql($alias) {
+	return "($alias.userid = 0 OR $alias.userid = ? OR $alias.userid IN (
+		SELECT -uagm.group_id
+		FROM user_auth_group_members AS uagm
+		INNER JOIN user_auth_group AS uag
+		ON uag.id = uagm.group_id
+		WHERE uagm.user_id = ?
+		AND uag.enabled = 'on'
+		AND uagm.group_id > 0))";
+}
+
+/**
  * @param mixed $mapid
  * @param mixed $userid
  * @return bool
