@@ -88,6 +88,8 @@ jobs:
     with:
       plugin_dir: weathermap
       tools_ref: e22a776cb7e18d7da8976ed64fef0d061b6d25d3
+      # tests/harness/suites/lib.sh reads the PHP versions from this line.
+      php_versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
       plugin_checks: |
         php tests/bin/validate-manifest.php
         if [ -n "$BASE_REF" ]; then php tests/bin/check-i18n-pot.php "$BASE_REF"; fi
