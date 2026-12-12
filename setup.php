@@ -692,15 +692,16 @@ function weathermap_tree_item_render($leaf) {
 	$outdir  = __DIR__ . '/output/';
 	$confdir = __DIR__ . '/configs/';
 
-	$map = db_fetch_row_prepared('SELECT weathermap_maps.*
-		FROM weathermap_auth, weathermap_maps
-		WHERE weathermap_maps.id = weathermap_auth.mapid
-		AND active = "on"
-		AND (userid = ? OR userid = 0)
-		AND weathermap_maps.id = ?',
-		[$_SESSION['sess_user_id'], $leaf['item_id']]);
+	require_once __DIR__ . '/lib/WeatherMap.functions.php';
 
-	if (cacti_sizeof($map)) {
+	$map = db_fetch_row_prepared('SELECT *
+		FROM weathermap_maps
+		WHERE active = "on"
+		AND id = ?',
+		[$leaf['item_id']]);
+
+	// Apply the viewer's access rules, including grants to enabled user groups.
+	if (cacti_sizeof($map) && is_weathermap_allowed($map['id'], $_SESSION['sess_user_id'] ?? 0)) {
 		$htmlfile = $outdir . $map['filehash'] . '.html';
 		$maptitle = $map['titlecache'];
 
