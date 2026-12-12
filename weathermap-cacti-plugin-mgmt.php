@@ -1795,6 +1795,13 @@ function add_config($file) {
 		try {
 			$file = basename($file);
 			$realfile = $weathermap_confdir . '/' . $file;
+
+			// Only an existing map configuration (.conf) file can be added.
+			if (substr($file, -5) !== '.conf' || !is_file($realfile)) {
+				raise_message('path_missing', __esc('The path %s does not appear to exist in the config directory', $file, 'weathermap'), MESSAGE_LEVEL_ERROR);
+				return;
+			}
+
 			$lock = wm_config_lock($realfile);
 			if ($lock === false) {
 				raise_message('path_missing', __esc('The configuration file is unavailable. Please retry.', 'weathermap'), MESSAGE_LEVEL_ERROR);
