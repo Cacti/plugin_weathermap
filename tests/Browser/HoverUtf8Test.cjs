@@ -17,6 +17,7 @@ const {JSDOM}=require('jsdom'), jquery=require('jquery'), fs=require('node:fs'),
  // Browsers without TextDecoder use the decodeURIComponent(escape()) path.
  const decoder=w.TextDecoder;delete w.TextDecoder;
  assert.equal(w.wmDecodeHover(Buffer.from(html,'utf8').toString('base64')),html,'The fallback decoder keeps UTF-8 text intact');
+ assert.equal(w.wmDecodeHover(Buffer.from([0x61,0xff]).toString('base64')),'a\u00ff','The fallback decoder shows invalid UTF-8 as raw text');
  w.TextDecoder=decoder;
  console.log('HoverUtf8Test PASS');
  w.close();
