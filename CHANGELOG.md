@@ -18,6 +18,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 * security: Read node icons, map backgrounds and GD bitmap fonts only from local file paths; an ICON, BACKGROUND or GD FONTDEFINE that names a URL or a UNC path (`\\host\share`, `//host`, `file://`) is skipped with a warning. Copy such files to a local path, for example under the plugin `images` directory
 * security: Refuse an fping target that starts with a hyphen or ends with a line break
+* security: Mask the SNMPv3 authentication and privacy passphrases in the SNMPv3 data source's debug log
 * issue#412: Show a map granted to an enabled user group in the graph tree, the viewer's map selector and its group tabs
 * issue#412: Refuse a new map whose file name has no usable characters instead of writing a hidden configs/.conf file
 * issue#412: Translate the viewer cycle status, new map form and untitled map strings, which used the wrong text domain
@@ -27,6 +28,11 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 * issue#413: Read a non-numeric wmdata field as no value, and match tab-file item names and MRTG hints literally
 * issue#413: Pass the SNMPv2c and SNMPv3 snmp_timeout to Cacti in milliseconds and count an unanswered host toward snmp_abort_count
 * issue#413: Read DSStats targets on Cacti 1.x whenever Cacti's Data Source Statistics are enabled, and queue missing wm values under the RRD file name
+* issue#417: Log a map that fails as WMPOLL14 and keep rendering the other maps in the poller run, leaving the failed map's previous output in place
+* issue#417: Replace map images, thumbnails, HTML and data files in one step through a temporary file, and let the poller and manual rebuilds render one after another
+* issue#417: Show non-ASCII hover notes and captions as written
+* issue#417: Follow crontab rules in map schedules for Sunday as 7, day of month or day of week, */N day and month steps, and short schedules
+* issue#417: Run the CLI scripts from any working directory, add only existing .conf files as maps, and reject an unknown map id in the viewer
 
 --- 2.2 ---
 
