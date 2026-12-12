@@ -105,3 +105,43 @@ it('SerializesTheActualRegistrationAndDeletionPaths', function () {
 		rmdir($directory);
 	}
 });
+
+it('registers only map configuration files that exist', function () {
+	global $weathermap_confdir;
+	$cwd           = getcwd();
+	$old_directory = $weathermap_confdir ?? null;
+	$directory     = sys_get_temp_dir() . '/wm-registration-' . bin2hex(random_bytes(8));
+	mkdir($directory);
+	$weathermap_confdir = realpath($directory);
+	file_put_contents($directory . '/notes.txt', "TITLE Not a map\n");
+	file_put_contents($directory . '/Map.conf.bak', "TITLE Old copy\n");
+	$inserted = 0;
+	$messages = [];
+	$GLOBALS['__test_db_execute_prepared'] = function ($sql) use (&$inserted) {
+		if (strpos($sql, 'INSERT INTO weathermap_maps') !== false) {
+			$inserted++;
+		}
+
+		return true;
+	};
+	$GLOBALS['__test_raise_message'] = function ($id, $text) use (&$messages) {
+		$messages[] = $text;
+	};
+
+	try {
+		add_config('notes.txt');
+		add_config('Map.conf.bak');
+		add_config('Missing.conf');
+
+		expect($inserted)->toBe(0)
+			->and($messages)->toHaveCount(3)
+			->and($messages[0])->toContain('notes.txt');
+	} finally {
+		chdir($cwd);
+		$weathermap_confdir = $old_directory;
+		unset($GLOBALS['__test_db_execute_prepared'], $GLOBALS['__test_raise_message']);
+		foreach (glob($directory . '/*') as $entry) { unlink($entry); }
+		if (is_file($directory . '/.weathermap-config.lock')) unlink($directory . '/.weathermap-config.lock');
+		rmdir($directory);
+	}
+});

@@ -49,7 +49,7 @@
  *
  */
 
-chdir('../../../');
+chdir(dirname(__DIR__, 3));
 
 include('./include/cli_check.php');
 

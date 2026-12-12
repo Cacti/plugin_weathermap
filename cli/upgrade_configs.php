@@ -43,7 +43,7 @@
 //
 // Change the uncommented line to point to your Cacti installation
 //
-chdir('../../../');
+chdir(dirname(__DIR__, 3));
 include('./include/cli_check.php');
 
 global $config;
