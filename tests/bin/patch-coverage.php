@@ -192,6 +192,14 @@ $unmeasured_allowlist = [
 	// load in the isolated unit process. The random_int() substitutions are
 	// the same pattern covered on WeatherMap::RandomData() and ProcessString().
 	'cli/cacti-mapper.php',
+	// The other CLI scripts start with the same top-level Cacti bootstrap
+	// (chdir to the Cacti root, include/cli_check.php), which cannot load in
+	// the isolated unit process. CliWorkingDirectoryTest checks that bootstrap.
+	'cli/bristle.php',
+	'cli/cacti-integrate.php',
+	'cli/convert-to-dsstats.php',
+	'cli/map-tidyup.php',
+	'cli/upgrade_configs.php',
 	// Environment check page: runs top to bottom at load, and over the web it
 	// includes ../../include/auth.php first. CheckPageAccessTest drives its
 	// access guard through PHP's built-in server, which Clover does not measure.

@@ -40,7 +40,7 @@
  +-------------------------------------------------------------------------+
 */
 
-chdir('../../../');
+chdir(dirname(__DIR__, 3));
 include_once('./include/cli_check.php');
 
 $target_format  = '';

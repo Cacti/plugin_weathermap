@@ -347,11 +347,14 @@ switch (get_request_var('action')) {
 	case 'rebuildnow':
 		$start = microtime(true);
 
-		weathermap_run_maps(__DIR__, true);
+		// Don't hold the request (and the user's session) while the poller renders.
+		if (weathermap_run_maps(__DIR__, true, [], false)) {
+			$end = microtime(true);
 
-		$end = microtime(true);
-
-		raise_message('rebuild_all', __('All Maps have been Rebuilt in %0.2f Seconds!', $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+			raise_message('rebuild_all', __('All Maps have been Rebuilt in %0.2f Seconds!', $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('rebuild_all', __('Maps are being rendered now. Please try again shortly.', 'weathermap'), MESSAGE_LEVEL_WARN);
+		}
 
 		header('Location: ' . $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin-mgmt.php?header=false');
 		exit;
@@ -537,11 +540,13 @@ function weathermap_form_actions() {
 
 					$start = microtime(true);
 
-					weathermap_run_maps(__DIR__, true, $maps);
+					if (weathermap_run_maps(__DIR__, true, $maps, false)) {
+						$end = microtime(true);
 
-					$end = microtime(true);
-
-					raise_message('rebuild_selected', __('The %d Selected Maps have been Rebuilt in %0.2f Seconds!', cacti_sizeof($maps), $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+						raise_message('rebuild_selected', __('The %d Selected Maps have been Rebuilt in %0.2f Seconds!', cacti_sizeof($maps), $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+					} else {
+						raise_message('rebuild_selected', __('Maps are being rendered now. Please try again shortly.', 'weathermap'), MESSAGE_LEVEL_WARN);
+					}
 				}
 			}
 		}
@@ -1795,6 +1800,13 @@ function add_config($file) {
 		try {
 			$file = basename($file);
 			$realfile = $weathermap_confdir . '/' . $file;
+
+			// Only an existing map configuration (.conf) file can be added.
+			if (substr($file, -5) !== '.conf' || !is_file($realfile)) {
+				raise_message('path_missing', __esc('The path %s does not appear to exist in the config directory', $file, 'weathermap'), MESSAGE_LEVEL_ERROR);
+				return;
+			}
+
 			$lock = wm_config_lock($realfile);
 			if ($lock === false) {
 				raise_message('path_missing', __esc('The configuration file is unavailable. Please retry.', 'weathermap'), MESSAGE_LEVEL_ERROR);
@@ -2126,7 +2138,8 @@ function map_duplicate($id, $titlecache, $configfile = null) {
 			\WeathermapConfig\release($lock);
 		}
 		raise_message('new_map_' . $newid, __esc('The new Map with the name %s was created using config file %s', $save['titlecache'], $save['configfile'], 'weathermap'), MESSAGE_LEVEL_INFO);
-		weathermap_run_maps(__DIR__, true, [$newid]);
+		// A render already running leaves the copy to the next poller run.
+		weathermap_run_maps(__DIR__, true, [$newid], false);
 	}
 }
 

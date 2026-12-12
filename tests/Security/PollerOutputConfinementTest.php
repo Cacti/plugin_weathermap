@@ -47,6 +47,10 @@ final class PollerOutputConfinementTest extends TestCase {
 	}
 
 	protected function tearDown(): void {
+		if (is_file($this->plugin . '/output/.weathermap-render.lock')) {
+			unlink($this->plugin . '/output/.weathermap-render.lock');
+		}
+
 		foreach (['output', 'configs'] as $directory) {
 			array_map('unlink', glob($this->plugin . '/' . $directory . '/*') ?: []);
 			rmdir($this->plugin . '/' . $directory);
