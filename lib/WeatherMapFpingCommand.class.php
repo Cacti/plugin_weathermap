@@ -47,13 +47,14 @@ class WeatherMapFpingCommand {
 	 *
 	 * Allows IPv4/IPv6 addresses (including zone IDs with %), hostnames
 	 * (including underscores per RFC 2181), and bracketed IPv6 literals.
+	 * A target may not start with '-', which fping would read as an option.
 	 *
 	 * @param mixed $target Candidate fping target.
 	 *
 	 * @return bool True when the target contains only allowed characters.
 	 */
 	public static function isValidTarget($target) {
-		return is_string($target) && preg_match('/^[a-zA-Z0-9._\-:%\[\]]+$/', $target) === 1;
+		return is_string($target) && preg_match('/^[a-zA-Z0-9._:%\[\]][a-zA-Z0-9._\-:%\[\]]*$/D', $target) === 1;
 	}
 
 	/**

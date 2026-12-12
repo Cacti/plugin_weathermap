@@ -183,6 +183,9 @@ describe('WeatherMapFpingCommand seam and datasource wiring', function (): void 
 			->and(WeatherMapFpingCommand::isValidTarget('2001:db8::1'))->toBeTrue()
 			->and(WeatherMapFpingCommand::isValidTarget('router_01.example.com'))->toBeTrue()
 			->and(WeatherMapFpingCommand::isValidTarget('192.0.2.1;id'))->toBeFalse()
+			->and(WeatherMapFpingCommand::isValidTarget('-fhosts'))->toBeFalse()
+			->and(WeatherMapFpingCommand::isValidTarget("192.0.2.1\n"))->toBeFalse()
+			->and(WeatherMapFpingCommand::isValidTarget('edge-01.example.com'))->toBeTrue()
 			->and(WeatherMapFpingCommand::isValidTarget(null))->toBeFalse();
 
 		$cmd = $runner->buildCommand('/usr/bin/fping', 3, '192.0.2.1');
