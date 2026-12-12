@@ -347,11 +347,14 @@ switch (get_request_var('action')) {
 	case 'rebuildnow':
 		$start = microtime(true);
 
-		weathermap_run_maps(__DIR__, true);
+		// Don't hold the request (and the user's session) while the poller renders.
+		if (weathermap_run_maps(__DIR__, true, [], false)) {
+			$end = microtime(true);
 
-		$end = microtime(true);
-
-		raise_message('rebuild_all', __('All Maps have been Rebuilt in %0.2f Seconds!', $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+			raise_message('rebuild_all', __('All Maps have been Rebuilt in %0.2f Seconds!', $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+		} else {
+			raise_message('rebuild_all', __('Maps are being rendered now. Please try again shortly.', 'weathermap'), MESSAGE_LEVEL_WARN);
+		}
 
 		header('Location: ' . $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin-mgmt.php?header=false');
 		exit;
@@ -537,11 +540,13 @@ function weathermap_form_actions() {
 
 					$start = microtime(true);
 
-					weathermap_run_maps(__DIR__, true, $maps);
+					if (weathermap_run_maps(__DIR__, true, $maps, false)) {
+						$end = microtime(true);
 
-					$end = microtime(true);
-
-					raise_message('rebuild_selected', __('The %d Selected Maps have been Rebuilt in %0.2f Seconds!', cacti_sizeof($maps), $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+						raise_message('rebuild_selected', __('The %d Selected Maps have been Rebuilt in %0.2f Seconds!', cacti_sizeof($maps), $end - $start, 'weathermap'), MESSAGE_LEVEL_INFO);
+					} else {
+						raise_message('rebuild_selected', __('Maps are being rendered now. Please try again shortly.', 'weathermap'), MESSAGE_LEVEL_WARN);
+					}
 				}
 			}
 		}

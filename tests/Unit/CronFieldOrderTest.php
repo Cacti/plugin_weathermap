@@ -28,6 +28,7 @@ describe('poller-common cron field destructuring order', function (): void {
 		expect($source)->toContain("weathermap_cron_part(\$lt['tm_min'], \$minute)");
 		expect($source)->toContain("weathermap_cron_part(\$lt['tm_hour'], \$hour)");
 		expect($source)->toContain("weathermap_cron_part(\$lt['tm_wday'], \$wday)");
-		expect($source)->toContain("weathermap_cron_part(\$lt['tm_mday'], \$day)");
+		expect($source)->toContain("weathermap_cron_part(\$lt['tm_mday'], \$day, 1)");
+		expect($source)->toContain("weathermap_cron_part(\$lt['tm_mon'] + 1, \$month, 1)");
 	});
 });

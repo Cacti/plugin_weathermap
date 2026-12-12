@@ -744,8 +744,7 @@ function weathermap_fullview($cycle = false, $firstonly = false, $limit_to_group
  *
  * @param string $idname The map's config filename or file hash.
  *
- * @return int|null The matching weathermap_maps id, or null if not
- *                  found.
+ * @return int The matching weathermap_maps id, or -1 if not found.
  */
 function weathermap_translate_id($idname) {
 	$map = db_fetch_cell_prepared('SELECT id
@@ -755,7 +754,8 @@ function weathermap_translate_id($idname) {
 		LIMIT 1',
 		[$idname, $idname]);
 
-	return $map;
+	// Callers test the result with >= 0, which a missing row (false) would pass.
+	return is_numeric($map) ? (int) $map : -1;
 }
 
 /**
