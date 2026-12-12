@@ -171,7 +171,7 @@ describe('weathermap_open_render_lock', function (): void {
 	it('opens a lock file it cannot write read-only, which flock() still accepts', function (): void {
 		$file = sys_get_temp_dir() . '/wm-render-lock-' . bin2hex(random_bytes(6));
 		touch($file);
-		chmod($file, 0444);
+		chmod($file, 0400);
 
 		try {
 			if (is_writable($file)) {
@@ -185,7 +185,7 @@ describe('weathermap_open_render_lock', function (): void {
 
 			fclose($handle);
 		} finally {
-			chmod($file, 0644);
+			chmod($file, 0600);
 			unlink($file);
 		}
 	});
