@@ -3096,7 +3096,8 @@ class WeatherMap extends WeatherMapBase {
 
 				// GD font definition (no size here)
 				if (preg_match('/^\s*FONTDEFINE\s+(\d+)\s+(\S+)\s*$/i', $buffer, $matches)) {
-					$newfont = imageloadfont($matches[2]);
+					// imageloadfont() follows stream wrappers, so only a local file is loaded.
+					$newfont = wm_is_local_target_path($matches[2]) ? imageloadfont($matches[2]) : false;
 
 					if ($newfont) {
 						$this->fonts[$matches[1]] = new WMFont();
@@ -3881,7 +3882,8 @@ class WeatherMap extends WeatherMapBase {
 
 		// do the basic prep work
 		if ($this->background != '') {
-			if (is_readable($this->background)) {
+			// A URL here would make the renderer open a network connection.
+			if (wm_is_local_target_path($this->background) && is_readable($this->background)) {
 				$bgimage = imagecreatefromfile($this->background);
 
 				if (!$bgimage) {

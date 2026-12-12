@@ -14,6 +14,20 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 ## Changes
 
+--- develop ---
+
+* security: Read node icons, map backgrounds and GD bitmap fonts only from local file paths; an ICON, BACKGROUND or GD FONTDEFINE that names a URL or a UNC path (`\\host\share`, `//host`, `file://`) is skipped with a warning. Copy such files to a local path, for example under the plugin `images` directory
+* security: Refuse an fping target that starts with a hyphen or ends with a line break
+* issue#412: Show a map granted to an enabled user group in the graph tree, the viewer's map selector and its group tabs
+* issue#412: Refuse a new map whose file name has no usable characters instead of writing a hidden configs/.conf file
+* issue#412: Translate the viewer cycle status, new map form and untitled map strings, which used the wrong text domain
+* issue#413: Write JPEG and GIF maps and thumbnails in the configured format instead of PNG data
+* issue#413: Apply nowarn_ settings from the map file, and keep each map's nowarn_ settings to that map in a poller run
+* issue#413: Warn instead of stopping the poller run on SET after a LINK with unknown NODES, a signed NODES offset, an array token such as {map:nodes}, %t on a non-numeric value, or WIDTH 0 with thumbnails
+* issue#413: Read a non-numeric wmdata field as no value, and match tab-file item names and MRTG hints literally
+* issue#413: Pass the SNMPv2c and SNMPv3 snmp_timeout to Cacti in milliseconds and count an unanswered host toward snmp_abort_count
+* issue#413: Read DSStats targets on Cacti 1.x whenever Cacti's Data Source Statistics are enabled, and queue missing wm values under the RRD file name
+
 --- 2.2 ---
 
 * security: Escape the node names at each end of a link in the editor's map script, and accept a renamed node only as a single word with no quote, angle bracket, colon, backslash or control character; names already in a map file are unchanged and are escaped on output

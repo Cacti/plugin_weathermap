@@ -150,10 +150,11 @@ function is_weathermap_allowed($mapid, $userid) {
 }
 
 /**
- * Reports whether a file data source target names a local file.
+ * Reports whether a file path from a map config names a local file.
  *
- * MRTG and tab-file targets are opened with fopen(), which would otherwise follow
- * any stream wrapper and let a map editor make the poller fetch internal URLs.
+ * MRTG and tab-file targets, ICON and BACKGROUND images and GD FONTDEFINE fonts
+ * are opened through PHP streams, which would otherwise follow any stream wrapper
+ * and let a map editor make the poller or the editor open network connections.
  * A one-letter prefix is allowed so Windows drive paths such as C:\ still work, but
  * UNC paths (\\host\share or //host/share) are refused because they reach the network.
  *
@@ -635,7 +636,7 @@ function imagecreatefromfile($filename) {
 	$bgimage = null;
 	$formats = imagetypes();
 
-	if (is_readable($filename)) {
+	if (wm_is_local_target_path($filename) && is_readable($filename)) {
 		[$width, $height, $type, $attr] = getimagesize($filename) ?: [0, 0, 0, ''];
 
 		switch($type) {
