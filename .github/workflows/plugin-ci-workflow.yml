@@ -90,6 +90,21 @@ jobs:
       tools_ref: e22a776cb7e18d7da8976ed64fef0d061b6d25d3
       # tests/harness/suites/lib.sh reads the PHP versions from this line.
       php_versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
+      # Entry points that run Cacti's bootstrap at load and cannot load in the
+      # isolated unit process; the same files tests/bin/patch-coverage.php lists.
+      coverage_unmeasured: |
+        weathermap-cacti-plugin.php
+        weathermap-cacti-plugin-mgmt.php
+        weathermap-cacti-plugin-editor.php
+        includes/database.php
+        lib/editor.actions.php
+        cli/cacti-mapper.php
+        cli/bristle.php
+        cli/cacti-integrate.php
+        cli/convert-to-dsstats.php
+        cli/map-tidyup.php
+        cli/upgrade_configs.php
+        check.php
       plugin_checks: |
         php tests/bin/validate-manifest.php
         if [ -n "$BASE_REF" ]; then php tests/bin/check-i18n-pot.php "$BASE_REF"; fi
