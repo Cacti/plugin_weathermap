@@ -635,7 +635,8 @@ class WeatherMapNode extends WeatherMapItem {
 			} else {
 				$this->iconfile = $map->ProcessString($this->iconfile, $this);
 
-				if (is_readable($this->iconfile)) {
+				// A URL here would make the renderer open a network connection.
+				if (wm_is_local_target_path($this->iconfile) && is_readable($this->iconfile)) {
 					imagealphablending($image, true);
 					// draw the supplied icon, instead of the labelled box
 
