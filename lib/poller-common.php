@@ -198,11 +198,15 @@ function weathermap_memory_check($note = 'MEM') {
 }
 
 /**
- * @param int|string $value
- * @param mixed $checkstring
- * @return bool
+ * Check one crontab field against a time value.
+ *
+ * @param int|string $value       The current value of the field.
+ * @param mixed      $checkstring The crontab field, such as *, 5, 1-5 or *\/15.
+ * @param int        $min         The lowest value of the field; a * step counts from it.
+ *
+ * @return bool True when the field matches the value.
  */
-function weathermap_cron_part($value, $checkstring) {
+function weathermap_cron_part($value, $checkstring, $min = 0) {
 	$value = (int) $value;
 
 	// Each comma-separated item is *, N or N-M, optionally followed by /step.
@@ -218,7 +222,8 @@ function weathermap_cron_part($value, $checkstring) {
 		}
 
 		if ($matches[1] == '*') {
-			if ($value % $step == 0) {
+			// */2 in the day or month field means 1, 3, 5 ..., as in crontab.
+			if (($value - $min) % $step == 0) {
 				return true;
 			}
 
@@ -239,32 +244,40 @@ function weathermap_cron_part($value, $checkstring) {
 }
 
 /**
- * @param mixed $time
- * @param string $string
- * @return mixed
+ * Check a map's crontab-style schedule against a time.
+ *
+ * Fields left off the end count as *. As in crontab, Sunday is 0 or 7, and
+ * when both the day of month and the day of week are restricted, a time
+ * that matches either one runs the map.
+ *
+ * @param mixed  $time   The Unix time to check.
+ * @param string $string The schedule: minute hour day month weekday.
+ *
+ * @return bool True when the map is due.
  */
 function weathermap_check_cron($time, $string) {
-	if ($string == '') {
-		return (true);
-	}
+	$string = trim((string) $string);
 
-	if ($string == '*') {
+	if ($string == '' || $string == '*') {
 		return (true);
 	}
 
 	$lt = localtime($time, true);
 
-	[$minute, $hour, $day, $month, $wday] = preg_split('/\s+/', $string) ?: [];
+	[$minute, $hour, $day, $month, $wday] = array_pad(preg_split('/\s+/', $string) ?: [], 5, '*');
 
-	$matched = true;
+	$matched = weathermap_cron_part($lt['tm_min'], $minute)
+		&& weathermap_cron_part($lt['tm_hour'], $hour)
+		&& weathermap_cron_part($lt['tm_mon'] + 1, $month, 1);
 
-	$matched = $matched && weathermap_cron_part($lt['tm_min'], $minute);
-	$matched = $matched && weathermap_cron_part($lt['tm_hour'], $hour);
-	$matched = $matched && weathermap_cron_part($lt['tm_wday'], $wday);
-	$matched = $matched && weathermap_cron_part($lt['tm_mday'], $day);
-	$matched = $matched && weathermap_cron_part($lt['tm_mon'] + 1, $month);
+	$day_matched  = weathermap_cron_part($lt['tm_mday'], $day, 1);
+	$wday_matched = weathermap_cron_part($lt['tm_wday'], $wday) || ($lt['tm_wday'] == 0 && weathermap_cron_part(7, $wday));
 
-	return ($matched);
+	if (trim($day) != '*' && trim($wday) != '*') {
+		return $matched && ($day_matched || $wday_matched);
+	}
+
+	return $matched && $day_matched && $wday_matched;
 }
 
 /**
@@ -489,6 +502,52 @@ function weathermap_repair_maps() {
 }
 
 /**
+ * Replace an output file in one step.
+ *
+ * The contents go to a temporary file in the same directory, which then
+ * replaces the target with rename(), so a reader sees either the old file
+ * or the new one, never a partly written one.
+ *
+ * @param string $file     The output file to replace.
+ * @param string $contents The new contents.
+ *
+ * @return bool True when the file was replaced.
+ */
+function weathermap_replace_output($file, $contents) {
+	$temp = $file . '.tmp' . getmypid();
+
+	if (file_put_contents($temp, $contents) === false) {
+		return false;
+	}
+
+	if (!rename($temp, $file)) {
+		unlink($temp); // nosemgrep: php.lang.security.unlink-use.unlink-use -- temporary file beside a confined output path
+
+		return false;
+	}
+
+	return true;
+}
+
+/**
+ * Write a map's data values file through a temporary file in the same directory.
+ *
+ * @param WeatherMap $wmap The rendered map.
+ * @param string     $file The data file to replace.
+ *
+ * @return void
+ */
+function weathermap_write_data_file($wmap, $file) {
+	$temp = $file . '.tmp' . getmypid();
+
+	$wmap->WriteDataFile($temp);
+
+	if (file_exists($temp)) {
+		rename($temp, $file);
+	}
+}
+
+/**
  * @param mixed $mydir
  * @param bool $force
  * @param array $maps
@@ -551,6 +610,15 @@ function weathermap_run_maps($mydir, $force = false, $maps = []) {
 
 	// first, see if the output directory even exists
 	if (is_dir($outdir) && is_writable($outdir)) {
+		// The poller and manual rebuilds take this lock in turn, so two runs
+		// never write the same output files at once. It is released when the
+		// process ends, even if the run does not finish.
+		$render_lock = fopen($outdir . '/.weathermap-render.lock', 'c');
+
+		if ($render_lock !== false) {
+			flock($render_lock, LOCK_EX);
+		}
+
 		if (cacti_sizeof($maps)) {
 			$sql_where = 'AND m.id IN (' . implode(', ', $maps) . ')';
 		} else {
@@ -602,196 +670,199 @@ function weathermap_run_maps($mydir, $force = false, $maps = []) {
 					$resultsfile    = $outdir . '/' . $map['filehash'] . '.results.txt';
 					// DrawMap() picks the encoder from this name, so it carries the configured format.
 					$tempfile       = $outdir . '/' . $map['filehash'] . '.tmp.' . (in_array($imageformat, ['jpg', 'gif'], true) ? $imageformat : 'png');
+					$thumbtempfile  = $outdir . '/' . $map['filehash'] . '.thumb.tmp.' . (in_array($imageformat, ['jpg', 'gif'], true) ? $imageformat : 'png');
 
 					if (file_exists($mapfile)) {
-						wm_debug("Map: $mapfile -> $htmlfile & $imagefile");
+						// One map that fails is logged and skipped; the rest of the run goes on.
+						try {
+							wm_debug("Map: $mapfile -> $htmlfile & $imagefile");
 
-						if (!$force && !cacti_sizeof($maps)) {
-							set_config_option('weathermap_last_started_file', $weathermap_map);
-						}
+							if (!$force && !cacti_sizeof($maps)) {
+								set_config_option('weathermap_last_started_file', $weathermap_map);
+							}
 
-						$map_start = time();
+							$map_start = time();
 
-						weathermap_memory_check("MEM starting $mapcount");
+							weathermap_memory_check("MEM starting $mapcount");
 
-						$wmap          = new WeatherMap;
-						$wmap->context = 'cacti';
+							$wmap          = new WeatherMap;
+							$wmap->context = 'cacti';
 
-						// we can grab the rrdtool path from Cacti's config, in this case
-						$wmap->rrdtool = $rrdtool_path;
+							// we can grab the rrdtool path from Cacti's config, in this case
+							$wmap->rrdtool = $rrdtool_path;
 
-						$wmap->ReadConfig($mapfile);
+							$wmap->ReadConfig($mapfile);
 
-						$wmap->add_hint('mapgroup', $map['groupname']);
-						$wmap->add_hint('mapgroupextra', ($map['group_id'] == 1 ? '' : $map['groupname']));
+							$wmap->add_hint('mapgroup', $map['groupname']);
+							$wmap->add_hint('mapgroupextra', ($map['group_id'] == 1 ? '' : $map['groupname']));
 
-						// in the order of precedence - global extras, group extras, and finally map extras
-						$queries   = [];
-						$queries[] = 'SELECT * FROM weathermap_settings WHERE mapid = 0 AND groupid = 0';
-						$queries[] = 'SELECT * FROM weathermap_settings WHERE mapid = 0 AND groupid = ' . intval($map['group_id']);
-						$queries[] = 'SELECT * FROM weathermap_settings WHERE mapid = ' . intval($map['id']);
+							// in the order of precedence - global extras, group extras, and finally map extras
+							$queries   = [];
+							$queries[] = 'SELECT * FROM weathermap_settings WHERE mapid = 0 AND groupid = 0';
+							$queries[] = 'SELECT * FROM weathermap_settings WHERE mapid = 0 AND groupid = ' . intval($map['group_id']);
+							$queries[] = 'SELECT * FROM weathermap_settings WHERE mapid = ' . intval($map['id']);
 
-						foreach ($queries as $sql) {
-							$settingrows = db_fetch_assoc($sql);
+							foreach ($queries as $sql) {
+								$settingrows = db_fetch_assoc($sql);
 
-							if (cacti_sizeof($settingrows)) {
-								foreach ($settingrows as $setting) {
-									$set_it = false;
+								if (cacti_sizeof($settingrows)) {
+									foreach ($settingrows as $setting) {
+										$set_it = false;
 
-									if ($setting['mapid'] == 0 && $setting['groupid'] == 0) {
-										wm_debug('Setting additional (all maps) option: ' . $setting['optname'] . " to '" . $setting['optvalue'] . "'");
-										$set_it = true;
-									} elseif ($setting['groupid'] != 0) {
-										wm_debug('Setting additional (all maps in group) option: ' . $setting['optname'] . " to '" . $setting['optvalue'] . "'");
-										$set_it = true;
-									} else {
-										wm_debug('Setting additional map-global option: ' . $setting['optname'] . " to '" . $setting['optvalue'] . "'");
-										$set_it = true;
-									}
+										if ($setting['mapid'] == 0 && $setting['groupid'] == 0) {
+											wm_debug('Setting additional (all maps) option: ' . $setting['optname'] . " to '" . $setting['optvalue'] . "'");
+											$set_it = true;
+										} elseif ($setting['groupid'] != 0) {
+											wm_debug('Setting additional (all maps in group) option: ' . $setting['optname'] . " to '" . $setting['optvalue'] . "'");
+											$set_it = true;
+										} else {
+											wm_debug('Setting additional map-global option: ' . $setting['optname'] . " to '" . $setting['optvalue'] . "'");
+											$set_it = true;
+										}
 
-									if ($set_it) {
-										$wmap->add_hint($setting['optname'], $setting['optvalue']);
+										if ($set_it) {
+											$wmap->add_hint($setting['optname'], $setting['optvalue']);
 
-										if (substr($setting['optname'], 0, 7) == 'nowarn_') {
-											$code                        = strtoupper(substr($setting['optname'], 7));
-											$weathermap_error_suppress[] = $code;
+											if (substr($setting['optname'], 0, 7) == 'nowarn_') {
+												$code                        = strtoupper(substr($setting['optname'], 7));
+												$weathermap_error_suppress[] = $code;
+											}
 										}
 									}
 								}
 							}
-						}
 
-						weathermap_memory_check("MEM postread $mapcount");
-						$wmap->ReadData();
-						weathermap_memory_check("MEM postdata $mapcount");
+							weathermap_memory_check("MEM postread $mapcount");
+							$wmap->ReadData();
+							weathermap_memory_check("MEM postdata $mapcount");
 
-						// why did I change this before? It's useful...
-						// $wmap->imageuri = $config['url_path'].'/plugins/weathermap/output/weathermap_'.$map['id'].".".$imageformat;
-						$configured_imageuri = $wmap->imageuri;
-						$wmap->imageuri      = $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?action=viewimage&id=' . $map['filehash'] . '&time=' . time();
+							// why did I change this before? It's useful...
+							// $wmap->imageuri = $config['url_path'].'/plugins/weathermap/output/weathermap_'.$map['id'].".".$imageformat;
+							$configured_imageuri = $wmap->imageuri;
+							$wmap->imageuri      = $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?action=viewimage&id=' . $map['filehash'] . '&time=' . time();
 
-						weathermap_memory_check("MEM pre-render $mapcount");
+							weathermap_memory_check("MEM pre-render $mapcount");
 
-						// Write the image to a temporary file first - it turns out that libpng is not that fast
-						// and this way we avoid showing half a map
-						$wmap->DrawMap($tempfile, $thumbimagefile, read_config_option('weathermap_thumbsize'));
+							// Write the image to a temporary file first - it turns out that libpng is not that fast
+							// and this way we avoid showing half a map
+							$wmap->DrawMap($tempfile, $thumbtempfile, read_config_option('weathermap_thumbsize'));
 
-						// Firstly, don't move or delete anything if the image saving failed
-						if (file_exists($tempfile)) {
-							// Don't try and delete a non-existent file (first run)
-							if (file_exists($imagefile)) {
-								unlink($imagefile); // nosemgrep: php.lang.security.unlink-use.unlink-use -- path derived from plugin output dir, not user input
-							}
-
-							rename($tempfile, $imagefile);
-						}
-
-						wm_debug("Wrote map to $imagefile and $thumbimagefile");
-
-						if ((is_dir(dirname($htmlfile)) && is_writable(dirname($htmlfile))) || is_writable($htmlfile)) {
-							$fd = fopen($htmlfile, 'w');
-
-							if ($fd != false) {
-								fwrite($fd, $wmap->MakeHTML('weathermap_' . $map['filehash'] . '_imap'));
-								fclose($fd);
-
-								wm_debug("Wrote HTML to $htmlfile");
-							} else {
-								if (file_exists($htmlfile)) {
-									wm_warn("Failed to overwrite $htmlfile - permissions of existing file are wrong? [WMPOLL02]");
-								} else {
-									wm_warn("Failed to create $htmlfile - permissions of output directory are wrong? [WMPOLL03]");
+							// Don't move anything if the image saving failed; rename() replaces
+							// the previous file in one step, so a viewer never sees it missing.
+							foreach ([$tempfile => $imagefile, $thumbtempfile => $thumbimagefile] as $from => $to) {
+								if (file_exists($from)) {
+									rename($from, $to);
 								}
 							}
-						} else {
-							wm_warn('Failed to write or create ' . $htmlfile . ' - permissions of output directory are wrong? [WMPOLL03]');
-						}
 
-						$wmap->WriteDataFile($resultsfile);
+							wm_debug("Wrote map to $imagefile and $thumbimagefile");
 
-						// if the user explicitly defined a data file, write it there too
-						if ($wmap->dataoutputfile) {
-							$safedatafile = weathermap_confine_output_path($wmap->dataoutputfile, $outdir, ['txt', 'dat', 'tsv']);
-
-							if ($safedatafile !== false) {
-								$wmap->WriteDataFile($safedatafile);
-							} else {
-								wm_warn('Ignoring DATAOUTPUTFILE outside the output directory: ' . $wmap->dataoutputfile . ' [WMPOLL08]');
-							}
-						}
-
-						// put back the configured imageuri
-						$wmap->imageuri = $configured_imageuri;
-
-						/**
-						 * If an htmloutputfile was configured, output the HTML there too.
-						 * We need to make the htmloutputfile standalone and to include
-						 * things like onhover events.  So, we will add some additional
-						 * libraries once covered by overlib.js prior to 1.4.
-						 */
-						if ($wmap->htmloutputfile != '') {
-							$htmlfile = weathermap_confine_output_path($wmap->htmloutputfile, $outdir, ['html', 'htm']);
-
-							if ($htmlfile === false) {
-								wm_warn('Ignoring HTMLOUTPUTFILE outside the output directory: ' . $wmap->htmloutputfile . ' [WMPOLL08]');
-							} elseif ((is_dir(dirname($htmlfile)) && is_writable(dirname($htmlfile))) || is_writable($htmlfile)) {
-								$fd = fopen($htmlfile, 'w');
-
-								if ($fd !== false) {
-									fwrite($fd, $wmap->MakeHTML('weathermap_' . $map['filehash'] . '_imap', true));
-									fclose($fd);
-
-									wm_debug(sprintf('Wrote HTML to %s', $htmlfile));
+							if ((is_dir(dirname($htmlfile)) && is_writable(dirname($htmlfile))) || is_writable($htmlfile)) {
+								if (weathermap_replace_output($htmlfile, $wmap->MakeHTML('weathermap_' . $map['filehash'] . '_imap'))) {
+									wm_debug("Wrote HTML to $htmlfile");
 								} else {
 									if (file_exists($htmlfile)) {
-										wm_warn('Failed to overwrite ' . $htmlfile . ' - permissions of existing file are wrong? [WMPOLL02]');
+										wm_warn("Failed to overwrite $htmlfile - permissions of existing file are wrong? [WMPOLL02]");
 									} else {
-										wm_warn('Failed to create ' . $htmlfile . ' - permissions of output directory are wrong? [WMPOLL03]');
+										wm_warn("Failed to create $htmlfile - permissions of output directory are wrong? [WMPOLL03]");
 									}
 								}
 							} else {
 								wm_warn('Failed to write or create ' . $htmlfile . ' - permissions of output directory are wrong? [WMPOLL03]');
 							}
-						}
 
-						// copy the existing image file to the configured location too
-						if ($wmap->imageoutputfile != '' && $wmap->imageoutputfile != 'weathermap.png' && file_exists($imagefile)) {
-							$safeimagefile = weathermap_confine_output_path($wmap->imageoutputfile, $outdir, ['png', 'jpg', 'jpeg', 'gif']);
+							weathermap_write_data_file($wmap, $resultsfile);
 
-							if ($safeimagefile !== false) {
-								copy($imagefile, $safeimagefile);
-							} else {
-								wm_warn('Ignoring IMAGEOUTPUTFILE outside the output directory: ' . $wmap->imageoutputfile . ' [WMPOLL08]');
+							// if the user explicitly defined a data file, write it there too
+							if ($wmap->dataoutputfile) {
+								$safedatafile = weathermap_confine_output_path($wmap->dataoutputfile, $outdir, ['txt', 'dat', 'tsv']);
+
+								if ($safedatafile !== false) {
+									weathermap_write_data_file($wmap, $safedatafile);
+								} else {
+									wm_warn('Ignoring DATAOUTPUTFILE outside the output directory: ' . $wmap->dataoutputfile . ' [WMPOLL08]');
+								}
 							}
-						}
 
-						$processed_title = $wmap->ProcessString($wmap->title, $wmap);
+							// put back the configured imageuri
+							$wmap->imageuri = $configured_imageuri;
 
-						db_execute_prepared('UPDATE weathermap_maps
-							SET titlecache = ?
-							WHERE id = ?',
-							[$processed_title, intval($map['id'])]);
+							/**
+							 * If an htmloutputfile was configured, output the HTML there too.
+							 * We need to make the htmloutputfile standalone and to include
+							 * things like onhover events.  So, we will add some additional
+							 * libraries once covered by overlib.js prior to 1.4.
+							 */
+							if ($wmap->htmloutputfile != '') {
+								$htmlfile = weathermap_confine_output_path($wmap->htmloutputfile, $outdir, ['html', 'htm']);
 
-						if (intval($wmap->thumb_width) > 0) {
+								if ($htmlfile === false) {
+									wm_warn('Ignoring HTMLOUTPUTFILE outside the output directory: ' . $wmap->htmloutputfile . ' [WMPOLL08]');
+								} elseif ((is_dir(dirname($htmlfile)) && is_writable(dirname($htmlfile))) || is_writable($htmlfile)) {
+									if (weathermap_replace_output($htmlfile, $wmap->MakeHTML('weathermap_' . $map['filehash'] . '_imap', true))) {
+										wm_debug(sprintf('Wrote HTML to %s', $htmlfile));
+									} else {
+										if (file_exists($htmlfile)) {
+											wm_warn('Failed to overwrite ' . $htmlfile . ' - permissions of existing file are wrong? [WMPOLL02]');
+										} else {
+											wm_warn('Failed to create ' . $htmlfile . ' - permissions of output directory are wrong? [WMPOLL03]');
+										}
+									}
+								} else {
+									wm_warn('Failed to write or create ' . $htmlfile . ' - permissions of output directory are wrong? [WMPOLL03]');
+								}
+							}
+
+							// copy the existing image file to the configured location too
+							if ($wmap->imageoutputfile != '' && $wmap->imageoutputfile != 'weathermap.png' && file_exists($imagefile)) {
+								$safeimagefile = weathermap_confine_output_path($wmap->imageoutputfile, $outdir, ['png', 'jpg', 'jpeg', 'gif']);
+
+								if ($safeimagefile !== false) {
+									weathermap_replace_output($safeimagefile, (string) file_get_contents($imagefile));
+								} else {
+									wm_warn('Ignoring IMAGEOUTPUTFILE outside the output directory: ' . $wmap->imageoutputfile . ' [WMPOLL08]');
+								}
+							}
+
+							$processed_title = $wmap->ProcessString($wmap->title, $wmap);
+
 							db_execute_prepared('UPDATE weathermap_maps
-								SET thumb_width = ?, thumb_height = ?
+								SET titlecache = ?
 								WHERE id = ?',
-								[intval($wmap->thumb_width), intval($wmap->thumb_height), intval($map['id'])]);
-						}
+								[$processed_title, intval($map['id'])]);
 
-						$wmap->CleanUp();
-						unset($wmap);
+							if (intval($wmap->thumb_width) > 0) {
+								db_execute_prepared('UPDATE weathermap_maps
+									SET thumb_width = ?, thumb_height = ?
+									WHERE id = ?',
+									[intval($wmap->thumb_width), intval($wmap->thumb_height), intval($map['id'])]);
+							}
 
-						$map_duration = time() - $map_start;
+							$wmap->CleanUp();
+							unset($wmap);
 
-						wm_debug("TIME: $mapfile took $map_duration seconds.");
+							$map_duration = time() - $map_start;
 
-						weathermap_memory_check("MEM after $mapcount");
+							wm_debug("TIME: $mapfile took $map_duration seconds.");
 
-						$mapcount++;
+							weathermap_memory_check("MEM after $mapcount");
 
-						if (!$force && !cacti_sizeof($maps)) {
-							set_config_option('weathermap_last_finished_file', $weathermap_map);
+							$mapcount++;
+
+							if (!$force && !cacti_sizeof($maps)) {
+								set_config_option('weathermap_last_finished_file', $weathermap_map);
+							}
+						} catch (Throwable $e) {
+							wm_warn('Map rendering failed: ' . $e->getMessage() . ' [WMPOLL14]');
+
+							// Leave the previous output in place and the plugin directory current.
+							foreach ([$tempfile, $thumbtempfile] as $leftover) {
+								if (file_exists($leftover)) {
+									unlink($leftover); // nosemgrep: php.lang.security.unlink-use.unlink-use -- path derived from plugin output dir, not user input
+								}
+							}
+
+							chdir($mydir);
 						}
 					} else {
 						wm_warn(sprintf("Mapfile %s is not readable or doesn't exist [WMPOLL04]", $mapfile));
@@ -827,6 +898,11 @@ function weathermap_run_maps($mydir, $force = false, $maps = []) {
 			if ($quietlogging == 0) {
 				wm_warn('No activated maps found. [WMPOLL05]');
 			}
+		}
+
+		if ($render_lock !== false) {
+			flock($render_lock, LOCK_UN);
+			fclose($render_lock);
 		}
 	} elseif (!is_writable($outdir)) {
 		wm_warn("Output directory ($outdir) isn't writable.  No maps created.  The output directory must be writable by both the Web Server and Data Collector processes. [WMPOLL06]");
