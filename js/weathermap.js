@@ -1,3 +1,26 @@
+/**
+ * Decode a data-hover attribute. The server base64-encodes the UTF-8 bytes
+ * of the hover HTML, and atob() returns one character per byte, so the bytes
+ * are decoded as UTF-8 to keep non-ASCII notes and captions intact.
+ *
+ * @param {string} encoded The base64 attribute value.
+ * @return {string} The hover HTML.
+ */
+function wmDecodeHover(encoded) {
+ var binary = atob(encoded || '');
+ var bytes = new Uint8Array(binary.length);
+
+ for (var i = 0; i < binary.length; i++) {
+  bytes[i] = binary.charCodeAt(i);
+ }
+
+ if (typeof TextDecoder === 'undefined') {
+  return decodeURIComponent(escape(binary));
+ }
+
+ return new TextDecoder('utf-8').decode(bytes);
+}
+
 // Recognize generated endpoints separately; avoid ambiguous repetition across link names.
 function wmGeneratedHoverCaption(caption) {
  var parts = caption.split('-');
@@ -146,7 +169,7 @@ function initWeatherMapView() {
 			$('.ui-helper-hidden-accessible').empty();
 
 			// Grab the hover data
-			var hoverData = atob($(this).attr('data-hover'));
+			var hoverData = wmDecodeHover($(this).attr('data-hover'));
 
 			// Turn the hover data into an html object
 			var object = $($.parseHTML(hoverData));
