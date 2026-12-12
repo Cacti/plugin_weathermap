@@ -265,14 +265,16 @@ describe('weathermap page output', function (): void {
 
 		file_put_contents($file, "<p><?php print 'ran'; ?></p>");
 
-		$_SESSION['sess_user_id']                = 1;
-		$GLOBALS['__test_db_fetch_row_prepared'] = fn () => ['id' => 987654, 'filehash' => '0123456789abcdef9876', 'titlecache' => 'Tree', 'configfile' => 'tree.conf'];
+		$_SESSION['sess_user_id']                 = 1;
+		$GLOBALS['__test_db_fetch_row_prepared']  = fn () => ['id' => 987654, 'filehash' => '0123456789abcdef9876', 'titlecache' => 'Tree', 'configfile' => 'tree.conf'];
+		$GLOBALS['__test_db_fetch_cell_prepared'] = fn () => 987654;
 
 		ob_start();
 		weathermap_tree_item_render(['item_id' => 987654]);
 		$html = ob_get_clean();
 
 		unlink($file);
+		unset($GLOBALS['__test_db_fetch_cell_prepared']);
 
 		expect($html)->toContain("<p><?php print 'ran'; ?></p>");
 	});

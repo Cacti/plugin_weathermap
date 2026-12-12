@@ -1395,15 +1395,15 @@ function addmap_filter() {
 				<table class='filterTable'>
 					<tr>
 						<td>
-							<?php print __('New Map', 'weathermaps'); ?>
+							<?php print __('New Map', 'weathermap'); ?>
 						</td>
 						<td>
-							<input id='newfile' class='ui-state-default ui-corner-all' name='newfile' type='text' size='25' value='' placeholder='<?php print __('Name including .conf', 'weathermaps'); ?>'>
+							<input id='newfile' class='ui-state-default ui-corner-all' name='newfile' type='text' size='25' value='' placeholder='<?php print __('Name including .conf', 'weathermap'); ?>'>
 						</td>
 						<td><label for='newtitle'><?php print __esc('Map Title', 'weathermap'); ?></label></td>
 						<td><input id='newtitle' class='ui-state-default ui-corner-all' name='newtitle' type='text' size='25' value='' placeholder='<?php print __esc('Optional map title', 'weathermap'); ?>'></td>
 						<td>
-							<?php print __('Source Map', 'weathermaps'); ?>
+							<?php print __('Source Map', 'weathermap'); ?>
 						</td>
 						<td>
 							<select id='srcmap' name='srcmap'>
@@ -1422,7 +1422,7 @@ function addmap_filter() {
 							</select>
 						</td>
 						<td>
-							<button type='submit'><?php print __('Create', 'weathermaps'); ?></button>
+							<button type='submit'><?php print __('Create', 'weathermap'); ?></button>
 						</td>
 					</tr>
 				</table>
@@ -1856,7 +1856,7 @@ function wmap_get_title($filename) {
 		$filename = $weathermap_confdir . '/' . $filename;
 	}
 
-	$title = __('(No Title)', 'weathermaps');
+	$title = __('(No Title)', 'weathermap');
 
 	if (file_exists($filename)) {
 		$fd = fopen($filename, 'r');
@@ -3544,7 +3544,15 @@ function newMap($mapfile, $sourcemapfile = '', $title = '') {
 	}
 
 	// New maps and their sources always live in the config directory.
-	$mapfile = $weathermap_confdir . '/' . clean_up_name(basename($mapfile, '.conf')) . '.conf';
+	$name = clean_up_name(basename((string) $mapfile, '.conf'));
+
+	// A name with no usable characters would otherwise create the hidden file .conf.
+	if ($name === '') {
+		raise_message('map_message', __('You must include a Map File name to Create', 'weathermap'), MESSAGE_LEVEL_ERROR);
+		return;
+	}
+
+	$mapfile = $weathermap_confdir . '/' . $name . '.conf';
 
 	if ($sourcemapfile != '') {
 		$sourcemapfile = $weathermap_confdir . '/' . basename($sourcemapfile);
@@ -3562,25 +3570,12 @@ function newMap($mapfile, $sourcemapfile = '', $title = '') {
 			wm_new_map_preset($map);
 		}
 
-		if ($mapfile != '') {
-			if ($sourcemapfile != '') {
-				if (file_exists($sourcemapfile) && is_readable($sourcemapfile)) {
-					if (!$map->ReadConfig($sourcemapfile) || !is_string($map->config_revision)) {
-						raise_message('map_message', __('The Source Map File name is not readable or does not exist!', 'weathermap'), MESSAGE_LEVEL_ERROR);
-						return;
-					}
-					if ($title !== '') {
-						$map->title = $title;
-					}
-					if (!$map->WriteConfig($mapfile, true)) {
-						raise_message('map_message', __('Could not save the map configuration.', 'weathermap'), MESSAGE_LEVEL_ERROR);
-						return;
-					}
-					raise_message('map_message', __('New Map file %s created from %s', basename($mapfile), basename($sourcemapfile), 'weathermap'), MESSAGE_LEVEL_INFO);
-				} else {
+		if ($sourcemapfile != '') {
+			if (file_exists($sourcemapfile) && is_readable($sourcemapfile)) {
+				if (!$map->ReadConfig($sourcemapfile) || !is_string($map->config_revision)) {
 					raise_message('map_message', __('The Source Map File name is not readable or does not exist!', 'weathermap'), MESSAGE_LEVEL_ERROR);
+					return;
 				}
-			} elseif ($mapfile != '') {
 				if ($title !== '') {
 					$map->title = $title;
 				}
@@ -3588,10 +3583,19 @@ function newMap($mapfile, $sourcemapfile = '', $title = '') {
 					raise_message('map_message', __('Could not save the map configuration.', 'weathermap'), MESSAGE_LEVEL_ERROR);
 					return;
 				}
-				raise_message('map_message', __('New Map file %s created.', basename($mapfile), 'weathermap'), MESSAGE_LEVEL_INFO);
+				raise_message('map_message', __('New Map file %s created from %s', basename($mapfile), basename($sourcemapfile), 'weathermap'), MESSAGE_LEVEL_INFO);
+			} else {
+				raise_message('map_message', __('The Source Map File name is not readable or does not exist!', 'weathermap'), MESSAGE_LEVEL_ERROR);
 			}
 		} else {
-			raise_message('map_message', __('You must include a Map File name to Create', 'weathermap'), MESSAGE_LEVEL_ERROR);
+			if ($title !== '') {
+				$map->title = $title;
+			}
+			if (!$map->WriteConfig($mapfile, true)) {
+				raise_message('map_message', __('Could not save the map configuration.', 'weathermap'), MESSAGE_LEVEL_ERROR);
+				return;
+			}
+			raise_message('map_message', __('New Map file %s created.', basename($mapfile), 'weathermap'), MESSAGE_LEVEL_INFO);
 		}
 	}
 }

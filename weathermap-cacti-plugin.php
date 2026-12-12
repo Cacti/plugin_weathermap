@@ -656,9 +656,9 @@ function weathermap_fullview($cycle = false, $firstonly = false, $limit_to_group
 		}
 
 		if ($limit_to_group > 0) {
-			$html = __('Showing %s %s of %s %s. Cycling all available maps in this group.', '<span id="wm_current_map">', '</span>', '<span id="wm_total_map">', '</span>', 'weathermaps');
+			$html = __('Showing %s %s of %s %s. Cycling all available maps in this group.', '<span id="wm_current_map">', '</span>', '<span id="wm_total_map">', '</span>', 'weathermap');
 		} else {
-			$html = __('Showing %s %s of %s %s. Cycling all available maps.', '<span id="wm_current_map">', '</span>', '<span id="wm_total_map">', '</span>', 'weathermaps');
+			$html = __('Showing %s %s of %s %s. Cycling all available maps.', '<span id="wm_current_map">', '</span>', '<span id="wm_total_map">', '</span>', 'weathermap');
 		}
 
 		$controls = weathermap_cycle_controls($fullscreen, $limit_to_group);
@@ -860,9 +860,9 @@ function weathermap_mapselector($current_id = 0) {
 		INNER JOIN weathermap_groups AS wmg
 		ON wm.group_id = wmg.id
 		WHERE active = 'on'
-		AND (userid = ? OR userid = 0)
+		AND " . weathermap_grant_sql('wa') . "
 		ORDER BY wmg.sortorder, wm.sortorder",
-		[$userid]);
+		[$userid, $userid]);
 
 	if (cacti_sizeof($maps) > 1) {
 		// include graph view filter selector
@@ -964,9 +964,9 @@ function weathermap_get_valid_tabs() {
 		INNER JOIN weathermap_groups AS wmg
 		ON wmg.id = wm.group_id
 		WHERE active = 'on'
-		AND (userid = ? OR userid = 0)
+		AND " . weathermap_grant_sql('wa') . "
 		ORDER BY wmg.sortorder, wm.sortorder",
-		[$userid]);
+		[$userid, $userid]);
 
 	foreach ($maps as $map) {
 		$tabs[$map['group_id']] = $map['group_name'];
