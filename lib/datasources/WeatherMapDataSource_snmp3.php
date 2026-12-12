@@ -306,13 +306,13 @@ class WeatherMapDataSource_snmp3 extends WeatherMapDataSource {
 					wm_debug("Going to get $oid\n");
 
 					$results[$id] = cacti_snmp_get($host, '', $oid, 3, $params['username'], $params['authpass'], $params['authproto'],
-						$params['privpass'], $params['privproto'], '', 161, $timeout, $retries);
+						$params['privpass'], $params['privproto'], '', 161, wm_snmp_timeout_ms($timeout), $retries);
 
-					if ($results[$id] !== false) {
+					if (!wm_snmp_failed($results[$id])) {
 						$this->data[$id] = floatval($results[$id]);
 						$item->add_hint('snmp_' . $name . '_raw', $results[$id]);
 					} else {
-						$this->downCache[$host]++;
+						$this->downCache[$host] = ($this->downCache[$host] ?? 0) + 1;
 					}
 				} else {
 					wm_debug("SNMPv3 ReadData: skipping $name channel: OID is '-'\n");

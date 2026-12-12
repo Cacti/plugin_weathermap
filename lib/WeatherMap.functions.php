@@ -167,6 +167,29 @@ function wm_is_local_target_path($target) {
 }
 
 /**
+ * Convert the snmp_timeout hint, documented in microseconds, to the
+ * milliseconds that cacti_snmp_get() takes.
+ *
+ * @param int $timeout_us Timeout in microseconds.
+ * @return int Timeout in milliseconds, at least 1.
+ */
+function wm_snmp_timeout_ms($timeout_us) {
+	return max(1, intdiv((int) $timeout_us, 1000));
+}
+
+/**
+ * Report whether a cacti_snmp_get() result is a failed read.
+ *
+ * Cacti returns 'U' when the device does not answer, not false.
+ *
+ * @param mixed $value The value cacti_snmp_get() returned.
+ * @return bool True when no value was read.
+ */
+function wm_snmp_failed($value) {
+	return $value === false || $value === null || $value === '' || $value === 'U';
+}
+
+/**
  * @param string $string
  * @return void
  */
@@ -332,9 +355,12 @@ function mysprintf($format, $value, $kilo = 1000) {
 			$joinchar = '-';
 		}
 
-		// special formatting for time_t (t) and SNMP TimeTicks (T)
+		// special formatting for time_t (t) and SNMP TimeTicks (T); a value that
+		// is not a number, such as [UNKNOWN], formats as zero
+		$value = is_numeric($value) ? (float) $value : 0.0;
+
 		if ($spec == 'T') {
-			$value = (float) $value / 100;
+			$value = $value / 100;
 		}
 
 		$results = [];

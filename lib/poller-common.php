@@ -500,6 +500,7 @@ function weathermap_run_maps($mydir, $force = false, $maps = []) {
 	global $weathermap_map;
 	global $weathermap_warncount;
 	global $weathermap_poller_start_time;
+	global $weathermap_error_suppress;
 
 	include_once($mydir . '/lib/HTML_ImageMap.class.php');
 	include_once($mydir . '/lib/WeatherMap.class.php');
@@ -572,8 +573,9 @@ function weathermap_run_maps($mydir, $force = false, $maps = []) {
 			foreach ($queryrows as $map) {
 				$start = microtime(true);
 
-				// reset the warning counter
-				$weathermap_warncount = 0;
+				// reset the warning counter and the previous map's suppressed warnings
+				$weathermap_warncount      = 0;
+				$weathermap_error_suppress = [];
 
 				if ($map['filehash'] == '') {
 					db_execute_prepared('UPDATE weathermap_maps
@@ -598,7 +600,8 @@ function weathermap_run_maps($mydir, $force = false, $maps = []) {
 					$imagefile      = $outdir . '/' . $map['filehash'] . '.' . $imageformat;
 					$thumbimagefile = $outdir . '/' . $map['filehash'] . '.thumb.' . $imageformat;
 					$resultsfile    = $outdir . '/' . $map['filehash'] . '.results.txt';
-					$tempfile       = $outdir . '/' . $map['filehash'] . '.tmp.png';
+					// DrawMap() picks the encoder from this name, so it carries the configured format.
+					$tempfile       = $outdir . '/' . $map['filehash'] . '.tmp.' . (in_array($imageformat, ['jpg', 'gif'], true) ? $imageformat : 'png');
 
 					if (file_exists($mapfile)) {
 						wm_debug("Map: $mapfile -> $htmlfile & $imagefile");
