@@ -145,7 +145,7 @@ class WeatherMapDataSource_snmp3 extends WeatherMapDataSource {
 			if (!$this->isHostAborted($host)) {
 				$params = $this->buildSNMPParams($map, $profileName);
 
-				wm_debug(sprintf("SNMPv3 ReadData: SNMP settings are %s\n", json_encode($params)));
+				wm_debug(sprintf("SNMPv3 ReadData: SNMP settings are %s\n", json_encode($this->loggableParams($params))));
 
 				$this->getSNMPData($host, $params, $oids, $mapItem, $this->timeout, $this->retryCount);
 			} else {
@@ -156,6 +156,23 @@ class WeatherMapDataSource_snmp3 extends WeatherMapDataSource {
 		}
 
 		return $this->returnData();
+	}
+
+	/**
+	 * Copy SNMPv3 profile settings for the debug log, masking the passphrases.
+	 *
+	 * @param array<string, mixed> $params The profile settings from buildSNMPParams().
+	 *
+	 * @return array<string, mixed> The settings with any set passphrase replaced by asterisks.
+	 */
+	public function loggableParams(array $params) {
+		foreach (['authpass', 'privpass'] as $secret) {
+			if (isset($params[$secret]) && $params[$secret] !== '') {
+				$params[$secret] = '********';
+			}
+		}
+
+		return $params;
 	}
 
 	/**
