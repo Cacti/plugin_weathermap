@@ -25,6 +25,11 @@
             <file>lib/datasources/index.php</file>
             <file>lib/editor.actions.php</file>
             <file>cli/cacti-mapper.php</file>
+            <file>cli/bristle.php</file>
+            <file>cli/cacti-integrate.php</file>
+            <file>cli/convert-to-dsstats.php</file>
+            <file>cli/map-tidyup.php</file>
+            <file>cli/upgrade_configs.php</file>
         </exclude>
     </source>
 </phpunit>

@@ -81,6 +81,32 @@ describe('weathermap_run_maps', function (): void {
 			->and($started['weathermap_last_finished_file'] ?? null)->toBe('[Map 1] map1.conf');
 	});
 
+	it('writes the configured extra output files inside the output directory only', function (): void {
+		if (!function_exists('get_selected_theme')) {
+			/**
+			 * Cacti's theme lookup, used when a standalone HTMLOUTPUTFILE is written.
+			 */
+			function get_selected_theme(): string {
+				return 'modern';
+			}
+		}
+
+		$warnings = wm_poller_poll($this->plugin, [
+			1 => "HTMLOUTPUTFILE inside.html\nIMAGEOUTPUTFILE copy.png\nDATAOUTPUTFILE data.txt\n" . $this->map,
+			2 => "HTMLOUTPUTFILE ../escape.html\nIMAGEOUTPUTFILE ../escape.png\nDATAOUTPUTFILE escape.php\n" . $this->map,
+		]);
+
+		expect(file_get_contents($this->plugin . '/output/inside.html'))->toContain('<map')
+			->and(file_get_contents($this->plugin . '/output/copy.png'))->toBe(file_get_contents($this->plugin . '/output/hash1.png'))
+			->and($this->plugin . '/output/data.txt')->toBeFile()
+			// one warning for each of map 2's three refused paths
+			->and($warnings[2] - $warnings[1])->toBe(3)
+			->and($this->plugin . '/escape.html')->not->toBeFile()
+			->and($this->plugin . '/escape.png')->not->toBeFile()
+			->and($this->plugin . '/output/escape.php')->not->toBeFile()
+			->and(glob($this->plugin . '/output/*tmp*'))->toBe([]);
+	});
+
 	it('holds the render lock while it writes output, and a non-waiting run skips', function (): void {
 		$held    = null;
 		$skipped = null;
