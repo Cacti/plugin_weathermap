@@ -15,7 +15,12 @@ function wmDecodeHover(encoded) {
  }
 
  if (typeof TextDecoder === 'undefined') {
-  return decodeURIComponent(escape(binary));
+  try {
+   return decodeURIComponent(escape(binary));
+  } catch (e) {
+   // invalid UTF-8: show the bytes as they are
+   return binary;
+  }
  }
 
  return new TextDecoder('utf-8').decode(bytes);

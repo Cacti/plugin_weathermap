@@ -559,10 +559,17 @@ function weathermap_write_html($file, $html) {
 function weathermap_write_data_file($wmap, $file) {
 	$temp = $file . '.tmp' . getmypid();
 
-	$wmap->WriteDataFile($temp);
+	try {
+		$wmap->WriteDataFile($temp);
 
-	if (is_file($temp) && !rename($temp, $file)) {
-		unlink($temp); // nosemgrep: php.lang.security.unlink-use.unlink-use -- temporary file beside a confined output path
+		if (is_file($temp)) {
+			rename($temp, $file);
+		}
+	} finally {
+		// left behind when writing or renaming failed
+		if (is_file($temp)) {
+			unlink($temp); // nosemgrep: php.lang.security.unlink-use.unlink-use -- temporary file beside a confined output path
+		}
 	}
 }
 
@@ -579,6 +586,43 @@ function weathermap_write_data_file($wmap, $file) {
  */
 function weathermap_open_render_lock($file) {
 	return is_file($file) && !is_writable($file) ? fopen($file, 'r') : fopen($file, 'c');
+}
+
+/**
+ * Take the render lock on an open lock file.
+ *
+ * A run that cannot open or lock the file (for example on a filesystem
+ * without lock support) renders without the lock rather than not at all.
+ * Only a non-waiting run that finds the lock held is skipped.
+ *
+ * @param resource|false $handle The open lock file, or false.
+ * @param bool           $wait   Wait for a render that holds the lock.
+ *
+ * @return resource|false|null The locked file; false to render without the
+ *                             lock; null when the run should be skipped.
+ */
+function weathermap_lock_render($handle, $wait) {
+	if ($handle === false) {
+		wm_warn('Cannot open the render lock file - renders may overlap. [WMPOLL15]');
+
+		return false;
+	}
+
+	if (flock($handle, $wait ? LOCK_EX : LOCK_EX | LOCK_NB, $would_block)) {
+		return $handle;
+	}
+
+	fclose($handle);
+
+	if (!$wait && $would_block) {
+		wm_warn('Another map render is running; this request was skipped. [WMPOLL16]');
+
+		return null;
+	}
+
+	wm_warn('Cannot lock the render lock file - renders may overlap. [WMPOLL15]');
+
+	return false;
 }
 
 /**
@@ -652,14 +696,10 @@ function weathermap_run_maps($mydir, $force = false, $maps = [], $wait = true) {
 		// The poller and manual rebuilds take this lock in turn, so two runs
 		// never write the same output files at once. It is released when the
 		// process ends, even if the run does not finish.
-		$render_lock = weathermap_open_render_lock($outdir . '/.weathermap-render.lock');
+		$render_lock = weathermap_lock_render(weathermap_open_render_lock($outdir . '/.weathermap-render.lock'), $wait);
 
-		if ($render_lock === false) {
-			wm_warn('Cannot open the render lock file in ' . $outdir . ' - renders may overlap. [WMPOLL15]');
-		} elseif (!flock($render_lock, $wait ? LOCK_EX : LOCK_EX | LOCK_NB)) {
-			fclose($render_lock);
+		if ($render_lock === null) {
 			chdir($orig_cwd);
-			wm_warn('Another map render is running; this request was skipped. [WMPOLL16]');
 
 			return false;
 		}
@@ -792,6 +832,10 @@ function weathermap_run_maps($mydir, $force = false, $maps = [], $wait = true) {
 							// and this way we avoid showing half a map
 							$wmap->DrawMap($tempfile, $thumbtempfile, read_config_option('weathermap_thumbsize'));
 
+							// Build the page before the new image goes live, so an error here
+							// leaves the previous image and page together.
+							$html = $wmap->MakeHTML('weathermap_' . $map['filehash'] . '_imap');
+
 							// Don't move anything if the image saving failed; rename() replaces
 							// the previous file in one step, so a viewer never sees it missing.
 							foreach ([$tempfile => $imagefile, $thumbtempfile => $thumbimagefile] as $from => $to) {
@@ -802,7 +846,7 @@ function weathermap_run_maps($mydir, $force = false, $maps = [], $wait = true) {
 
 							wm_debug("Wrote map to $imagefile and $thumbimagefile");
 
-							weathermap_write_html($htmlfile, $wmap->MakeHTML('weathermap_' . $map['filehash'] . '_imap'));
+							weathermap_write_html($htmlfile, $html);
 
 							weathermap_write_data_file($wmap, $resultsfile);
 
@@ -883,6 +927,11 @@ function weathermap_run_maps($mydir, $force = false, $maps = [], $wait = true) {
 								if (file_exists($leftover)) {
 									unlink($leftover); // nosemgrep: php.lang.security.unlink-use.unlink-use -- path derived from plugin output dir, not user input
 								}
+							}
+
+							if (isset($wmap)) {
+								$wmap->CleanUp();
+								unset($wmap);
 							}
 
 							chdir($mydir);

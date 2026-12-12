@@ -149,6 +149,24 @@ describe('weathermap_run_maps', function (): void {
 	});
 });
 
+describe('weathermap_lock_render', function (): void {
+	it('renders without the lock when the file cannot be locked, whether or not it waits', function (bool $wait): void {
+		// Memory streams have no lock support, like some network filesystems.
+		$handle = fopen('php://memory', 'r+');
+
+		expect(weathermap_lock_render($handle, $wait))->toBeFalse()
+			->and(is_resource($handle))->toBeFalse();
+	})->with([true, false]);
+
+	it('locks a lock file', function (): void {
+		$file = tmpfile();
+
+		expect(weathermap_lock_render($file, false))->toBe($file);
+
+		fclose($file);
+	});
+});
+
 describe('weathermap_open_render_lock', function (): void {
 	it('opens a lock file it cannot write read-only, which flock() still accepts', function (): void {
 		$file = sys_get_temp_dir() . '/wm-render-lock-' . bin2hex(random_bytes(6));
@@ -296,6 +314,26 @@ describe('weathermap_replace_output', function (): void {
 		}
 
 		expect(glob($this->dir . '/*'))->toBe([$this->dir . '/map.results.txt']);
+	});
+
+	it('removes the temporary data file when writing it fails part way', function (): void {
+		$map = new class() {
+			/**
+			 * Start a data file, then fail the way a write error part way would.
+			 *
+			 * @param string $filename The file to write.
+			 *
+			 * @return void
+			 */
+			public function WriteDataFile($filename) {
+				file_put_contents($filename, "N_a\t1.0");
+
+				throw new RuntimeException('write failed');
+			}
+		};
+
+		expect(fn () => weathermap_write_data_file($map, $this->dir . '/map.results.txt'))->toThrow(RuntimeException::class)
+			->and(glob($this->dir . '/*'))->toBe([]);
 	});
 
 	it('writes a data file through a temporary file', function (): void {
