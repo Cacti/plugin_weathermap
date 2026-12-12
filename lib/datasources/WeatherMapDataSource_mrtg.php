@@ -93,15 +93,18 @@ class WeatherMapDataSource_mrtg extends WeatherMapDataSource {
 		}
 
 		if ($fd) {
+			$quotedvalue  = preg_quote($matchvalue, '/');
+			$quotedperiod = preg_quote($matchperiod, '/');
+
 			while (!feof($fd)) {
 				$buffer = (string) fgets($fd, 4096);
 				wm_debug("MRTG ReadData: Matching on '{$matchvalue}in $matchperiod' and '{$matchvalue}out $matchperiod'");
 
-				if (preg_match("/<\!-- {$matchvalue}in $matchperiod ([-+]?\d+\.?\d*) -->/", $buffer, $matches)) {
+				if (preg_match("/<\!-- {$quotedvalue}in $quotedperiod ([-+]?\d+\.?\d*) -->/", $buffer, $matches)) {
 					$data[IN] = (float) $matches[1] * 8;
 				}
 
-				if (preg_match("/<\!-- {$matchvalue}out $matchperiod ([-+]?\d+\.?\d*) -->/", $buffer, $matches)) {
+				if (preg_match("/<\!-- {$quotedvalue}out $quotedperiod ([-+]?\d+\.?\d*) -->/", $buffer, $matches)) {
 					$data[OUT] = (float) $matches[1] * 8;
 				}
 			}

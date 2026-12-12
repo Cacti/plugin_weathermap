@@ -90,8 +90,9 @@ class WeatherMapDataSource_wmdata extends WeatherMapDataSource {
 					$fields = explode("\t", rtrim($buffer, "\n"));
 
 					if (isset($fields[1], $fields[2]) && $fields[0] == $dataname) {
-						$data[IN]  = $fields[1];
-						$data[OUT] = $fields[2];
+						// A field such as U or an empty one is unknown, not a string to add up.
+						$data[IN]  = is_numeric($fields[1]) ? $fields[1] : null;
+						$data[OUT] = is_numeric($fields[2]) ? $fields[2] : null;
 
 						$found = true;
 					}

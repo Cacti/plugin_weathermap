@@ -48,7 +48,7 @@ class WeatherMapDataSource_dsstats extends WeatherMapDataSource {
 	 * @return bool
 	 */
 	function Init(&$map) {
-		global $config, $plugins;
+		global $config;
 
 		if ($map->context == 'cacti') {
 			if (!function_exists('db_fetch_row')) {
@@ -57,20 +57,8 @@ class WeatherMapDataSource_dsstats extends WeatherMapDataSource {
 				return (false);
 			}
 
-			if (function_exists('api_plugin_is_enabled')) {
-				if (! api_plugin_is_enabled('dsstats')) {
-					wm_debug('ReadData DSStats: DSStats plugin not enabled (new-style). [DSSTATS002B]');
-
-					return (false);
-				}
-			} else {
-				if (!isset($plugins) || !in_array('dsstats',$plugins, true)) {
-					wm_debug('ReadData DSStats: DSStats plugin not enabled (old-style). [DSSTATS002A]');
-
-					return (false);
-				}
-			}
-
+			// DSStats is part of Cacti 1.x rather than a plugin, so its plugin_config
+			// row is removed on install; ReadData() checks Cacti's own setting.
 			$sql    = 'show tables';
 			$result = db_fetch_assoc($sql);
 			$tables = [];
@@ -197,6 +185,14 @@ class WeatherMapDataSource_dsstats extends WeatherMapDataSource {
 			$keyfield = 'data_source_name';
 		}
 
+		// Only the wm type reads the plugin's own weathermap_data table; the
+		// others read tables that Cacti fills only while DSStats is enabled.
+		if ($datatype != 'wm' && read_config_option('dsstats_enable') != 'on') {
+			wm_debug('DSStats ReadData: Data Source Statistics are disabled in Cacti. [DSSTATS002]');
+
+			$table = '';
+		}
+
 		if ($table != '' && $field != '') {
 			$sql = sprintf('SELECT %s AS name, %s AS result
 				FROM %s
@@ -220,16 +216,15 @@ class WeatherMapDataSource_dsstats extends WeatherMapDataSource {
 				wm_debug("Didn't get data for 'wm' source. Inserting new tasks.");
 
 				// insert the required details into weathermap_data, so it will be picked up next time
-				$result = db_fetch_assoc_prepared('SELECT DISTINCT dtd.data_source_path AS path
+				$db_rrdname = db_fetch_cell_prepared('SELECT dtd.data_source_path
 					FROM data_template_data AS dtd
 					INNER JOIN data_template_rrd AS dtr
 					ON dtd.local_data_id = dtr.local_data_id
-					WHERE dtr.local_data_id = ?',
+					WHERE dtr.local_data_id = ?
+					LIMIT 1',
 					[$local_data_id]);
 
-				if (cacti_sizeof($result)) {
-					$db_rrdname = $result['path'];
-
+				if ($db_rrdname != '') {
 					wm_debug("Filename is $db_rrdname");
 
 					foreach ([IN, OUT] as $dir) {

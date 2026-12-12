@@ -806,7 +806,8 @@ class WeatherMap extends WeatherMapBase {
 						$value = $the_item->notes[$args];
 
 						wm_debug('ProcessString: used note');
-					} elseif (isset($the_item->$args)) {
+					} elseif (isset($the_item->$args) && is_scalar($the_item->$args)) {
+						// Arrays and objects such as {map:nodes} have no text value.
 						$value = $the_item->$args;
 						wm_debug('ProcessString: used internal property');
 					}
@@ -2717,7 +2718,7 @@ class WeatherMap extends WeatherMapBase {
 								$yoff = $submatches[2];
 
 								$endoffset[$i] = $xoff . ':' . $yoff;
-								$nodenames[$i] = preg_replace("/:$xoff:$yoff$/i", '', $matches[$i]);
+								$nodenames[$i] = preg_replace('/:' . preg_quote($xoff, '/') . ':' . preg_quote($yoff, '/') . '$/i', '', $matches[$i]);
 
 								$this->need_size_precalc = true;
 							}
@@ -2829,24 +2830,27 @@ class WeatherMap extends WeatherMapBase {
 					$linematched++;
 				}
 
-				if (preg_match('/^\s*SET\s+(\S+)\s+(.*)\s*$/i', $buffer, $matches)) {
+				// After a LINK with unknown NODES there is no current object to set.
+				if ($curobj !== null && preg_match('/^\s*SET\s+(\S+)\s+(.*)\s*$/i', $buffer, $matches)) {
 					$curobj->add_hint($matches[1], trim($matches[2]));
 					if ($curobj === $this && $matches[1] === 'traffic_pulse') $this->colour_overrides['pulse'] = !$is_include && $rootIncludeSeen;
 
-					if ($curobj->my_type() == 'map' && substr($matches[1], 0, 7) == 'nowarn_') {
-						$weathermap_error_suppress[$matches[1]] = 1;
+					if ($curobj === $this && substr($matches[1], 0, 7) == 'nowarn_') {
+						// wm_warn() looks the code up among the values.
+						$weathermap_error_suppress[] = strtoupper(substr($matches[1], 7));
 					}
 
 					$linematched++;
 				}
 
 				// allow setting a variable to ''
-				if (preg_match('/^\s*SET\s+(\S+)\s*$/i', $buffer, $matches)) {
+				if ($curobj !== null && preg_match('/^\s*SET\s+(\S+)\s*$/i', $buffer, $matches)) {
 					$curobj->add_hint($matches[1],'');
 					if ($curobj === $this && $matches[1] === 'traffic_pulse') $this->colour_overrides['pulse'] = !$is_include && $rootIncludeSeen;
 
-					if ($curobj->my_type() == 'map' && substr($matches[1], 0, 7) == 'nowarn_') {
-						$weathermap_error_suppress[$matches[1]] = 1;
+					if ($curobj === $this && substr($matches[1], 0, 7) == 'nowarn_') {
+						// wm_warn() looks the code up among the values.
+						$weathermap_error_suppress[] = strtoupper(substr($matches[1], 7));
 					}
 
 					$linematched++;
@@ -4182,10 +4186,11 @@ class WeatherMap extends WeatherMapBase {
 				if ($thumbnailfile != '') {
 					$result = false;
 
+					// A zero-sized map still gets a 1x1 thumbnail instead of a division by zero.
 					if ($this->width > $this->height) {
-						$factor = ($thumbnailmax / $this->width);
+						$factor = ($thumbnailmax / max(1, $this->width));
 					} else {
-						$factor = ($thumbnailmax / $this->height);
+						$factor = ($thumbnailmax / max(1, $this->height));
 					}
 
 					$factor = min(1, $factor);
@@ -4199,7 +4204,14 @@ class WeatherMap extends WeatherMapBase {
 						imagesx($image), imagesy($image)
 					);
 
-					$result = imagepng($imagethumb, $thumbnailfile);
+					// The thumbnail uses the same format as its file name, like the map image.
+					if (function_exists('imagejpeg') && preg_match('/\.jpg$/i', $thumbnailfile)) {
+						$result = imagejpeg($imagethumb, $thumbnailfile);
+					} elseif (function_exists('imagegif') && preg_match('/\.gif$/i', $thumbnailfile)) {
+						$result = imagegif($imagethumb, $thumbnailfile);
+					} else {
+						$result = imagepng($imagethumb, $thumbnailfile);
+					}
 					unset($imagethumb);
 
 					if (($result == false)) {
