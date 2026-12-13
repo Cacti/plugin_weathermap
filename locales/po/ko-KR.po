@@ -2428,6 +2428,10 @@ msgid "All Maps have been Rebuilt in %0.2f Seconds!"
 msgstr "모든 맵이 %0.2f초 만에 재건되었습니다!"
 
 #: weathermap-cacti-plugin-mgmt.php
+msgid "Maps are being rendered now. Please try again shortly."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Editor directory permissions are not correct!"
 msgstr "편집자 디렉터리 권한이 올바르지 않습니다!"
 
