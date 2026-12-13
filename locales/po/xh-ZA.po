@@ -2276,6 +2276,10 @@ msgid "All Maps have been Rebuilt in %0.2f Seconds!"
 msgstr "Zonke Iimephu Zakhiwe Kwakhona kwimizuzwana eyi-%0.2f!"
 
 #: weathermap-cacti-plugin-mgmt.php
+msgid "Maps are being rendered now. Please try again shortly."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Editor directory permissions are not correct!"
 msgstr "Iimvume zolawulo lomhleli azichanekanga!"
 
