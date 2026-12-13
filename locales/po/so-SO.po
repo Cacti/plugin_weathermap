@@ -2276,6 +2276,10 @@ msgid "All Maps have been Rebuilt in %0.2f Seconds!"
 msgstr "Dhammaan Khariidadaha waxaa dib loogu dhisay %0.2f Ilbiriqsi!"
 
 #: weathermap-cacti-plugin-mgmt.php
+msgid "Maps are being rendered now. Please try again shortly."
+msgstr ""
+
+#: weathermap-cacti-plugin-mgmt.php
 msgid "Editor directory permissions are not correct!"
 msgstr "Ogolaanshaha galka tifaftiraha ma saxna!"
 
