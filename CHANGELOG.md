@@ -14,7 +14,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 ## Changes
 
---- develop ---
+--- 2.2.1 ---
 
 * security: Read node icons, map backgrounds and GD bitmap fonts only from local file paths; an ICON, BACKGROUND or GD FONTDEFINE that names a URL or a UNC path (`\\host\share`, `//host`, `file://`) is skipped with a warning. Copy such files to a local path, for example under the plugin `images` directory
 * security: Refuse an fping target that starts with a hyphen or ends with a line break
