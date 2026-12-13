@@ -84,10 +84,10 @@ jobs:
       run: npm test
 
   integration-test:
-    uses: Cacti/.github/.github/workflows/plugin-ci.yml@dfb8062b804056631a9f0e52614eb532ed459eca # main 2026-12-12
+    uses: Cacti/.github/.github/workflows/plugin-ci.yml@13ab33c6c16590271f9044330af935a8bbdad0a6 # main 2026-12-13
     with:
       plugin_dir: weathermap
-      tools_ref: e22a776cb7e18d7da8976ed64fef0d061b6d25d3
+      tools_ref: f584e10df753132b24298b1cfe8fecd00914c8d6
       # tests/harness/suites/lib.sh reads the PHP versions from this line.
       php_versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
       # Entry points that run Cacti's bootstrap at load and cannot load in the
