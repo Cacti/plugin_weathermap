@@ -11,16 +11,32 @@ function show_dialog(dlg) {
 	mapmode('existing');
 	wmResetActionHelp();
 	if (dlg == 'dlgMapProperties') {
-		var selectedNode = $('#map_bgfile').val();
-
 		if ($('#map_bgfile.dd-container').length) {
 			$('#map_bgfile').ddslick('destroy');
 		}
 
-		$('#map_bgfile').ddslick({
-			height:240,
-			defaultSelectedIndex:selectedNode
-		});
+		// Use ddSlick's data API because its option parser calls $.trim on jQuery 4.
+		var background = $('#map_bgfile');
+		var selected = background.val();
+		var options = background.find('option');
+		var items = options.map(function() {
+			var option = $(this);
+			return {
+				text: option.text().trim(),
+				value: option.val(),
+				selected: option.is(':selected'),
+				description: option.data('description'),
+				imageSrc: option.data('imagesrc')
+			};
+		}).get();
+
+		options.detach();
+		try {
+			background.ddslick({height: 240, data: items});
+		} finally {
+			// ddSlick retains this select for value changes and dialog reopens.
+			background.append(options).val(selected);
+		}
 
 		$('.dd-container').on('click', function() {
 			$('.ui-dialog').css('z-index', '100');
