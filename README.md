@@ -13,7 +13,8 @@ interface graphs as traffic sources and fixes fping, PHP 8.5 font and Cacti 1.3
 editor compatibility. Plugin extensions that redeclare map item or geometry
 properties must use the new native PHP types. The 2.2.1 patch release reads
 icons, backgrounds and GD fonts only from local paths and makes the poller more
-resilient to failing maps.
+resilient to failing maps. The 2.2.2 patch release opens the editor's Map
+Properties dialog on jQuery 4.
 
 See [the bundled manual](https://github.com/Cacti/plugin_weathermap/blob/develop/docs/index.html) for installation, upgrades, editor workflows,
 image libraries, troubleshooting and the configuration/data-source reference.
@@ -47,7 +48,8 @@ This README describes the `develop` source branch.
 
 | Code | Plugin version | Minimum Cacti declared in `INFO` |
 | --- | --- | --- |
-| [Source branch](https://github.com/Cacti/plugin_weathermap/blob/develop/INFO) | 2.2.1 | 1.2.29 |
+| [Source branch](https://github.com/Cacti/plugin_weathermap/blob/develop/INFO) | 2.2.2 | 1.2.29 |
+| [Published v2.2.2](https://github.com/Cacti/plugin_weathermap/releases/tag/v2.2.2) | 2.2.2 | 1.2.29 |
 | [Published v2.2.1](https://github.com/Cacti/plugin_weathermap/releases/tag/v2.2.1) | 2.2.1 | 1.2.29 |
 | [Published v2.2](https://github.com/Cacti/plugin_weathermap/releases/tag/v2.2) | 2.2 | 1.2.29 |
 
