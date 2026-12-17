@@ -1,10 +1,10 @@
-configs/**
-output/**
-
-# Compiled gettext translation files are generated from locales/po/*.po by
-# Weblate after merge; only locales/po/cacti.pot should be committed in PRs.
-locales/po/*.mo
-locales/LC_MESSAGES/*.mo
+configs/*
+!configs/.htaccess
+!configs/index.php
+!configs/simple.conf
+output/*
+!output/.htaccess
+!output/index.php
 
 # The plugin has no Composer manifest of its own; it uses the toolchain the
 # base Cacti install already carries in include/vendor.
@@ -16,7 +16,6 @@ composer.lock
 .phpunit.result.cache
 .php-cs-fixer.cache
 /coverage/
-locales/po/*.po
 
 # Browser test dependencies installed by `npm ci` in tests/Browser
 /tests/Browser/node_modules/
