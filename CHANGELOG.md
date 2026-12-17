@@ -14,7 +14,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 ## Changes
 
---- develop ---
+--- 2.2.2 ---
 
 * issue#423: Open Map Properties on jQuery 4 and retain the selected background when reopening the dialog
 
