@@ -14,6 +14,10 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 
 ## Changes
 
+--- develop ---
+
+* issue#426: Answer 403 instead of 500 for the private directories on Apache 2.4 without mod_access_compat
+
 --- 2.2.2 ---
 
 * issue#423: Open Map Properties on jQuery 4 and retain the selected background when reopening the dialog
