@@ -39,6 +39,27 @@ it('HandsSqlSaveFalseForAConfigFileNoMapUses', function (): void {
 		->and($rows['unregistered'])->toBeFalse();
 });
 
+it('NamesTheFunctionWhenTheManagementPageNoLongerHasIt', function (string $source): void {
+	$file = tempnam(sys_get_temp_dir(), 'wm-cache-source-');
+
+	try {
+		file_put_contents($file, $source);
+
+		$command = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/Support/MapCachePayload.php') . ' stub ' . escapeshellarg($file) . ' 2>&1';
+		$lines   = [];
+
+		exec($command, $lines, $status);
+
+		expect($status)->not->toBe(0)
+			->and(implode("\n", $lines))->toContain('Unable to locate create_prime_mapcache() in ' . $file);
+	} finally {
+		unlink($file);
+	}
+})->with([
+	'function missing' => "<?php\nfunction other() {\n}\n",
+	'no closing brace' => "<?php\nfunction create_prime_mapcache() {\n\treturn;\n",
+]);
+
 it('StoresMapIdZeroForAConfigFileNoMapUsesInALiveCacti', function (): void {
 	$rows = wm_map_cache_payload('live');
 

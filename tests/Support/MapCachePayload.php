@@ -21,6 +21,9 @@
 
 $mode   = $argv[1] ?? 'stub';
 $plugin = dirname(__DIR__, 2);
+// A second argument stands in for the management page, so a test can check
+// the error for a source that no longer has the expected shape.
+$page   = $argv[2] ?? $plugin . '/weathermap-cacti-plugin-mgmt.php';
 
 if ($mode === 'live') {
 	chdir(dirname($plugin, 2));
@@ -87,13 +90,20 @@ if ($mode === 'live') {
 }
 
 // Load the actual functions without running the management page dispatcher
-$source = file_get_contents($plugin . '/weathermap-cacti-plugin-mgmt.php');
+$source = file_get_contents($page);
 
 foreach (['create_prime_mapcache', 'wmap_get_title'] as $name) {
 	$start = strpos($source, 'function ' . $name . '(');
-	$end   = strpos($source, "\n}\n", $start) + 2;
+	$end   = $start === false ? false : strpos($source, "\n}\n", $start);
 
-	eval(str_replace('__DIR__', var_export($plugin, true), substr($source, $start, $end - $start)));
+	// Write the error directly, so it shows whatever the error display settings.
+	if ($end === false) {
+		fwrite(STDERR, 'Unable to locate ' . $name . '() in ' . $page . "\n");
+
+		exit(1);
+	}
+
+	eval(str_replace('__DIR__', var_export($plugin, true), substr($source, $start, $end + 2 - $start))); // NOSONAR - loads the plugin's own function source without its page bootstrap
 }
 
 $suffix             = bin2hex(random_bytes(5));
