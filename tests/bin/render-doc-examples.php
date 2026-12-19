@@ -13,7 +13,7 @@ $update = in_array('--update', $argv, true);
 $GLOBALS['weathermap_warncount'] = 0;
 $variants = new WeatherMap();
 $variants->rrdtool = PHP_BINARY;
-if (!$variants->ReadConfig('tests/Support/DocumentationReferenceVariants.conf')) throw new RuntimeException('Cannot parse reference variants.');
+if (!$variants->ReadConfig('tests/support/DocumentationReferenceVariants.conf')) throw new RuntimeException('Cannot parse reference variants.');
 $variants->ReadData();
 $distance = hypot($variants->nodes['remote']->x - $variants->nodes['core']->x, $variants->nodes['remote']->y - $variants->nodes['core']->y);
 if (abs($distance - 100) > .001 || $variants->nodes['core']->labeloffset !== 'N20') throw new RuntimeException('Reference polar/label offset syntax differs from the engine.');
