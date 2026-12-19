@@ -31,16 +31,16 @@
 function wm_test_include_confinement_directory(): string {
 		$dir = sys_get_temp_dir() . '/wm-include-' . bin2hex(random_bytes(6));
 		mkdir($dir);
-		test()->cleanup[] = $dir;
-	
+		$GLOBALS['__wm_include_confinement_cleanup'][] = $dir;
+
 		return $dir;
 
 }
 
 function wm_test_include_confinement_write(string $path, string $text): string {
 		file_put_contents($path, $text);
-		test()->cleanup[] = $path;
-	
+		$GLOBALS['__wm_include_confinement_cleanup'][] = $path;
+
 		return $path;
 
 }
@@ -104,7 +104,7 @@ echo json_encode([
 }
 
 beforeEach(function () {
-	$this->cleanup = [];
+	$GLOBALS['__wm_include_confinement_cleanup'] = [];
 
 		$this->plugin = dirname(__DIR__, 2);
 		$this->cwd    = getcwd();
@@ -116,14 +116,22 @@ beforeEach(function () {
 	
 });
 
-afterEach(function () {
-		foreach (array_reverse($this->cleanup) as $path) {
-			if (is_link($path) || is_file($path)) {
-				unlink($path);
-			} elseif (is_dir($path)) {
-				rmdir($path);
-			}
+function wm_test_include_confinement_remove(string $path): void {
+	if (is_link($path) || is_file($path)) {
+		unlink($path);
+	} elseif (is_dir($path)) {
+		foreach (array_diff((array) scandir($path), ['.', '..']) as $entry) {
+			wm_test_include_confinement_remove($path . '/' . $entry);
 		}
+		rmdir($path);
+	}
+}
+
+afterEach(function () {
+		foreach (array_reverse($GLOBALS['__wm_include_confinement_cleanup'] ?? []) as $path) {
+			wm_test_include_confinement_remove($path);
+		}
+		$GLOBALS['__wm_include_confinement_cleanup'] = [];
 
 		chdir($this->cwd);
 	

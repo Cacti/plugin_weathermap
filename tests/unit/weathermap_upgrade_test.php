@@ -85,6 +85,7 @@ it('version drift updates realm and version', function () {
 		$plugin = $base . '/plugins/weathermap';
 		mkdir($plugin . '/lib', 0777, true);
 		file_put_contents($plugin . '/lib/poller-common.php', "<?php\n");
+		file_put_contents($plugin . '/lib/WeatherMap.class.php', "<?php\n");
 		file_put_contents($plugin . '/INFO', "[info]\nversion = 9.9.9\nname = weathermap\nlongname = Weathermap\nauthor = x\nhomepage = x\n");
 		$GLOBALS['config']['base_path'] = $base;
 		try {
@@ -95,7 +96,7 @@ it('version drift updates realm and version', function () {
 			expect($updates)->not->toBeEmpty();
 		} finally {
 			$GLOBALS['config']['base_path'] = $restore;
-			unlink($plugin . '/INFO'); unlink($plugin . '/lib/poller-common.php');
+			unlink($plugin . '/INFO'); unlink($plugin . '/lib/WeatherMap.class.php'); unlink($plugin . '/lib/poller-common.php');
 			rmdir($plugin . '/lib'); rmdir($plugin); rmdir($base . '/plugins'); rmdir($base);
 		}
 	

@@ -506,10 +506,14 @@ it('configuration rendering failure does not write the destination', function ()
 		$map = wm_test_editor_history_map();
 		$before = file_get_contents($this->file);
 		stream_wrapper_unregister('php');
+		set_error_handler(static fn (): bool => true);
 		try {
-			expect(@$map->ConfigText())->toBeFalse();
-			expect(@$map->WriteConfig($this->file))->toBeFalse();
-		} finally { stream_wrapper_restore('php'); }
+			expect($map->ConfigText())->toBeFalse();
+			expect($map->WriteConfig($this->file))->toBeFalse();
+		} finally {
+			restore_error_handler();
+			stream_wrapper_restore('php');
+		}
 		expect(file_get_contents($this->file))->toBe($before);
 	
 });
