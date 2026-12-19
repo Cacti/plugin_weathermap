@@ -23,20 +23,23 @@
 */
 
 it('rejects unreadable font data', function () {
-	require_once dirname(__DIR__, 2) . '/lib/editor.comment-style.php';
-	$file   = dirname(__DIR__, 2) . '/docs/example/Vera.ttf';
+	$plugin = dirname(__DIR__, 2);
+	$file   = $plugin . '/docs/example/Vera.ttf';
 	$backup = $file . '.invalid-test-' . bin2hex(random_bytes(5));
 	rename($file, $backup);
 
 	try {
 		file_put_contents($file, 'invalid font data');
-		set_error_handler(static fn () => true);
-
-		try {
-			expect(wm_comment_resolve_font((object) ['fonts' => []], 'bundled:Vera.ttf:9'))->toBeNull();
-		} finally {
-			restore_error_handler();
-		}
+		// Run in a fresh PHP process so libgd's in-process font cache cannot mask the invalid font file.
+		$code = 'require ' . var_export($plugin . '/tests/bootstrap-unit.php', true) . '; '
+			. 'require ' . var_export($plugin . '/lib/editor.comment-style.php', true) . '; '
+			. 'set_error_handler(static fn () => true); '
+			. '$result = wm_comment_resolve_font((object) ["fonts" => []], "bundled:Vera.ttf:9"); '
+			. 'restore_error_handler(); '
+			. 'echo json_encode($result);';
+		exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $output, $status);
+		expect($status)->toBe(0);
+		expect(implode("\n", $output))->toBe('null');
 	} finally {
 		unlink($file);
 		rename($backup, $file);

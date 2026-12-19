@@ -80,7 +80,7 @@ $root = dirname(__DIR__, 2);
 $temporary = $root . '/tests/wm-image-formats-' . bin2hex(random_bytes(4));
 mkdir($temporary);
 $created = [];
-$config = $root . '/configs/image-formats-test-' . bin2hex(random_bytes(4)) . '.conf';
+$mapConfig = $root . '/configs/image-formats-test-' . bin2hex(random_bytes(4)) . '.conf';
 try {
 	foreach (['png' => IMAGETYPE_PNG, 'jpeg' => IMAGETYPE_JPEG, 'gif' => IMAGETYPE_GIF] as $extension => $type) {
 		$source = $temporary . '/source.' . $extension;
@@ -100,8 +100,8 @@ try {
 			image_format_assert(strpos(file_get_contents($path), 'UNTRUSTED_TRAILING_BYTES') === false, 'uploaded trailing bytes removed');
 			$listed = array_values(array_filter(wm_asset_image_list(), function($item) use ($kind, $name) { return $item['kind'] === $kind && $item['name'] === $name; }));
 			image_format_assert(cacti_count($listed) === 1 && $listed[0]['deletable'], 'each format listed and deletable');
-			file_put_contents($config, 'BACKGROUND images/' . $kind . '/' . $name . "\n");
-			image_format_assert(in_array(basename($config), wm_asset_image_users($name), true), 'reference protection applies to every format');
+			file_put_contents($mapConfig, 'BACKGROUND images/' . $kind . '/' . $name . "\n");
+			image_format_assert(in_array(basename($mapConfig), wm_asset_image_users($name), true), 'reference protection applies to every format');
 		}
 	}
 	$uploadSource = $temporary . '/publication.png'; $bitmap = imagecreatetruecolor(12, 8); imagepng($bitmap, $uploadSource);
@@ -121,9 +121,9 @@ try {
 	$GLOBALS['publication_fail'] = false;
 	$published = publication_store_image('objects', $uploadSource, 'publication.png'); $created[] = wm_asset_image_path('objects', $published);
 	image_format_assert(getimagesize(end($created))[0] === 12 && (fileperms(end($created)) & 0777) === 0644 && glob($root . '/images/objects/.wm-upload-*') === [], 'successful upload publishes complete permitted image and removes staging file');
-	file_put_contents($config, "NODE Fixture\n ICON images/objects/core-router.png\n# router.png is merely a comment\n");
+	file_put_contents($mapConfig, "NODE Fixture\n ICON images/objects/core-router.png\n# router.png is merely a comment\n");
 	image_format_assert(wm_asset_image_users('router.png', 'objects') === [], 'substring and comment do not count as references');
-	file_put_contents($config, "NODE Fixture\n ICON images/objects/ROUTER.PNG\n");
+	file_put_contents($mapConfig, "NODE Fixture\n ICON images/objects/ROUTER.PNG\n");
 	image_format_assert(wm_asset_image_users('router.png', 'objects') !== [], 'case-insensitive paths protect in-use images');
 	image_format_assert(wm_asset_normalize_path('images\\objects\\Router.PNG', 'C:\\Cacti\\plugins\\weathermap') === 'C:/Cacti/plugins/weathermap/images/objects/Router.PNG', 'Windows relative path canonicalised');
 	image_format_assert(wm_asset_normalize_path('D:\\assets\\router.png', 'C:/Cacti') === 'D:/assets/router.png', 'Windows absolute drive path retained');
@@ -131,12 +131,12 @@ try {
 	$jpegPath = $root . '/images/backgrounds/format-reload-' . bin2hex(random_bytes(4)) . '.jpeg';
 	copy($created[3], $jpegPath); $created[] = $jpegPath;
 	image_format_assert(in_array('images/backgrounds/' . basename($jpegPath), get_imagelist('backgrounds'), true), 'existing JPEG background survives selector reload');
-	file_put_contents($config, "NODE Fixture\n ICON /outside/router.png\n");
+	file_put_contents($mapConfig, "NODE Fixture\n ICON /outside/router.png\n");
 	image_format_assert(wm_asset_image_users('router.png', 'objects') === [], 'complete paths distinguish external images');
-	file_put_contents($config, "NODE Fixture\n ICON 32 32 images/objects/updown_{node:this:bandwidth_in}.png\n");
-	image_format_assert(in_array(basename($config), wm_asset_image_users('updown_0.png', 'objects'), true), 'templated icon cannot be deleted');
+	file_put_contents($mapConfig, "NODE Fixture\n ICON 32 32 images/objects/updown_{node:this:bandwidth_in}.png\n");
+	image_format_assert(in_array(basename($mapConfig), wm_asset_image_users('updown_0.png', 'objects'), true), 'templated icon cannot be deleted');
 	image_format_assert(wm_asset_image_users('updown_0.png', 'backgrounds') === [], 'library kinds are distinct');
-	file_put_contents($config, "NODE Fixture\n ICON images/objects/" . basename($created[0]) . "\n");
+	file_put_contents($mapConfig, "NODE Fixture\n ICON images/objects/" . basename($created[0]) . "\n");
 	$listed = array_values(array_filter(wm_asset_image_list(), function($item) use ($created) { return $item['kind'] === 'objects' && $item['name'] === basename($created[0]); }));
 	image_format_assert($listed[0]['width'] === 12 && $listed[0]['height'] === 8 && !$listed[0]['deletable'] && $listed[0]['users'], 'dimensions and usage disable referenced image deletion');
 	image_format_assert(wm_editor_sanitize_file('images/backgrounds/legacy.JPG', ['png', 'jpg', 'gif', 'jpeg']) === 'images/backgrounds/legacy.JPG', 'uppercase background save retains path');
@@ -153,13 +153,13 @@ try {
 	try { wm_asset_store_image('backgrounds', $large, 'large.png'); throw new RuntimeException('accepted excessive dimensions'); } catch (InvalidArgumentException $expected) {}
 	$included = $temporary . '/included.conf';
 	file_put_contents($included, "BACKGROUND images/backgrounds/included-image.png\n");
-	file_put_contents($config, "INCLUDE " . $included . "\n");
+	file_put_contents($mapConfig, "INCLUDE " . $included . "\n");
 	image_format_assert(in_array(basename($included), wm_asset_image_users('included-image.png'), true), 'included configurations protect images from deletion');
 	$backup = $root . '/configs/ignored-backup-' . bin2hex(random_bytes(4)) . '.bak';
 	file_put_contents($backup, "ICON images/objects/backup-only.png\n");
 	try { image_format_assert(wm_asset_image_users('backup-only.png') === [], 'backup files are not map configurations'); } finally { unlink($backup); }
 	// Missing optional includes must not disable the library, and one index serves all names.
-	file_put_contents($config, "INCLUDE " . $temporary . "/missing-*.conf\nINCLUDE " . $included . "\n");
+	file_put_contents($mapConfig, "INCLUDE " . $temporary . "/missing-*.conf\nINCLUDE " . $included . "\n");
 	$index = wm_asset_image_reference_index();
 	file_put_contents($included, "# changed after indexing\n");
 	image_format_assert(in_array(basename($included), wm_asset_image_users('included-image.png', 'backgrounds', $index), true), 'reference snapshot reused without rescanning configurations');
@@ -176,51 +176,51 @@ try {
 	} finally { unlink($library); rmdir($fixtureRoot); }
 	$literal = $temporary . '/site[1].conf';
 	file_put_contents($literal, "BACKGROUND images/backgrounds/literal-image.png\n");
-	file_put_contents($config, "INCLUDE " . $literal . "\n");
+	file_put_contents($mapConfig, "INCLUDE " . $literal . "\n");
 	image_format_assert(in_array(basename($literal), wm_asset_image_users('literal-image.png'), true), 'literal brackets in INCLUDE protect referenced images');
-	file_put_contents($config, "INCLUDE " . $temporary . "/site*.conf\n");
+	file_put_contents($mapConfig, "INCLUDE " . $temporary . "/site*.conf\n");
 	image_format_assert(wm_asset_image_users('literal-image.png') === [], 'wildcard text is not expanded beyond renderer semantics');
 	// A reference-scan failure must be reported before upload validation or persistence.
 	$broken = $temporary . '/broken.conf';
 	symlink($temporary . '/missing-target.conf', $broken);
-	file_put_contents($config, "INCLUDE " . $broken . "\n");
+	file_put_contents($mapConfig, "INCLUDE " . $broken . "\n");
 	$_SERVER['REQUEST_METHOD'] = 'POST';
 	$_FILES['image_file'] = ['error' => UPLOAD_ERR_OK, 'tmp_name' => $source, 'name' => 'must-not-persist.png'];
 	$GLOBALS['__test_nfilter_request'] = ['image_kind' => 'objects'];
 	$oldSuppress = $GLOBALS['weathermap_error_suppress'] ?? [];
 	$GLOBALS['weathermap_error_suppress'] = ['']; // The deliberately broken INCLUDE emits an untagged warning.
-	ob_start(); image_format_revision($config); wm_editor_assets($config, 'upload_image'); $response = json_decode(ob_get_clean(), true);
+	ob_start(); image_format_revision($mapConfig); wm_editor_assets($mapConfig, 'upload_image'); $response = json_decode(ob_get_clean(), true);
 	$GLOBALS['weathermap_error_suppress'] = $oldSuppress;
 	image_format_assert(str_contains($response['error'], 'Cannot check configuration references'), 'configuration failure precedes upload persistence');
 	image_format_assert(glob($root . '/images/objects/must-not-persist-*') === [], 'reference error cannot create an uploaded image');
 	unlink($broken); unset($_FILES['image_file']);
-	file_put_contents($config, "# no image references\n");
+	file_put_contents($mapConfig, "# no image references\n");
 	// Read-only listings, reference protection and the final server unlink.
 	$_SERVER['REQUEST_METHOD'] = 'GET';
-	ob_start(); wm_editor_assets($config, 'image_data'); $response = json_decode(ob_get_clean(), true);
+	ob_start(); wm_editor_assets($mapConfig, 'image_data'); $response = json_decode(ob_get_clean(), true);
 	image_format_assert(isset($response['images']), 'library JSON returned');
 	$deletePath = $created[0]; $deleteName = basename($deletePath);
 	$GLOBALS['__test_nfilter_request'] = ['image_kind' => 'objects', 'image_name' => $deleteName];
-	ob_start(); image_format_revision($config); wm_editor_assets($config, 'delete_image'); $response = json_decode(ob_get_clean(), true);
+	ob_start(); image_format_revision($mapConfig); wm_editor_assets($mapConfig, 'delete_image'); $response = json_decode(ob_get_clean(), true);
 	image_format_assert(isset($response['error']) && is_file($deletePath), 'GET cannot delete an image');
 	$_SERVER['REQUEST_METHOD'] = 'POST';
-	file_put_contents($config, "NODE Fixture\n ICON images/objects/" . $deleteName . "\n");
-	ob_start(); image_format_revision($config); wm_editor_assets($config, 'delete_image'); $response = json_decode(ob_get_clean(), true);
+	file_put_contents($mapConfig, "NODE Fixture\n ICON images/objects/" . $deleteName . "\n");
+	ob_start(); image_format_revision($mapConfig); wm_editor_assets($mapConfig, 'delete_image'); $response = json_decode(ob_get_clean(), true);
 	image_format_assert(isset($response['error']) && is_file($deletePath), 'referenced image cannot be deleted');
-	file_put_contents($config, "# no image reference\n");
+	file_put_contents($mapConfig, "# no image reference\n");
 
 	$externalDir = $temporary . '/reference-source'; mkdir($externalDir); $externalFile = $externalDir . '/map.conf'; file_put_contents($externalFile, "# External source\n");
 	$externalAlias = $root . '/configs/alias-' . bin2hex(random_bytes(4)) . '.conf'; symlink($externalFile, $externalAlias); $created[] = $externalAlias;
 	$externalLock = \WeathermapConfig\acquire($externalDir);
-	ob_start(); image_format_revision($config); wm_editor_assets($config, 'delete_image'); $response = json_decode(ob_get_clean(), true);
+	ob_start(); image_format_revision($mapConfig); wm_editor_assets($mapConfig, 'delete_image'); $response = json_decode(ob_get_clean(), true);
 	image_format_assert(http_response_code() === 500 && isset($response['error']) && is_file($deletePath), 'image deletion cannot bypass a physical configuration mutex');
 	\WeathermapConfig\release($externalLock);
 	file_put_contents($externalFile, "ICON images/objects/" . $deleteName . "\n");
-	ob_start(); image_format_revision($config); wm_editor_assets($config, 'delete_image'); $response = json_decode(ob_get_clean(), true);
+	ob_start(); image_format_revision($mapConfig); wm_editor_assets($mapConfig, 'delete_image'); $response = json_decode(ob_get_clean(), true);
 	image_format_assert(isset($response['error']) && is_file($deletePath), 'external symlink references remain protected after acquiring shared locks');
 	unlink($externalAlias); unlink($externalFile); unlink($externalDir . '/.weathermap-config.lock'); rmdir($externalDir);
 
-	ob_start(); image_format_revision($config); wm_editor_assets($config, 'delete_image'); $response = json_decode(ob_get_clean(), true);
+	ob_start(); image_format_revision($mapConfig); wm_editor_assets($mapConfig, 'delete_image'); $response = json_decode(ob_get_clean(), true);
 	image_format_assert(isset($response['images']) && !is_file($deletePath), 'delete removes the actual server file');
 	// Content detection, not a filename suffix, decides what selectors can render.
 	foreach (['objects', 'backgrounds'] as $kind) {
@@ -239,7 +239,7 @@ try {
 		foreach (['missing', 'stale', 'absent-map'] as $failure) {
 			$GLOBALS['__test_nfilter_request'] = ['image_kind'=>'backgrounds','image_name'=>basename($protected)];
 			if ($failure !== 'missing') $GLOBALS['__test_nfilter_request']['config_revision'] = str_repeat('0',64);
-			http_response_code(200); ob_start(); wm_editor_assets($failure === 'absent-map' ? $config . '.missing' : $config, $action); $blocked = json_decode(ob_get_clean(), true);
+			http_response_code(200); ob_start(); wm_editor_assets($failure === 'absent-map' ? $mapConfig . '.missing' : $mapConfig, $action); $blocked = json_decode(ob_get_clean(), true);
 			image_format_assert(http_response_code() === ($failure === 'absent-map' ? 404 : 409) && isset($blocked['error']), 'image mutation rejects ' . $failure);
 			image_format_assert(file_get_contents($protected) === $protectedBytes, 'rejected mutation preserves library file');
 		}
@@ -252,7 +252,7 @@ try {
 	try { wm_asset_image_path('backgrounds', basename($backgroundAlias)); throw new RuntimeException('managed symlink accepted'); } catch (InvalidArgumentException $expected) {}
 	// Missing include destinations contribute parent locks before the final rescan.
 	$optionalDir = $temporary . '/optional'; mkdir($optionalDir); $optional = $optionalDir . '/optional.inc';
-	file_put_contents($config, "INCLUDE $optional\n");
+	file_put_contents($mapConfig, "INCLUDE $optional\n");
 	wm_asset_image_reference_index($directories);
 	image_format_assert(isset($directories[$optionalDir]), 'missing literal INCLUDE parent indexed');
 	$parentLock = \WeathermapConfig\acquire($optionalDir); $locks = [];
@@ -272,7 +272,7 @@ try {
 		image_format_assert($GLOBALS['image_format_scans'] >= 2 && wm_asset_image_users(basename($protected), 'backgrounds', $lockedReferences), 'new include references are detected by locked rescan');
 		image_format_assert(\WeathermapConfig\acquire($optionalDir, false) === false, 'deletion retains missing include parent mutex through unlink decision');
 	} finally { foreach ($locks as $held) \WeathermapConfig\release($held); }
-	file_put_contents($config, "INCLUDE " . $optionalDir . "/absent-parent/file.inc\n"); $locks = [];
+	file_put_contents($mapConfig, "INCLUDE " . $optionalDir . "/absent-parent/file.inc\n"); $locks = [];
 	try { wm_asset_locked_reference_index($root . '/configs', $locks); throw new RuntimeException('unstable include parent accepted'); } catch (RuntimeException $expected) {
 		image_format_assert(str_contains($expected->getMessage(), 'Could not lock'), 'unresolvable include destination fails safely');
 	} finally { foreach ($locks as $held) \WeathermapConfig\release($held); }
@@ -280,36 +280,36 @@ try {
 	$target = $temporary . '/target'; mkdir($target); mkdir($target . '/sub');
 	$linked = $temporary . '/linked'; symlink($target . '/sub', $linked);
 	file_put_contents($target . '/include.conf', "BACKGROUND images/backgrounds/" . basename($protected) . "\n");
-	file_put_contents($config, "INCLUDE $linked/../include.conf\n");
+	file_put_contents($mapConfig, "INCLUDE $linked/../include.conf\n");
 	image_format_assert(wm_asset_image_users(basename($protected), 'backgrounds') !== [], 'symlink-parent INCLUDE references protected');
 	unlink($linked); unlink($target . '/include.conf'); rmdir($target . '/sub'); rmdir($target);
 	unlink($optional); unlink($optionalDir . '/.weathermap-config.lock'); rmdir($optionalDir);
 	// Both collectors canonicalise alternate renderer spellings, including missing paths.
-	file_put_contents($config, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
+	file_put_contents($mapConfig, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
 	$missingName = 'missing-' . bin2hex(random_bytes(4)) . '.png';
 	foreach (['./images/objects/' . $missingName, 'images/./objects/' . $missingName, $root . '/images/objects/' . $missingName] as $spelling) {
-		$assetMap = new WeatherMap; $assetMap->ReadConfig($config); $assetMap->nodes['A']->iconfile = $spelling;
+		$assetMap = new WeatherMap; $assetMap->ReadConfig($mapConfig); $assetMap->nodes['A']->iconfile = $spelling;
 		image_format_assert($assetMap->ManagedImagePaths() === ['images/objects/' . $missingName], 'object collector normalizes missing path');
 		image_format_assert(WeatherMap::ManagedImagePathsFromConfig("ICON 32 32 $spelling\n") === ['images/objects/' . $missingName], 'raw collector normalizes missing path');
-		$before = file_get_contents($config);
-		image_format_assert(!$assetMap->WriteConfig($config) && $assetMap->config_asset_conflict && file_get_contents($config) === $before, 'alternate missing-image spelling cannot commit');
+		$before = file_get_contents($mapConfig);
+		image_format_assert(!$assetMap->WriteConfig($mapConfig) && $assetMap->config_asset_conflict && file_get_contents($mapConfig) === $before, 'alternate missing-image spelling cannot commit');
 		$assetMap->nodes['A']->iconfile = '';
 		$assetMap->nodes['A']->config_override = "NODE A\n POSITION 20 20\n ICON $spelling\n";
-		image_format_assert(!$assetMap->WriteConfig($config), 'raw override cannot bypass missing-image validation');
+		image_format_assert(!$assetMap->WriteConfig($mapConfig), 'raw override cannot bypass missing-image validation');
 	}
 	// INCLUDE reads .conf files beside the map, so the include sits in configs/ with it.
 	$missingInclude = $root . '/configs/missing-asset-' . bin2hex(random_bytes(4)) . '.conf';
 	file_put_contents($missingInclude, "BACKGROUND ./images/backgrounds/$missingName\n");
-	file_put_contents($config, "INCLUDE $missingInclude\n");
+	file_put_contents($mapConfig, "INCLUDE $missingInclude\n");
 	try {
-		$copyMap = new WeatherMap; $copyMap->ReadConfig($config);
+		$copyMap = new WeatherMap; $copyMap->ReadConfig($mapConfig);
 		image_format_assert(!$copyMap->WriteConfig($temporary . '/copy.conf', true) && !is_file($temporary . '/copy.conf'), 'copy rejects inherited missing image in normalized spelling');
 	} finally { unlink($missingInclude); }
-	file_put_contents($config, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
-	$baseline = new WeatherMap; $baseline->ReadConfig($config);
+	file_put_contents($mapConfig, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
+	$baseline = new WeatherMap; $baseline->ReadConfig($mapConfig);
 	$baseline->background = './images/backgrounds/' . basename($protected);
-	image_format_assert($baseline->WriteConfig($config), 'existing alternate image spelling saves');
-	$baseline = new WeatherMap; $baseline->ReadConfig($config);
+	image_format_assert($baseline->WriteConfig($mapConfig), 'existing alternate image spelling saves');
+	$baseline = new WeatherMap; $baseline->ReadConfig($mapConfig);
 	image_format_assert($baseline->config_managed_assets === ['images/backgrounds/' . basename($protected)], 'loaded image baseline uses same canonical identity');
 	image_format_assert(wm_asset_managed_path('outside.png', $root) === null && wm_asset_managed_path(null, $root) === null, 'unmanaged image paths excluded');
 	image_format_assert(str_contains(wm_asset_managed_path('images/objects/dynamic_{node:this:name}.png', $root), '{node:this:name}'), 'renderer tokens preserved in identity');
@@ -317,16 +317,16 @@ try {
 	$missingLineAsset = 'images/objects/line-missing-' . bin2hex(random_bytes(4)) . '.png';
 	foreach (["\n", "\r\n"] as $eol) {
 		file_put_contents($lineInclude, 'BACKGROUND ' . $eol . 'BACKGROUND images/backgrounds/' . basename($protected) . $eol);
-		file_put_contents($config, 'INCLUDE ' . $eol . 'INCLUDE ' . $lineInclude . $eol . 'ICON ' . $eol . 'ICON 32 32 images/backgrounds/' . basename($protected) . $eol);
+		file_put_contents($mapConfig, 'INCLUDE ' . $eol . 'INCLUDE ' . $lineInclude . $eol . 'ICON ' . $eol . 'ICON 32 32 images/backgrounds/' . basename($protected) . $eol);
 		$lineReferences = wm_asset_image_reference_index();
 		image_format_assert(wm_asset_image_users(basename($protected), 'backgrounds', $lineReferences) !== [], 'empty LF/CRLF directives do not hide referenced images');
 		image_format_assert(in_array(basename($lineInclude), wm_asset_image_users(basename($protected), 'backgrounds', $lineReferences), true), 'empty LF/CRLF INCLUDE does not hide the following literal include');
 		$raw = 'NODE A' . $eol . ' ICON ' . $eol . ' ICON 32 32 ' . $missingLineAsset . $eol;
 		image_format_assert(WeatherMap::ManagedImagePathsFromConfig($raw) === [$missingLineAsset], 'raw image collection stays within LF/CRLF lines');
-		file_put_contents($config, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
-		$lineMap = new WeatherMap; $lineMap->ReadConfig($config); $lineMap->nodes['A']->config_override = $raw;
-		$beforeLineSave = file_get_contents($config);
-		image_format_assert(!$lineMap->WriteConfig($config) && $lineMap->config_asset_conflict && file_get_contents($config) === $beforeLineSave, 'empty LF/CRLF raw ICON cannot bypass missing-image validation');
+		file_put_contents($mapConfig, "WIDTH 100\nHEIGHT 100\nNODE A\n POSITION 20 20\n");
+		$lineMap = new WeatherMap; $lineMap->ReadConfig($mapConfig); $lineMap->nodes['A']->config_override = $raw;
+		$beforeLineSave = file_get_contents($mapConfig);
+		image_format_assert(!$lineMap->WriteConfig($mapConfig) && $lineMap->config_asset_conflict && file_get_contents($mapConfig) === $beforeLineSave, 'empty LF/CRLF raw ICON cannot bypass missing-image validation');
 	}
 	// Non-regular include targets must fail before the scanner calls a reader.
 	$referenceSource = file_get_contents($root . '/lib/editor.assets.php');
@@ -338,7 +338,7 @@ try {
 	if (is_readable('/dev/null')) $nonregular[] = '/dev/null';
 	if (function_exists('posix_mkfifo')) { $fifo = $temporary . '/fifo.inc'; image_format_assert(posix_mkfifo($fifo, 0600), 'FIFO fixture created'); $nonregular[] = $fifo; }
 	foreach ($nonregular as $target) {
-		file_put_contents($config, "INCLUDE $target\n");
+		file_put_contents($mapConfig, "INCLUDE $target\n");
 		if (!isset($fifo) || $target !== $fifo) {
 			try { wm_asset_image_reference_index(); throw new RuntimeException('non-regular include accepted'); } catch (RuntimeException $expected) {
 				image_format_assert(str_contains($expected->getMessage(), 'Cannot check configuration references'), 'production scanner rejects non-regular source');
@@ -351,7 +351,7 @@ try {
 	echo "Editor image formats regression PASS\n";
 } finally {
 	foreach ($created as $path) if (is_file($path) || is_link($path)) unlink($path);
-	if (is_file($config)) unlink($config);
+	if (is_file($mapConfig)) unlink($mapConfig);
 	$cleanup = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($temporary, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
 	foreach ($cleanup as $entry) {
 		if ($entry->isDir() && !$entry->isLink()) rmdir($entry->getPathname()); else unlink($entry->getPathname());

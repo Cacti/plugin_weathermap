@@ -34,7 +34,7 @@ function wm_test_node_cache_e2e_remove(string $path): void {
 function wm_test_node_cache_e2e_scratch_dir(): string {
 	$dir = sys_get_temp_dir() . '/wm-node-cache-e2e-' . bin2hex(random_bytes(6));
 	mkdir($dir, 0700, true);
-	test()->cleanup[] = $dir;
+	$GLOBALS['__wm_node_cache_e2e_cleanup'][] = $dir;
 
 	return $dir;
 }
@@ -72,14 +72,15 @@ function wm_test_node_cache_e2e_write(WeatherMap $map, string $cachedir): void {
 }
 
 beforeEach(function () {
-	$this->cwd     = getcwd();
-	$this->cleanup = [];
+	$this->cwd                              = getcwd();
+	$GLOBALS['__wm_node_cache_e2e_cleanup'] = [];
 });
 
 afterEach(function () {
-	foreach (array_reverse($this->cleanup) as $path) {
+	foreach (array_reverse($GLOBALS['__wm_node_cache_e2e_cleanup'] ?? []) as $path) {
 		wm_test_node_cache_e2e_remove($path);
 	}
+	$GLOBALS['__wm_node_cache_e2e_cleanup'] = [];
 	chdir($this->cwd);
 });
 
@@ -128,29 +129,39 @@ it('unremovable stale file is reported and nodes still cached', function () {
 		test()->markTestSkipped('root ignores directory permissions');
 	}
 
-	$work                        = wm_test_node_cache_e2e_scratch_dir();
-	$cachedir                    = wm_test_node_cache_e2e_scratch_dir();
-	$map                         = wm_test_node_cache_e2e_draw_map($work);
-	$GLOBALS['__test_cacti_log'] = [];
-
-	$stale = $cachedir . '/node_v2_0a.png';
+	$work     = wm_test_node_cache_e2e_scratch_dir();
+	$cachedir = wm_test_node_cache_e2e_scratch_dir();
+	$stale    = $cachedir . '/node_v2_0a.png';
 	file_put_contents($stale, 'stale');
-	chmod($cachedir, 0500);
 
-	// The image write fails too in a read-only directory; only the prune report is under test.
-	set_error_handler(static fn (): bool => true);
+	// Run in a fresh PHP process so prior editor tests cannot define show_editor_startpage() or suppress wm_warn().
+	$plugin = dirname(__DIR__, 2);
+	$script = $work . '/run-unremovable.php';
+	$code   = '<?php '
+		. 'chdir(' . var_export($plugin, true) . '); '
+		. 'require ' . var_export(dirname(__DIR__) . '/bootstrap-unit.php', true) . '; '
+		. 'require ' . var_export($plugin . '/lib/WeatherMap.class.php', true) . '; '
+		. '$GLOBALS["__test_cacti_log"] = []; '
+		. '$GLOBALS["weathermap_error_suppress"] = []; '
+		. '$conf = ' . var_export($work . '/e2e.conf', true) . '; '
+		. 'file_put_contents($conf, "WIDTH 200\nHEIGHT 100\n\nNODE A\n\tLABEL Alpha\n\tPOSITION 40 50\n\nNODE B\n\tLABEL Beta\n\tPOSITION 160 50\n\nLINK AB\n\tNODES A B\n"); '
+		. '$map = new WeatherMap(); '
+		. 'if (!$map->ReadConfig($conf)) { exit(2); } '
+		. 'ob_start(); $map->DrawMap(' . var_export($work . '/e2e.png', true) . '); ob_end_clean(); '
+		. 'chmod(' . var_export($cachedir, true) . ', 0500); '
+		. 'set_error_handler(static fn (): bool => true); '
+		. 'try { $map->nodes["A"]->update_cache(' . var_export($cachedir, true) . ', $map->configfile); } '
+		. 'finally { restore_error_handler(); } '
+		. 'chmod(' . var_export($cachedir, true) . ', 0700); '
+		. '$map->nodes["B"]->update_cache(' . var_export($cachedir, true) . ', $map->configfile); '
+		. 'echo json_encode(["log" => $GLOBALS["__test_cacti_log"], "b" => wm_node_cache_name($map->configfile, "B")]);';
+	file_put_contents($script, $code);
 
-	try {
-		$map->nodes['A']->update_cache($cachedir, $map->configfile);
-	} finally {
-		restore_error_handler();
-	}
+	exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script) . ' 2>&1', $output, $status);
+	expect($status)->toBe(0);
+	$payload = json_decode(implode("\n", $output), true, 512, JSON_THROW_ON_ERROR);
 
 	expect($stale)->toBeFile();
-	expect(array_filter($GLOBALS['__test_cacti_log'], fn (string $line): bool => str_contains($line, 'Failed to remove stale node cache file ' . $stale)))->toHaveCount(1);
-
-	// With the directory writable again the writer still uses the version 1 name.
-	chmod($cachedir, 0700);
-	$map->nodes['B']->update_cache($cachedir, $map->configfile);
-	expect($cachedir . '/' . wm_node_cache_name($map->configfile, 'B'))->toBeFile();
+	expect(array_filter($payload['log'], fn (string $line): bool => str_contains($line, 'Failed to remove stale node cache file ' . $stale)))->toHaveCount(1);
+	expect($cachedir . '/' . $payload['b'])->toBeFile();
 });
