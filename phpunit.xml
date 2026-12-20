@@ -9,7 +9,13 @@
          failOnWarning="true">
     <testsuites>
         <testsuite name="Tests">
-            <directory>tests</directory>
+            <directory suffix="_test.php">tests/smoke</directory>
+            <directory suffix="_test.php">tests/security</directory>
+            <directory suffix="_test.php">tests/unit</directory>
+            <directory suffix="_test.php">tests/integration</directory>
+            <directory suffix="_test.php">tests/mutation</directory>
+            <directory suffix="_test.php">tests/handoff</directory>
+            <directory suffix="_test.php">tests/e2e</directory>
         </testsuite>
     </testsuites>
     <source>
