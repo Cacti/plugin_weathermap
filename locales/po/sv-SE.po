@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:57-0500\nPO-Revision-Date: 2026-12-26 12:11+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/weathermap/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:57-0500\nPO-Revision-Date: 2026-12-26 12:23+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/weathermap/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: lib/editor.actions.php lib/editor.assets.php lib/editor.inc.php
 msgid "Choose a PNG, JPG or GIF file up to 5 MB."
@@ -164,7 +164,7 @@ msgstr "Kungblå (#0040C0)"
 
 #: lib/editor.comment-style.php
 msgid "Teal (#007070)"
-msgstr "Teal (#007070)"
+msgstr "Blågrön (#007070)"
 
 #: lib/editor.comment-style.php
 msgid "Green (#008000)"
@@ -176,7 +176,7 @@ msgstr "Lila (#8000C0)"
 
 #: lib/editor.comment-style.php
 msgid "Charcoal (#333333)"
-msgstr "Charcoal (#333333)"
+msgstr "Kolgrå (#333333)"
 
 #: lib/editor.comment-style.php
 msgid "Red (#C00000)"
@@ -647,7 +647,7 @@ msgstr "Orange"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Purple"
-msgstr "Purple"
+msgstr "Lila"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Red"
@@ -1198,7 +1198,7 @@ msgstr "Standardgrafen"
 
 #: setup.php
 msgid "Time Graph View"
-msgstr "Time Graph View"
+msgstr "Tidsstyrd grafvy"
 
 #: setup.php
 msgid "Page style"
@@ -1605,7 +1605,7 @@ msgstr "Lägg till<br>Anteckning"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Position<br>Legend"
-msgstr "Position<br>Legend"
+msgstr "Position<br>Teckenförklaring"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Position<br>Timestamp"
@@ -2439,7 +2439,7 @@ msgstr "Sorteringsordning"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Order"
-msgstr "Order"
+msgstr "Ordning"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Accessible By"
@@ -2996,7 +2996,7 @@ msgstr "(miniatyrbild för kartan har inte skapats ännu)"
 
 #: weathermap-cacti-plugin.php
 msgid "(Live View)"
-msgstr "(Live View)"
+msgstr "(Livevy)"
 
 #: weathermap-cacti-plugin.php
 msgid "You Have No Maps"
