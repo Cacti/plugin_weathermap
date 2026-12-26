@@ -4,457 +4,402 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-16 14:57-0500\n"
-"PO-Revision-Date: 2024-07-21 16:40-0400\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: sv_SE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.4\n"
+msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:57-0500\nPO-Revision-Date: 2026-12-26 12:11+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/weathermap/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: lib/editor.actions.php lib/editor.assets.php lib/editor.inc.php
 msgid "Choose a PNG, JPG or GIF file up to 5 MB."
-msgstr ""
+msgstr "Välj en PNG, JPG eller GIF-fil upp till 5 MB."
 
 #: lib/editor.actions.php
 msgid "Use POST to save changes."
-msgstr ""
+msgstr "Använd POST för att spara ändringar."
 
 #: lib/editor.actions.php lib/editor.inc.php
 msgid "This map has changed since you opened it. Reload the editor before saving your changes."
-msgstr ""
+msgstr "Den här kartan har ändrats sedan du öppnade den. Ladda om redigeraren innan du sparar dina ändringar."
 
 #: lib/editor.actions.php
 msgid "Cannot read the map configuration."
-msgstr ""
+msgstr "Kan inte läsa kartkonfigurationen."
 
 #: lib/editor.actions.php lib/editor.assets.php lib/editor.history.php
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Could not lock map configurations."
-msgstr ""
+msgstr "Kan inte låsa kartkonfigurationerna."
 
 #: lib/editor.actions.php
 msgid "This image is still referenced by a map configuration."
-msgstr ""
+msgstr "Detta bild är fortfarande refererat av en kartkonfiguration."
 
 #: lib/editor.actions.php
 msgid "Could not delete the image."
-msgstr ""
+msgstr "Kan inte ta bort bilden."
 
 #: lib/editor.actions.php
 msgid "Invalid colour settings."
-msgstr ""
+msgstr "Ogiltiga färginställningar."
 
 #: lib/editor.actions.php weathermap-cacti-plugin-mgmt.php
 msgid "Could not save the map configuration."
-msgstr ""
+msgstr "Kan inte spara kartkonfigurationen."
 
 #: lib/editor.assets.php
 msgid "Invalid image category."
-msgstr ""
+msgstr "Ogiltig bildkategorier."
 
 #: lib/editor.assets.php
 msgid "Symbolic links cannot be managed here."
-msgstr ""
+msgstr "Symboliska länkar kan inte hanteras här."
 
 #: lib/editor.assets.php
-#, fuzzy
-#| msgid "Background Image Filename"
 msgid "Invalid image filename."
-msgstr "Bakgrundsbild Filnamn"
+msgstr "Ogiltigt bildfilnamn."
 
 #: lib/editor.assets.php
 msgid "Cannot check configuration references."
-msgstr ""
+msgstr "Kan inte kontrollera konfigurationsreferenser."
 
 #: lib/editor.assets.php
 msgid "Too many included configurations to check."
-msgstr ""
+msgstr "För många inkluderade konfigurationer att kontrollera."
 
 #: lib/editor.assets.php
 msgid "The image directory is not writable."
-msgstr ""
+msgstr "Bildkatalogen är inte skrivbar."
 
 #: lib/editor.assets.php
 msgid "Choose a PNG, JPG or GIF image up to 4 million pixels."
-msgstr ""
+msgstr "Välj en PNG, JPG eller GIF-bild upp till 4 miljoner pixlar."
 
 #: lib/editor.assets.php
 msgid "The image could not be read."
-msgstr ""
+msgstr "Bilden kunde inte läsas."
 
 #: lib/editor.assets.php
 msgid "Could not reserve an image filename."
-msgstr ""
+msgstr "Kunde inte reservera ett bildfilnamn."
 
 #: lib/editor.assets.php
 msgid "Could not save the image."
-msgstr ""
+msgstr "Kunde inte spara bilden."
 
 #: lib/editor.colours.php
 msgid "Choose a valid colour."
-msgstr ""
+msgstr "Välj en giltig färg."
 
 #: lib/editor.colours.php
 msgid "Invalid pulse setting."
-msgstr ""
+msgstr "Ogiltig pulsinställning."
 
 #: lib/editor.colours.php
 msgid "The background needs a solid colour."
-msgstr ""
+msgstr "Bakgrunden kräver en fast färg."
 
 #: lib/editor.colours.php
 msgid "Keep between 1 and 200 scale rows."
-msgstr ""
+msgstr "Behåll mellan 1 och 200 skala-rader."
 
 #: lib/editor.colours.php
 #, php-format
 msgid "Scale %s is defined in an included configuration and is read-only here. Edit its source file instead."
-msgstr ""
+msgstr "Skalan %s är definierad i en inkluderad konfiguration och är här endast läsbar. Redigera istället källfilen."
 
 #: lib/editor.colours.php
 msgid "Invalid scale name."
-msgstr ""
+msgstr "Ogiltigt skalanamn."
 
 #: lib/editor.colours.php
 msgid "Invalid scale range."
-msgstr ""
+msgstr "Ogiltig skalaromfattning."
 
 #: lib/editor.colours.php
 msgid "Range start must be no greater than its end."
-msgstr ""
+msgstr "Startvärdet får inte vara större än slutvärdet."
 
 #: lib/editor.colours.php
 msgid "Invalid scale label."
-msgstr ""
+msgstr "Ogiltig skalaetikett."
 
 #: lib/editor.colours.php
 msgid "A solid colour label cannot begin with three integers. Add a word first or choose a gradient end colour."
-msgstr ""
+msgstr "En fast färgetikett kan inte börja med tre heltal. Lägg till ett ord först eller välj en gradientens slutfärg."
 
 #: lib/editor.colours.php
 msgid "Scale bounds need values that can be saved without rounding. Use up to six decimal places and exact bandwidth units."
-msgstr ""
+msgstr "Skalabegränsningar kräver värden som kan sparas utan avrundning. Använd högst sex decimaler och exakta bandbreddenheter."
 
 #: lib/editor.colours.php
 msgid "Duplicate range in a scale."
-msgstr ""
+msgstr "Dubblett av intervall i en skala."
 
 #: lib/editor.colours.php
 msgid "Gradients need two colours."
-msgstr ""
+msgstr "Gradienter kräver två färger."
 
 #: lib/editor.colours.php
 msgid "Keep at least one DEFAULT traffic range."
-msgstr ""
+msgstr "Behåll minst en standardtrafikintervall."
 
 #: lib/editor.colours.php
 #, php-format
 msgid "A map object still uses scale %s."
-msgstr ""
+msgstr "Ett kartobjekt använder fortfarande skala %s."
 
 #: lib/editor.comment-style.php
 #, php-format
 msgid "%s — %s pt (font %s)"
-msgstr ""
+msgstr "%s — %s pt (typsnitt %s)"
 
 #: lib/editor.comment-style.php
 msgid "Blue (#0000FF)"
-msgstr ""
+msgstr "Blue (#0000FF)"
 
 #: lib/editor.comment-style.php
 msgid "Dark blue (#003366)"
-msgstr ""
+msgstr "Mörk blå (#003366)"
 
 #: lib/editor.comment-style.php
 msgid "Royal blue (#0040C0)"
-msgstr ""
+msgstr "Kungblå (#0040C0)"
 
 #: lib/editor.comment-style.php
 msgid "Teal (#007070)"
-msgstr ""
+msgstr "Teal (#007070)"
 
 #: lib/editor.comment-style.php
 msgid "Green (#008000)"
-msgstr ""
+msgstr "Grön (#008000)"
 
 #: lib/editor.comment-style.php
 msgid "Purple (#8000C0)"
-msgstr ""
+msgstr "Lila (#8000C0)"
 
 #: lib/editor.comment-style.php
 msgid "Charcoal (#333333)"
-msgstr ""
+msgstr "Charcoal (#333333)"
 
 #: lib/editor.comment-style.php
 msgid "Red (#C00000)"
-msgstr ""
+msgstr "Röd (#C00000)"
 
 #: lib/editor.comment-style.php
 msgid "Black (#000000)"
-msgstr ""
+msgstr "Svart (#000000)"
 
 #: lib/editor.comment-style.php
 msgid "White (#FFFFFF)"
-msgstr ""
+msgstr "Vit (#FFFFFF)"
 
 #: lib/editor.comment-style.php
 msgid "Automatic contrast with link colour"
-msgstr ""
+msgstr "Automatisk kontrast med länkens färg"
 
 #: lib/editor.comment-style.php
 #, php-format
 msgid "%s — %s pt"
-msgstr ""
+msgstr "%s — %s pt"
 
 #: lib/editor.comment-style.php
 msgid "Bundled fonts"
-msgstr ""
+msgstr "Paketerade teckensnitt"
 
 #: lib/editor.comment-style.php
-#, fuzzy
-#| msgid "Link Label Font"
 msgid "Link Comment Font"
 msgstr "Teckensnitt för länketikett"
 
 #: lib/editor.comment-style.php
 msgid "Link Comment Style"
-msgstr ""
+msgstr "Stil för länketikett"
 
 #: lib/editor.comment-style.php weathermap-cacti-plugin-editor.php
 msgid "Centre"
-msgstr ""
+msgstr "Centrum"
 
 #: lib/editor.comment-style.php
 msgid "Edge"
-msgstr ""
+msgstr "Kant"
 
 #: lib/editor.comment-style.php
 msgid "Edge places comments beside the link; Centre places them over the arrow."
-msgstr ""
+msgstr "Kant placeras kommentarerna bredvid länken; Centrum placeras dem över pilen."
 
 #: lib/editor.comment-style.php
 msgid "Follow link curve"
-msgstr ""
+msgstr "Följer länkens kurva"
 
 #: lib/editor.comment-style.php
-#, fuzzy
 msgid "Link Comments"
-msgstr "Kommentar"
+msgstr "Länkkommentarer"
 
 #: lib/editor.comment-style.php
 msgid "Uses a TrueType font. Tight bends or text longer than the link use straight text."
-msgstr ""
+msgstr "Använder en TrueType-font. Tät böjningar eller text längre än länken använder rät text."
 
 #: lib/editor.comment-style.php
 msgid "Positions along the link: 0% is the first node and 100% is the second. These move the traffic labels, not the comments."
-msgstr ""
+msgstr "Positioner längs länken. 0% är den första noden och 100% är den andra. Dessa flyttar trafiketiketterna, medan kommentarerna ligger kvar."
 
 #: lib/editor.comment-style.php
 msgid "Traffic Label Positions"
-msgstr ""
+msgstr "Trafiketikettpositioner"
 
 #: lib/editor.comment-style.php
 msgid "IN"
-msgstr ""
+msgstr "IN"
 
 #: lib/editor.comment-style.php
 msgid "OUT"
-msgstr ""
+msgstr "UT"
 
 #: lib/editor.comment-style.php
-#, fuzzy
 msgid "Comment Style"
-msgstr "Kommentar"
+msgstr "Kommentarstil"
 
 #: lib/editor.comment-style.php
-#, fuzzy
-#| msgid "Map Defaults"
 msgid "Use map default"
-msgstr "Standardvärden för karta"
+msgstr "Använd kartens standardvärden"
 
 #: lib/editor.comment-style.php
-#, fuzzy
-#| msgid "Create Options"
 msgid "Custom positions"
-msgstr "Skapa alternativ"
+msgstr "Anpassade positioner"
 
 #: lib/editor.config-delete.php
-#, fuzzy, php-format
-#| msgid "Existing Configuration Files"
+#, php-format
 msgid "Delete configuration file %s"
-msgstr "Befintliga konfigurationsfiler"
+msgstr "Ta bort konfigurationsfilen %s"
 
 #: lib/editor.config-delete.php
 #, php-format
 msgid "Are you sure you want to permanently delete the configuration file \"%s\"?"
-msgstr ""
+msgstr "Är du säker på att du vill ta bort konfigurationsfilen \"%s\" permanent?"
 
 #: lib/editor.history.php
 msgid "An active session is required for Undo and Redo."
-msgstr ""
+msgstr "En aktiv session krävs för att använda Återgå och Uppdatera."
 
 #: lib/editor.history.php
 msgid "Could not create private map history storage."
-msgstr ""
+msgstr "Kunde inte skapa privata arkiv för karthistorik."
 
 #: lib/editor.history.php
 msgid "Map history storage is not private."
-msgstr ""
+msgstr "Karthistorikens lagring är inte privat."
 
 #: lib/editor.history.php
 msgid "Invalid map history storage."
-msgstr ""
+msgstr "Ogiltig karthistoriklagring."
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Add User"
 msgid "Add node"
-msgstr "Lägg till användare"
+msgstr "Lägg till nod"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Clone"
 msgid "Clone node"
-msgstr "Klona"
+msgstr "Klona nod"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Delete Node"
 msgid "Delete node"
 msgstr "Ta bort nod"
 
 #: lib/editor.history.php
 msgid "Move node or note"
-msgstr ""
+msgstr "Flytta nod eller anteckning"
 
 #: lib/editor.history.php
 msgid "Add link"
-msgstr ""
+msgstr "Lägg till länk"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Delete Link"
 msgid "Delete link"
 msgstr "Ta bort länk"
 
 #: lib/editor.history.php
 msgid "Move link via point"
-msgstr ""
+msgstr "Flytta länk via punkt"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Tidy"
 msgid "Tidy link"
-msgstr "Städad"
+msgstr "Städad länk"
 
 #: lib/editor.history.php
 msgid "Tidy all links"
-msgstr ""
+msgstr "Städ allt länk"
 
 #: lib/editor.history.php
 msgid "Tidy links"
-msgstr ""
+msgstr "Städ länk"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Edit"
 msgid "Edit note"
-msgstr "Redigera"
+msgstr "Redigera anteckning"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Un-tidy"
 msgid "Untidy links"
-msgstr "Ostädat"
+msgstr "Ostädat länk"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Edit"
 msgid "Edit link"
-msgstr "Redigera"
+msgstr "Redigera länk"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Edit"
 msgid "Edit node"
-msgstr "Redigera"
+msgstr "Redigera nod"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "View Configuration"
 msgid "Edit raw link configuration"
-msgstr "Visningsinställning"
+msgstr "Redigera rå länkinställningar"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "View Configuration"
 msgid "Edit raw node configuration"
-msgstr "Visningsinställning"
+msgstr "Redigera rå nodinställningar"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Map Properties"
 msgid "Edit map properties"
-msgstr "Karta Egenskaper"
+msgstr "Redigera kartegenskaper"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Edit Map"
 msgid "Edit map style"
-msgstr "Redigera Karta"
+msgstr "Redigera kartstil"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Edit Map Groups"
 msgid "Edit map colours"
-msgstr "Redigera kartgrupper"
+msgstr "Redigera kartfärger"
 
 #: lib/editor.history.php
 msgid "Move legend"
-msgstr ""
+msgstr "Flytta legend"
 
 #: lib/editor.history.php
 msgid "Move timestamp"
-msgstr ""
+msgstr "Flytta tidsstämpel"
 
 #: lib/editor.history.php
-#, fuzzy
-#| msgid "Edit Map"
 msgid "Edit map"
-msgstr "Redigera Karta"
+msgstr "Redigera kart"
 
 #: lib/editor.history.php
 msgid "No matching history remains. Reload the editor."
-msgstr ""
+msgstr "Ingen historik finns kvar. Läs in redaktorn igen."
 
 #: lib/editor.history.php
 msgid "Unable to restore this map. A configuration or image may have changed. Reload the editor."
-msgstr ""
+msgstr "Kan inte återställa denna kart. En konfiguration eller bild kan ha ändrats. Läs in redaktorn igen."
 
 #: lib/editor.history.php
 msgid "Invalid history request."
-msgstr ""
+msgstr "Ogiltig historikfråga."
 
 #: lib/editor.history.php
 msgid "This map has changed. Reload the editor before using Undo or Redo."
-msgstr ""
+msgstr "Denna kart har ändrats. Läs in redaktorn innan du använder Återgå eller Upprepa."
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Node Defaults"
 msgid "Next results"
-msgstr "Standardvärden för noder"
+msgstr "Nästa resultat"
 
 #: lib/editor.inc.php
 msgid "Previous results"
-msgstr ""
+msgstr "Föregående resultat"
 
 #: lib/editor.inc.php
 #, php-format
@@ -463,7 +408,7 @@ msgstr "Välkommen till PHP Weathermap %s Editor"
 
 #: lib/editor.inc.php
 msgid "Use the editor to manage nodes, links, notes, colours and image uploads. Edit Raw Configuration provides settings beyond the forms. See the local documentation for workflows and configuration details."
-msgstr ""
+msgstr "Använd redaktorn för att hantera noder, kopplingar, anteckningar, färger och bilduppladdningar. Redigera råkonfiguration ger inställningar utanför formulär. Se lokal dokumentation för arbetsflöden och konfigurationsinformation."
 
 #: lib/editor.inc.php
 msgid "Do you want to:"
@@ -483,13 +428,11 @@ msgstr "Skapa"
 
 #: lib/editor.inc.php
 msgid "Note: filenames must end in .conf and contain no path separators or control characters"
-msgstr ""
+msgstr "Obs! Filnamn måste sluta på .conf och innehålla inga sökvägsskiljetecken eller kontrolltecken"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Create"
 msgid "Create Copy"
-msgstr "Skapa"
+msgstr "Skapa kopia"
 
 #: lib/editor.inc.php
 msgid "Ok"
@@ -533,141 +476,138 @@ msgstr "Klicka på kartan där du vill lägga till en ny nod."
 
 #: lib/editor.inc.php
 msgid "−"
-msgstr ""
+msgstr "−"
 
 #: lib/editor.inc.php
 msgid "No images in this library yet."
-msgstr ""
+msgstr "Inga bilder i biblioteket ännu."
 
 #: lib/editor.inc.php
 msgid "Choose a PNG, JPG or GIF to upload."
-msgstr ""
+msgstr "Välj en PNG, JPG eller GIF att ladda upp."
 
 #: lib/editor.inc.php
 msgid "The request failed. Please try again."
-msgstr ""
+msgstr "Förfrågan misslyckades. Försök igen."
 
 #: lib/editor.inc.php
 msgid "Upload failed."
-msgstr ""
+msgstr "Upladdningen misslyckades."
 
 #: lib/editor.inc.php
 msgid "No gradient"
-msgstr ""
+msgstr "Ingen grad"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Custom colour"
-msgstr ""
+msgstr "Anpassad färg"
 
 #: lib/editor.inc.php
 msgid "Remove range"
-msgstr ""
+msgstr "Ta bort intervall"
 
 #: lib/editor.inc.php
-#, fuzzy, php-format
-#| msgid "Delete User"
+#, php-format
 msgid "Delete %s"
-msgstr "Ta bort användare"
+msgstr "Ta bort %s"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Delete image \"%s\" from the server?"
-msgstr ""
+msgstr "Ta bort bilden \"%s\" från servern?"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Images: %s"
-msgstr ""
+msgstr "Bilder: %s"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Uploaded %s"
-msgstr ""
+msgstr "Uppladdat %s"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Label"
 msgid "Label Only"
-msgstr "Etikett"
+msgstr "Endast etikett"
 
 #: lib/editor.inc.php
 msgid "No background"
-msgstr ""
+msgstr "Ingen bakgrund"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Used by: %s"
-msgstr ""
+msgstr "Används av: %s"
 
 #: lib/editor.inc.php
 msgid "Not used by a map"
-msgstr ""
+msgstr "Används inte av någon kart"
 
 #: lib/editor.inc.php
 msgid "No DEFAULT ranges. See Advanced settings for named scales."
-msgstr ""
+msgstr "Inga standardintervall. Se avancerade inställningar för namngivna skal."
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Custom (%s)"
-msgstr ""
+msgstr "Anpassad (%s)"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Undo"
-msgstr ""
+msgstr "Återställ"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Redo"
-msgstr ""
+msgstr "Återställ"
 
 #: lib/editor.inc.php
 msgid "No map changes to undo or redo."
-msgstr ""
+msgstr "Inga kartändringar att återställa eller återvända till"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Undo: %s steps; Redo: %s steps."
-msgstr ""
+msgstr "Återställ: %s steg; Återvänd: %s steg"
 
 #: lib/editor.inc.php
 msgid "Save or cancel the open dialog before using Undo or Redo."
-msgstr ""
+msgstr "Spara eller avbryt öppnat dialogfönster innan du använder Återställ eller Återvänd"
 
 #: lib/editor.inc.php
 msgid "Undo and Redo require browser session storage."
-msgstr ""
+msgstr "Återställning och återgång kräver browser-sessionslagring."
 
 #: lib/editor.inc.php
 msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
-msgstr ""
+msgstr "Den här karten har en INCLUDE som har hoppats över eftersom filen inte är en .conf-fil i mappen configs eller ligger intill kartan. Sparing skulle förlora vad som definieras i den filen, så ändringar kan inte sparas förrän INCLUDE:et är färdigt."
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Unable to save changes. Please try again."
-msgstr ""
+msgstr "Kan inte spara ändringar. Vänligen försök igen."
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Map Background Colour"
-msgstr ""
+msgstr "Kartens bakgrundsfärg"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Link Border Colour"
-msgstr ""
+msgstr "Länkens gränssnittsfärg"
 
 #: lib/editor.inc.php
 msgid "Scales from included configurations are read-only here. Edit their source files to change them."
-msgstr ""
+msgstr "Skalor från inkluderade konfigurationer är endast läsbara här. Redigera källfilerna för att ändra dem."
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Scale"
-msgstr ""
+msgstr "Skala"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "From (usually %)"
-msgstr ""
+msgstr "Från (vanligtvis %)"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "To (usually %)"
-msgstr ""
+msgstr "Till (vanligtvis %)"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Label"
@@ -675,27 +615,27 @@ msgstr "Etikett"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Colour"
-msgstr ""
+msgstr "Färg"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Gradient End"
-msgstr ""
+msgstr "Gradientens slut"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Black"
-msgstr ""
+msgstr "Svart"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Blue"
-msgstr ""
+msgstr "Blå"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Green"
-msgstr ""
+msgstr "Grön"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Grey"
-msgstr ""
+msgstr "Grå"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "None"
@@ -703,309 +643,286 @@ msgstr "Ingen"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Orange"
-msgstr ""
+msgstr "Orange"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Purple"
-msgstr ""
+msgstr "Purple"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Re-tidy"
 msgid "Red"
-msgstr "Städa om"
+msgstr "Röd"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "White"
-msgstr ""
+msgstr "Vit"
 
 #: lib/editor.inc.php
 msgid "Search icons…"
-msgstr ""
+msgstr "Sök ikoner…"
 
 #: lib/editor.inc.php
 msgid "Search node icons"
-msgstr ""
+msgstr "Sök nodikoner"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Node Actions"
 msgid "Node icons"
-msgstr "Åtgärder för nod"
+msgstr "Nodikoner"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Choose an existing Group"
 msgid "Choose an icon"
-msgstr "Välj en befintlig grupp"
+msgstr "Välj en ikon"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Matching icons: %s"
-msgstr ""
+msgstr "Matchande ikoner: %s"
 
 #: lib/editor.inc.php
 msgid "No matching icons"
-msgstr ""
+msgstr "Inga matchande ikoner"
 
 #: lib/editor.inc.php
 msgid "Current interface"
-msgstr ""
+msgstr "Nuvarande gränssnitt"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Map Settings"
 msgid "Advanced settings"
-msgstr "Kartinställningar"
+msgstr "Avancerade inställningar"
 
 #: lib/editor.inc.php
 msgid "Hide advanced settings"
-msgstr ""
+msgstr "Dölj avancerade inställningar"
 
 #: lib/editor.inc.php
 msgid "Use interface"
-msgstr ""
+msgstr "Använd gränssnitt"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Traffic interface"
-msgstr ""
+msgstr "Trafikgränssnitt"
 
 #: lib/editor.inc.php
 msgid "Search device or interface"
-msgstr ""
+msgstr "Sök enhet eller gränssnitt"
 
 #: lib/editor.inc.php
 msgid "No interface selected"
-msgstr ""
+msgstr "Inget gränssnitt valt"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Click on the map where you would like to add a new node."
 msgid "Click on the map where you would like to add a note."
-msgstr "Klicka på kartan där du vill lägga till en ny nod."
+msgstr "Klicka på kartan där du vill lägga till en notering"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Note"
-msgstr ""
+msgstr "Notering"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Delete Node Confirmation"
 msgid "Delete Note Confirmation"
-msgstr "Ta bort nodbekräftelse"
+msgstr "Ta bort notering bekryftelse"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Delete Node"
 msgid "Delete Note"
-msgstr "Ta bort nod"
+msgstr "Ta bort notering"
 
 #: lib/editor.inc.php
-#, fuzzy, php-format
-#| msgid "Delete Node"
+#, php-format
 msgid "Delete note \"%s\"?"
-msgstr "Ta bort nod"
+msgstr "Ta bort notering \"%s\"?"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Current graph: %s"
-msgstr ""
+msgstr "Nuvarande graf: %s"
 
 #: lib/editor.inc.php
 msgid "Custom configuration — see Advanced settings"
-msgstr ""
+msgstr "Anpassad konfiguration — se Avancerade inställningar"
 
 #: lib/editor.inc.php
 msgid "Choose an interface below"
-msgstr ""
+msgstr "Välj ett gränssnitt nedan"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Bandwidth into %s"
-msgstr ""
+msgstr "Bandbredd in till %s"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Bandwidth out of %s"
-msgstr ""
+msgstr "Bandbredd ut från %s"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Graph %s — data, click destination and hover graph selected. Save to apply."
-msgstr ""
+msgstr "Graf %s — data, klicka på destination och hörna grafen. Spara för att tillämpa."
 
 #: lib/editor.inc.php
 msgid "Shown first on hover. Use interface sets this automatically; change it only for a custom preview URL."
-msgstr ""
+msgstr "Visas först vid hörning. Används gränssnittet för att sätta detta automatiskt; ändra endast för en anpassad förhandsvisning URL."
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Combined traffic from %s sources"
-msgstr ""
+msgstr "Sammanfogad trafik från %s källor"
 
 #: lib/editor.inc.php
 msgid "Traffic source added to the map total. Hover and click graphs are unchanged. Save to apply."
-msgstr ""
+msgstr "Trafikkälla tillagd till sammanställd total. Höj och klicka på grafer är oändrade. Spara för att tillämpa."
 
 #: lib/editor.inc.php
 msgid "This source is already included. Select a different source in this search box to add more."
-msgstr ""
+msgstr "Den här källan är redan inkluderad. Välj en annan källa i detta sökfält för att lägga till fler."
 
 #: lib/editor.inc.php
 msgid "Remove source"
-msgstr ""
+msgstr "Ta bort källa"
 
 #: lib/editor.inc.php
 msgid "Measured source removed. Hover and click graphs are unchanged. Save to apply."
-msgstr ""
+msgstr "Mätta källa borttagen. Höj och klicka på grafer är oändrade. Spara för att tillämpa."
 
 #: lib/editor.inc.php
 msgid "No measured traffic sources selected."
-msgstr ""
+msgstr "Ingen mättrad trafikkälla vald."
 
 #: lib/editor.inc.php
 msgid "Choose an additional interface from the search results above, then click Add traffic source."
-msgstr ""
+msgstr "Välj en tilläggssyfte från sökresultaten ovan, sedan klicka på Lägg till trafikkälla."
 
 #: lib/editor.inc.php
 msgid "Additional interface selected. Add traffic source keeps the primary interface and other sources."
-msgstr ""
+msgstr "Tilläggssyfte valt. Lägg till trafikkälla behåller primära gränssnittet och andra källor."
 
 #: lib/editor.inc.php
 msgid "Primary source — use \"Use interface\" at the top to change"
-msgstr ""
+msgstr "Välj primärt trafikgränssnitt i huvudformuläret först."
 
 #: lib/editor.inc.php
 msgid "Choose the primary traffic interface in the main form first."
-msgstr ""
+msgstr "Välj först den primära trafikgränssnittet i huvudformuläret."
 
 #: lib/editor.inc.php
 msgid "Add additional traffic sources"
-msgstr ""
+msgstr "Lägg till ytterligare trafikkällor"
 
 #: lib/editor.inc.php
 msgid "Adjust traffic label positions, or use custom sources and URLs. Leave sources and URLs unchanged for a normal traffic link."
-msgstr ""
+msgstr "Justera positionen på trafiketikettarna eller använd anpassade källor och URLs. Lämna källor och URLs oförändrade för en vanlig trafiklänk."
 
 #: lib/editor.inc.php
 msgid "Custom traffic sources changed. Save to apply. Hover graphs and click destination are unchanged."
-msgstr ""
+msgstr "Anpassade trafikkällor har ändrats. Spara för att tillämpa. Hovgrafen och klickmål är oförändrade."
 
 #: lib/editor.inc.php
 msgid "One additional image URL maximum. This is the same preview managed under Additional hover graphs."
-msgstr ""
+msgstr "Maximalt en tillkommande bild-URL. Detta är samma förhandsvisning som hanteras under Ytterligare hovgrafen."
 
 #: lib/editor.inc.php
 msgid "Traffic sources"
-msgstr ""
+msgstr "Trafikkällor"
 
 #: lib/editor.inc.php
 msgid "Optional: add other interfaces to the map total. Change the primary interface in the main form; remove extra sources below. Hover and click graphs stay unchanged. A matching aggregate graph must be configured separately in Cacti. Save applies changes."
-msgstr ""
+msgstr "Valfritt: Lägg till andra gränssnitt till mappens total. Ändra det primära gränssnittet i huvudformuläret; ta bort extra källor nedan. Hov- och klickgrafen ändras inte. En matchande aggregerad graf måste konfigureras separat i Cacti. Spara tillämpar ändringar."
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Adding a Group"
 msgid "Additional graph"
-msgstr "Lägga till en grupp"
+msgstr "Ytterligare graf"
 
 #: lib/editor.inc.php
 msgid "No RRD file listed for this graph"
-msgstr ""
+msgstr "Ingen RRD-fil är listad för denna graf"
 
 #: lib/editor.inc.php
 msgid "Custom hover graph"
-msgstr ""
+msgstr "Anpassad hovgraf"
 
 #: lib/editor.inc.php
 msgid "Remove graph"
-msgstr ""
+msgstr "Ta bort graf"
 
 #: lib/editor.inc.php
 msgid "One additional graph maximum. Replace or remove it to choose another."
-msgstr ""
+msgstr "Endast en tilläggsgraf tillåten. Byt ut eller ta bort den för att välja en annan."
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Additional hover graphs"
-msgstr ""
+msgstr "Tilläggsgrafar"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Click to Deactivate"
 msgid "Click destination"
-msgstr "Klicka för att avaktivera"
+msgstr "Klickmål"
 
 #: lib/editor.inc.php
 msgid "Usually leave this set to the traffic graph. Change it only to open a different graph or page when clicking the link. This does not change measured traffic or hover graphs."
-msgstr ""
+msgstr "För att använda detta, lämna det som standard (trafikgrafen). Ändra endast om du vill öppna en annan graf eller sida när du klickar på länken. Detta påverkar inte mätta trafik eller hovgrafar."
 
 #: lib/editor.inc.php
 msgid "Appearance"
-msgstr ""
+msgstr "Utseende"
 
 #: lib/editor.inc.php
 msgid "Capacity, for example 100M or 1G."
-msgstr ""
+msgstr "Kapacitet, till exempel 100M eller 1G."
 
 #: lib/editor.inc.php
 msgid "Text along the link; the percentage sets its position."
-msgstr ""
+msgstr "Text längs länken; procentvärdet bestämmer dess position."
 
 #: lib/editor.inc.php
 msgid "Appearance and comments"
-msgstr ""
+msgstr "Utseende och kommentarer"
 
 #: lib/editor.inc.php
 msgid "Help"
-msgstr ""
+msgstr "Hjälp"
 
 #: lib/editor.inc.php
 msgid "Choose a traffic interface and capacity, then Save. Additional hover graphs adds optional previews. Advanced settings contains custom traffic sources and URLs. Edit Raw Configuration edits map syntax directly."
-msgstr ""
+msgstr "Välj ett trafikgränssnitt och kapacitet, sedan Spara. Ytterligare hovgrafar lägger till valfria förhandsvisningar. Avancerade inställningar innehåller anpassade trafikkällor och URLs. Redigera råkonfiguration redigerar mappens syntax direkt."
 
 #: lib/editor.inc.php
 msgid "Type a device or interface, or browse all"
-msgstr ""
+msgstr "Skriv in en enhet eller gränssnitt, eller bläddra genom alla"
 
 #: lib/editor.inc.php
 msgid "Browse all"
-msgstr ""
+msgstr "Bläddra genom alla"
 
 #: lib/editor.inc.php
 msgid "Choose a primary interface, then click \"Use interface\". Additional sources and hover graphs are kept. Save applies changes."
-msgstr ""
+msgstr "Välj ett huvudgränssnitt, sedan klicka på \"Använd gränssnitt\". Ytterligare källor och hovgrafar behålls. Spara tillämpar ändringar."
 
 #: lib/editor.inc.php
 msgid "Looking up device and interface..."
-msgstr ""
+msgstr "Söker efter enhet och gränssnitt..."
 
 #: lib/editor.inc.php
 msgid "Custom or unavailable interface"
-msgstr ""
+msgstr "Anpassat eller inte tillgängligt gränssnitt"
 
 #: lib/editor.inc.php
 msgid "Interface name unavailable"
-msgstr ""
+msgstr "Gränssnittsnamn tillgängligt"
 
 #: lib/editor.inc.php
 msgid "Display name"
-msgstr ""
+msgstr "Visningsnamn"
 
 #: lib/editor.inc.php
 msgid "Icon"
-msgstr ""
+msgstr "Ikon"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Hover Graph Style"
 msgid "Graph type"
-msgstr "Stil för hovringsdiagram"
+msgstr "Diagramtyp"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Hover Graph URL(s)"
 msgid "Hover graphs"
-msgstr "URL:er för hovringsdiagram"
+msgstr "Höj diagram"
 
 #: lib/editor.inc.php
 msgid "Delete Node"
@@ -1013,77 +930,73 @@ msgstr "Ta bort nod"
 
 #: lib/editor.inc.php
 msgid "For a node used as a label or icon at the end of a link, the main controls are enough. Advanced adds hover graphs such as CPU, memory or traffic, custom click destinations and the internal node ID."
-msgstr ""
+msgstr "För en nod som används som etikett eller ikon vid slutet av en länk är de huvudsakliga kontrollerna tillräckliga. Avancerad funktion lägger till hovringsdiagram som CPU, minne eller trafik, anpassade klickmål och intern nod-ID."
 
 #: lib/editor.inc.php
 msgid "Display name and icon: Choose what appears on the map. Display name position places the name over the icon. Map position (X, Y) sets the node coordinates; Move lets you place the node on the map."
-msgstr ""
+msgstr "Visningsnamn och ikon: Välj vad som visas på kartan. Visningsnamnsposition placeras namnet över ikonen. Kartposition (X, Y) sätter nodens koordinater; Flytta låter dig placera noden på kartan."
 
 #: lib/editor.inc.php
 msgid "Hover graphs: Filter by graph type and search for a graph. Add includes another graph; Replace replaces the existing hover graphs. Save applies your changes."
-msgstr ""
+msgstr "Höver diagram: Filtrera efter diagramtyp och sök efter ett diagram. Lägg till inkluderar ett annat diagram; Ersätt ersätter de befintliga höverdiagrammen. Spara tillämpar dina ändringar."
 
 #: lib/editor.inc.php
 msgid "Advanced: The internal name identifies the node in the map configuration. Info URLs set the click destination; Hover Graph URLs set the images shown on hover. Use these for custom destinations or external graphs."
-msgstr ""
+msgstr "Avancerat: Intern namn identifierar noden i kartkonfigurationen. Info-URL:er anger destinationen vid klick; Höverdiagram-URL:er anger bilderna som visas vid höver. Använd detta för anpassade destinationer eller externa diagram."
 
 #: lib/editor.inc.php
 msgid "Search device or graph"
-msgstr ""
+msgstr "Sök enhet eller diagram"
 
 #: lib/editor.inc.php
-#, fuzzy, php-format
-#| msgid "Hover Graph URL(s)"
+#, php-format
 msgid "Hover graphs: %s"
-msgstr "URL:er för hovringsdiagram"
+msgstr "Höver diagram: %s"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "Thumbnail Graphs"
 msgid "unavailable graph"
-msgstr "Miniatyrdiagram"
+msgstr "tillgängligt diagram"
 
 #: lib/editor.inc.php
 msgid "custom images"
-msgstr ""
+msgstr "anpassade bilder"
 
 #: lib/editor.inc.php
 msgid "No hover graphs configured"
-msgstr ""
+msgstr "Inga höverdiagram konfigurerade"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Internal link ID: %s"
-msgstr ""
+msgstr "Inre länk-ID: %s"
 
 #: lib/editor.inc.php
-#, fuzzy, php-format
-#| msgid "Node Actions"
+#, php-format
 msgid "Node: %s"
-msgstr "Åtgärder för nod"
+msgstr "Nod: %s"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Remove the link between %1$s and %2$s?"
-msgstr ""
+msgstr "Ta bort länken mellan %1$s och %2$s?"
 
 #: lib/editor.inc.php
 msgid "The nodes and Cacti graphs will remain."
-msgstr ""
+msgstr "Noderna och Cacti-diagramen kommer att förbliva."
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Delete %s from this map?"
-msgstr ""
+msgstr "Ta bort %s från detta kartor?"
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Connected links to remove: %s."
-msgstr ""
+msgstr "Förbundna länkar att ta bort: %s."
 
 #: lib/editor.inc.php
 msgid "The Cacti device and its graphs will remain."
-msgstr ""
+msgstr "Cacti-enheten och dess grafer kommer att förbliva."
 
 #: lib/editor.inc.php
 msgid "WARNING: Pressing 'Delete Node' will delete this Node."
@@ -1131,15 +1044,13 @@ msgid "Clone"
 msgstr "Klona"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "View Configuration"
 msgid "Edit Raw Configuration"
-msgstr "Visningsinställning"
+msgstr "Redigera råkonfiguration"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Delete"
-msgstr "Radera"
+msgstr "Ta bort"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Via"
@@ -1234,18 +1145,14 @@ msgid "This is where help appears for nodes"
 msgstr "Det är här hjälpen visas för noder"
 
 #: lib/editor.inc.php
-#, fuzzy
-#| msgid "or click a Node or Link to edit it's properties"
 msgid "or click a Node or Link to edit its properties"
 msgstr "eller klicka på en nod eller länk för att redigera dess egenskaper"
 
 #: lib/viewer.controls.php weathermap-cacti-plugin-mgmt.php
 msgid "Docs"
-msgstr ""
+msgstr "Dokument"
 
 #: lib/viewer.controls.php
-#, fuzzy
-#| msgid "Manage Weathermap"
 msgid "Manage Weathermaps"
 msgstr "Hantera väderkarta"
 
@@ -1259,7 +1166,7 @@ msgstr "Mappning Behörigheter"
 
 #: lib/viewer.controls.php setup.php
 msgid "Edit Map"
-msgstr "Redigera Karta"
+msgstr "Redigera kart"
 
 #: setup.php
 msgid "Weathermap"
@@ -1270,32 +1177,28 @@ msgid "Network Weathermap"
 msgstr "Väderkarta för nätverk"
 
 #: setup.php
-#, fuzzy
-#| msgid "Debug"
 msgid "Debug Mode"
-msgstr "Debugg"
+msgstr "Debug-modus"
 
 #: setup.php
 msgid "If you wish to see detailed status information in your Cacti log about the weathermap generation process, check this box."
-msgstr ""
+msgstr "Om du vill se detaljerad statusinformation i din Cacti-logg om väderkartans generering, markera detta kast."
 
 #: setup.php
-#, fuzzy
-#| msgid "Info URL(s)"
 msgid "Info URL Style"
-msgstr "Webbadress(er) för info"
+msgstr "Info-URL-stil"
 
 #: setup.php
 msgid "When adding Graphs for a Node or Link, what click through do you wish to redirect to using the Info URL?  If using the Standard Graph View, you can have multiple Graphs.  For the Time Graph View, you may only have one Graph."
-msgstr ""
+msgstr "När du lägger till grafer för en nod eller en länk, till vilken webbsida vill du riktas när du klickar på info-länken? Om du använder standardgrafen kan du ha flera grafer. För tidsgrafen kan du endast ha en graf."
 
 #: setup.php
 msgid "Standard Graph View"
-msgstr ""
+msgstr "Standardgrafen"
 
 #: setup.php
 msgid "Time Graph View"
-msgstr ""
+msgstr "Time Graph View"
 
 #: setup.php
 msgid "Page style"
@@ -1330,8 +1233,6 @@ msgid "Hover Graph Default Width"
 msgstr "Standardbredd för hovringsdiagram"
 
 #: setup.php
-#, fuzzy
-#| msgid "The default width of the RRDtool Graphs that appear when you over on a Link."
 msgid "The default width of the RRDtool Graphs that appear when you hover on a Link."
 msgstr "Standardbredden på RRDtool-graferna som visas när du tittar på en länk."
 
@@ -1340,20 +1241,16 @@ msgid "Hover Graph Default Height"
 msgstr "Standardhöjd för hovringsdiagram"
 
 #: setup.php
-#, fuzzy
-#| msgid "The default height of the RRDtool Graphs that appear when you over on a Link."
 msgid "The default height of the RRDtool Graphs that appear when you hover on a Link."
-msgstr "Standardhöjden för RRDtool-graferna som visas när du tittar på en länk."
+msgstr "Standardhöjden för RRDtool-graferna som visas när du häller över en länk."
 
 #: setup.php
 msgid "Hover Graph Style"
 msgstr "Stil för hovringsdiagram"
 
 #: setup.php
-#, fuzzy
-#| msgid "When hovering over the Links or Nodes, what style of Graph would you like displayed?"
 msgid "When hovering over the Links or Nodes, what style of Graph is to be displayed?"
-msgstr "När du håller muspekaren över länkarna eller noderna, vilken typ av graf vill du visa?"
+msgstr "När du häller över länkarna eller noderna, vilken typ av graf ska visas?"
 
 #: setup.php
 msgid "Thumbnail Graphs"
@@ -1365,11 +1262,11 @@ msgstr "Fullständiga grafer"
 
 #: setup.php
 msgid "Map Processing Timeout"
-msgstr ""
+msgstr "Mapbearbetningstidsgräns"
 
 #: setup.php
 msgid "How much time should be allowed before timing out the periodic map generation process."
-msgstr ""
+msgstr "Hur mycket tid ska tillåtas innan periodiskt generering av kartan avslutas?"
 
 #: setup.php
 #, php-format
@@ -1521,11 +1418,11 @@ msgstr "Hantera väderkarta"
 
 #: setup.php
 msgid "General Administration"
-msgstr "Allmän administration u Stöd till transaktioner Jürgen MOEHRKE"
+msgstr "Allmän administration"
 
 #: setup.php
 msgid "Normal User"
-msgstr "Normal användare"
+msgstr "Vanlig användare"
 
 #: setup.php weathermap-cacti-plugin.php
 #, php-format
@@ -1653,18 +1550,14 @@ msgid "Group Admin Delete"
 msgstr "Ta bort gruppadministratör"
 
 #: setup.php
-#, fuzzy
-#| msgid "Management"
 msgid "Manage"
-msgstr "Hantering"
+msgstr "Hantera"
 
 #: setup.php weathermap-cacti-plugin-mgmt.php
 msgid "Settings"
 msgstr "Inställningar"
 
 #: setup.php
-#, fuzzy
-#| msgid "Automatic"
 msgid "Automatically cycle"
 msgstr "Automatiskt"
 
@@ -1687,16 +1580,12 @@ msgid "PHP Weathermap Editor %s"
 msgstr "PHP Weathermap Editor %s"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Return to Main Page"
 msgid "Return to Map"
-msgstr "Tillbaka till huvudsidan"
+msgstr "Tillbaka till kartan"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Return to Main Page"
 msgid "Return to Manage"
-msgstr "Tillbaka till huvudsidan"
+msgstr "Tillbaka till hantering"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Change<br>File"
@@ -1711,10 +1600,8 @@ msgid "Add<br>Link"
 msgstr "Addera<br>Länk"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Add<br>Node"
 msgid "Add<br>Note"
-msgstr "Addera<br>Nod"
+msgstr "Lägg till<br>Anteckning"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Position<br>Legend"
@@ -1749,14 +1636,12 @@ msgid "Position<br>---, ---"
 msgstr "Position<br>---, ---"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Select a menu item or either right-click or click on a Node or Link to edit it's properties"
 msgid "Select a menu item or either right-click or click on a Node or Link to edit its properties"
 msgstr "Välj ett menyalternativ eller högerklicka eller klicka på en nod eller länk för att redigera dess egenskaper"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Debug"
-msgstr "Debugg"
+msgstr "debug"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Re-tidy ALL"
@@ -1791,9 +1676,8 @@ msgid "param2"
 msgstr "param2"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
 msgid "debug"
-msgstr "Debugg"
+msgstr "debug"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "See config"
@@ -1801,29 +1685,27 @@ msgstr "Se konfiguration"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Left"
-msgstr ""
+msgstr "Vänster"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Right"
-msgstr ""
+msgstr "Höger"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Text alignment"
-msgstr ""
+msgstr "Textjustering"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Node Font"
 msgid "Font"
-msgstr "Teckensnitt för Node"
+msgstr "Teckensnitt"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Note colour"
-msgstr ""
+msgstr "Notatfärg"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Save"
@@ -1835,7 +1717,7 @@ msgstr "Egenskaper för nod"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Map position (X, Y)"
-msgstr ""
+msgstr "Kartposition (X, Y)"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Internal Name"
@@ -1843,25 +1725,23 @@ msgstr "Internt namn"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Bottom"
-msgstr ""
+msgstr "Botten"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "View Configuration"
 msgid "Custom (raw configuration)"
-msgstr "Visningsinställning"
+msgstr "Anpassad (riktningskonfiguration)"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Display name position"
-msgstr ""
+msgstr "Position för namnvisning"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Middle"
-msgstr ""
+msgstr "Mellan"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Top"
-msgstr ""
+msgstr "Topp"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Icon Filename"
@@ -1889,7 +1769,7 @@ msgstr "Väljare för diagram"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "You can modify the Weathermap Node from here.  The Position columns are the X,Y position on the Map.  The Internal Name is the unique ID given to the Node.  The Label is the external name of the Node that you provide to users.  The Icon Filename is the Graphic that you want to represent the Node Object.  The INFO URL is a link that you can provide when clicking on the active Map Node.  The Hover Graph URL's are Cacti or other Graphs URL's that can will appear when hovering over the Node.  The Graph Selector is a helper for selecting Cacti Graphs for the Graph URL's.   There are several other Node properties possible.  However, today we are only supporting those included above."
-msgstr "Du kan ändra väderkartans nod härifrån.  Positionskolumnerna är X,Y-positionen på kartan.  Det interna namnet är det unika ID som ges till noden.  Etiketten är det externa namnet på noden som du tillhandahåller användarna.  Ikonens filnamn är den bild som du vill ska representera nodobjektet.  INFO-URL:en är en länk som du kan ange när du klickar på den aktiva kartnoden.  Hover Graph-URL:erna är kaktusar eller andra graf-URL:er som kan visas när du håller muspekaren över noden.  Grafväljaren är en hjälpare för att välja kaktusdiagram för grafens URL:er.   Det finns flera andra möjliga Node-egenskaper.  Men idag stöder vi bara de som ingår ovan."
+msgstr "Du kan ändra väderkartans nod härifrån.  Positionskolumnerna är X,Y-positionen på kartan.  Det interna namnet är det unika ID som ges till noden.  Etiketten är det externa namnet på noden som du tillhandahåller användarna.  Ikonens filnamn är den bild som du vill ska representera nodobjektet.  INFO-URL:en är en länk som du kan ange när du klickar på den aktiva kartnoden.  Hover Graph-URL:erna är Cacti eller andra graf-URL:er som kan visas när du håller muspekaren över noden.  Grafväljaren är en hjälpare för att välja kaktusdiagram för grafens URL:er.   Det finns flera andra möjliga Node-egenskaper.  Men idag stöder vi bara de som ingår ovan."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Link Properties"
@@ -1897,37 +1777,31 @@ msgstr "Egenskaper för länk"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Into"
-msgstr ""
+msgstr "Inuti"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Default Link Bandwidth"
 msgid "Maximum Bandwidth"
-msgstr "Standardbandbredd för länkar"
+msgstr "Maximal bandbredd"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Out of"
-msgstr ""
+msgstr "Utanför"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Map Style"
 msgid "Via Style"
 msgstr "Kartstil"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Curved"
-msgstr ""
+msgstr "Böjda"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Angled"
-msgstr ""
+msgstr "Vinklade"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Data Source(s)"
 msgid "Measured traffic source(s)"
-msgstr "Datakällor"
+msgstr "Mätta trafikkälla eller källor"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Data Source Selector"
@@ -1935,7 +1809,7 @@ msgstr "Väljare för datakälla"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Add traffic source"
-msgstr ""
+msgstr "Lägg till trafikkälla"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Link Width"
@@ -1943,54 +1817,47 @@ msgstr "Länkbredd"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Click destination URL"
-msgstr ""
+msgstr "Klicka på destinationens URL"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Hover Graph URL(s)"
 msgid "Main hover graph URL"
-msgstr "URL:er för hovringsdiagram"
+msgstr "Huvudhovringsdiagram-URL"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Shown first. Set by Use interface; additional graphs appear below it."
-msgstr ""
+msgstr "Visas först. Ställs in genom att använda gränssnitt; ytterligare diagram visas under det här."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Show up to two hover graphs: the main traffic graph and one additional CPU, latency or other preview. Replace changes only the additional graph."
-msgstr ""
+msgstr "Visar upp till två hovringsdiagram: huvudtrafikdiagram och ett ytterligare diagram med CPU, fördröjning eller annan förhandsvisning. Ändringar ersätter endast det ytterligare diagrammet."
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Hover Graph URL(s)"
 msgid "Additional graph URL(s)"
-msgstr "URL:er för hovringsdiagram"
+msgstr "Ytterligare diagram-URL:er"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Hover Graph URL(s)"
 msgid "Additional hover graph URLs"
-msgstr "URL:er för hovringsdiagram"
+msgstr "Ytterligare hovringsdiagram-URL:er"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Filter by graph type"
-msgstr ""
+msgstr "Filter efter graftyp"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Choose hover graph"
-msgstr ""
+msgstr "Välj graf för hov"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Add hover graph"
-msgstr ""
+msgstr "Lägg till graf för hov"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Replace hover graphs"
-msgstr ""
+msgstr "Ersätt graf för hov"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
 msgid "IN Comment"
-msgstr "Kommentar"
+msgstr "IN Kommentar"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "OUT Comment"
@@ -2007,17 +1874,15 @@ msgid ""
 "<p><strong>Manual sources and URLs:</strong> The source text box edits the complete measured-source list, including the primary source. Click destination URL controls where clicking the map link goes. Main hover graph URL sets the first preview; Additional graph URL(s) accepts one extra image URL. This extra is also managed under Additional hover graphs.</p>\n"
 "<p><strong>Tidy and Via:</strong> Tidy adjusts the link layout. Via lets you place a bend point on the map.</p>\n"
 "<p><strong>Edit Raw Configuration:</strong> Edit the underlying map syntax for settings beyond this form.</p>"
-msgstr ""
+msgstr "<p><strong>Bandbredd:</strong> Sätt kapaciteten som används för att beräkna användning, t.ex. 100M eller 1G. K, M, G och T är stödda. Välj Samma som &quot;In&quot; om båda riktningarna har lika kapacitet.</p>\n<p><strong>Trafikgränssnitt:</strong> Sök efter enhet, port eller beskrivning, eller välj Browse all. Välj ett gränssnitt, sedan klicka på Använd gränssnitt för att sätta primärt mätvärde, klicka på destination och huvudgraf. Ytterligare mätvärden och huvudgrafer behålls.</p>\n<p><strong>Utseende och kommentarer:</strong> Via stilinställningar kan kurva eller vinklar användas för att forma linjer; Link Width styrs tycket på pilar. IN-kommentar och OUT-kommentar lägger till text i varje riktning. Procentvärdet styr positionen på texten längs linjen. Kommentarstil placeras kommentarerna bredvid linjen (Kant) eller över pilen (Mitten); Använd kartstandard följer Kartstil.</p>\n<p><strong>Ytterligare huvudgrafer:</strong> Visar högst två huvudgrafer: den huvudsakliga trafikgrafen och en extra, t.ex. CPU, fördröjning eller ett annat gränssnitt. Filtera efter graftyp för att begränsa valen. Lägg till huvudgraf lägger till den extra grafen; Ersätt huvudgrafer ändrar den; Ta bort graf tar bort den. Huvudtrafikgrafen, mättrafiken och klickdestinationen förblir oförändrade. I visaren öppnas varje Cacti-förhandsvisning som sin egen fullständig graf när den klickas.</p>\n<p><strong>Avancerade inställningar:</strong> Valfria inställningar för att flytta IN/OUT-trafiketiketterna, kombinera mätvärden, ändra klickdestination och ange anpassade huvudgraf-URL:er. Positionen på trafiketiketterna flyttar användningsboxarna längs linjen oberoende av kommentarpositioner. Använd kartstandard följer Kartstil. En vanlig trafiklinje kräver ofta inga ändringar här.</p>\n<p><strong>Kombinera trafikkällor:</strong> Lägg till trafikkälla lägger till ett ytterligare gränssnitt till kartens total, separat för IN och OUT. Ta bort källa tar bort en ytterligare källa. Ändra primära källan genom att använda Använd gränssnitt i toppen. Kombinerad trafik jämförs med konfigurerad bandbredd för att beräkna användning. Inget kombinerat Cacti-graf skapas automatiskt; skapa ett motsvarande aggregerat graf i Cacti och ange dess klick- och huvudgraf-URL:er om behövs. Separata kartlinjer är vanligtvis tydligare för primära och säkerhetskopierade kopplingar.</p>\n<p><strong>Manuella källor och URL:er:</strong> Textfältet för källa redigerar hela listan över mätvärden, inklusive primära källor. Klickdestination URL styr var klick på kartlinjen går. Huvudgraf-URL sätter första förhandsvisningen; Ytterligare graf-URL:er accepterar en extra bild-URL. Den extra grafen hanteras också under Ytterligare huvudgrafer.</p>\n<p><strong>Tidigare och Via:</strong> Tidigare justerar linjelayouten. Via låter dig placera en böjningspunkt på kartan.</p>\n<p><strong>Redigera grundläggande konfiguration:</strong> Redigera underliggande kartsyntax för inställningar som ligger utanför detta formulär.</p>"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Map Properties"
 msgstr "Karta Egenskaper"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Map Defaults"
 msgid "Map Details"
-msgstr "Standardvärden för karta"
+msgstr "Kartens detaljer"
 
 #: weathermap-cacti-plugin-editor.php weathermap-cacti-plugin-mgmt.php
 msgid "Map Title"
@@ -2032,50 +1897,44 @@ msgid "Timestamp Text"
 msgstr "Text för tidsstämpel"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Background Image Filename"
 msgid "Background and Canvas"
-msgstr "Bakgrundsbild Filnamn"
+msgstr "Bakgrund och canvas"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Background Image Filename"
 msgid "Background Image"
-msgstr "Bakgrundsbild Filnamn"
+msgstr "Bakgrundsbild"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "(no images are available)"
-msgstr ""
+msgstr "(inga bilder är tillgängliga)"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "--NO BACKGROUND--"
-msgstr ""
+msgstr "--INGEN BAKGRUND--"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Use Map Background Colour"
-msgstr ""
+msgstr "Använd kartens bakgrundsfärg"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Shown without an image, or through its transparent areas."
-msgstr ""
+msgstr "Visas utan bild eller genom dess transparenta områden."
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Background Image Filename"
 msgid "Background sizing"
-msgstr "Bakgrundsbild Filnamn"
+msgstr "Bakgrundsstorlek"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Fit to map"
-msgstr ""
+msgstr "Passa in till kartan"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Stretch to map"
-msgstr ""
+msgstr "Passa ut till kartan"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Use image size"
-msgstr ""
+msgstr "Använd bilden i storlek"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Map Size"
@@ -2086,10 +1945,8 @@ msgid "pixels"
 msgstr "pixlar"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Default Link Width"
 msgid "Default Link Capacity"
-msgstr "Standardbredd för länkar"
+msgstr "Standardkapacitet för länk"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Default Link Bandwidth"
@@ -2105,7 +1962,7 @@ msgstr "bit/sek ut"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Set the map’s title, legend, timestamp, background and canvas size, plus the default bandwidth for links. Map dimensions are measured in pixels; link appearance defaults are in Map Style."
-msgstr ""
+msgstr "Ställ in kartens titel, legenda, tidsstämpel, bakgrund och canvasstorlek, samt standardbandbredd för länkar. Kartstorlek mäts i pixlar; standardutseende för länkar finns i Kartstil."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Map Style"
@@ -2128,10 +1985,8 @@ msgid "Static HTML"
 msgstr "Statisk HTML"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Style"
 msgid "Key Style"
-msgstr "Stil"
+msgstr "Nyckelstil"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Classic"
@@ -2139,19 +1994,19 @@ msgstr "Klassisk"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Horizontal"
-msgstr ""
+msgstr "Horisontell"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Vertical"
-msgstr ""
+msgstr "Vertikal"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Inverted"
-msgstr ""
+msgstr "Inverterad"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Tags"
-msgstr ""
+msgstr "Taggar"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Legend Font"
@@ -2166,8 +2021,6 @@ msgid "Node Font"
 msgstr "Teckensnitt för Node"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Link Defaults"
 msgid "Link Appearance Defaults"
 msgstr "Standardinställningar för länkar"
 
@@ -2196,192 +2049,168 @@ msgid "Compact"
 msgstr "Kompakt"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Link Label Font"
 msgid "Traffic Label Font"
 msgstr "Teckensnitt för länketikett"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Hover dimensions use pixels. Set 0 for automatic sizing. Width limits the preview size; height is a legacy hint and may not change the displayed height. Graph URLs can specify their own image dimensions."
-msgstr ""
+msgstr "Höjden vid hovning används i pixlar. Sätt 0 för automatisk storlek. Bredd begränsar förhandsvisningens storlek; höjd är en förlåtande hint och kan inte alltid ändra den visade höjden. Graf-URL:er kan ange egna bildstorlekar."
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Node Properties"
 msgid "Node Hover Width (pixels)"
-msgstr "Egenskaper för nod"
+msgstr "Nodens höjd vid hovning (pixlar)"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Node Hover Height (pixels)"
-msgstr ""
+msgstr "Nodens höjd vid hovning (pixlar)"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Link Properties"
 msgid "Link Hover Width (pixels)"
-msgstr "Egenskaper för länk"
+msgstr "Länkens höjd vid hovning (pixlar)"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Link Hover Height (pixels)"
-msgstr ""
+msgstr "Länkens höjd vid hovning (pixlar)"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Manage<br>Colors"
 msgid "Manage Colors"
-msgstr "Förvalta<br>Färger"
+msgstr "Förvalt färger"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Link Properties"
 msgid "Link Appearance"
 msgstr "Egenskaper för länk"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Link Comment Colour"
-msgstr ""
+msgstr "Länkkommentarsfärg"
 
 #: weathermap-cacti-plugin-editor.php
 msgid " Pulse links at 80%+"
-msgstr ""
+msgstr " Pulsera länkar vid 80%+"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Links at 80% utilisation or above pulse in their traffic colour."
-msgstr ""
+msgstr "Länkar med minst 80% nyttjandegrad pulserar i sin trafikfärg."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Traffic Load Colours"
-msgstr ""
+msgstr "Trafikbelastningsfärger"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Colour preset"
-msgstr ""
+msgstr "Färgpreset"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Custom"
-msgstr ""
+msgstr "Anpassad"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Default (Classic)"
-msgstr ""
+msgstr "Standard (klassisk)"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Green / Amber / Red"
-msgstr ""
+msgstr "Grön / amber / röd"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Midwinter Ice"
-msgstr ""
+msgstr "Midvinteris"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Modern Greens"
-msgstr ""
+msgstr "Modern grön"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Ocean Blues"
-msgstr ""
+msgstr "Oceanblå"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Purple / Orange / Red"
-msgstr ""
+msgstr "Purple / orange / red"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Sunrise Amber"
-msgstr ""
+msgstr "Soluppgång amber"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Colours show how much of a link's bandwidth is being used. For example, 75% means three quarters of its capacity."
-msgstr ""
+msgstr "Färgerna visar hur stor del av en länks bandbredd som används. 75% betyder till exempel tre fjärdedelar av kapaciteten."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Presets replace the DEFAULT traffic scale when you Save. Other named scales are kept."
-msgstr ""
+msgstr "Färgpresenter ersätter standardtrafikskalan när du sparar. Andra namngivna skaler behålls."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Each row is a colour range. From and To are its limits, Colour is the fill, and Gradient End blends towards another colour. Label adds optional legend text. Scale names group ranges; DEFAULT is the usual traffic scale. Custom scales can use other units."
-msgstr ""
+msgstr "Varje rad är ett färgintervall. Från och Till är dess gränser, Färg är fyllningen, och Gradient Slut blander sig mot en annan färg. Etikett lägger till valfri legendtext. Skalans namn grupperar intervall; DEFAULT är vanlig trafikskala. Anpassade skalor kan använda andra enheter."
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Add Map"
 msgid "Add range"
-msgstr "Välj Karta"
+msgstr "Lägg till intervall"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Scale ranges use the units configured for each link or node; traffic links normally use percentages."
-msgstr ""
+msgstr "Skalens intervall använder enheterna som är konfigurerade för varje länk eller nod; trafiklänkar använder vanligtvis procent."
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Manage<br>Images"
 msgid "Manage Images"
-msgstr "Förvalta<br>Bilder"
+msgstr "Hantera bilder"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Node Actions"
 msgid "Node Icons"
-msgstr "Åtgärder för nod"
+msgstr "Nodikoner"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Upload Node Icon"
-msgstr ""
+msgstr "Ladda upp nodikon"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Upload node icon"
-msgstr ""
+msgstr "Ladda upp nodikon"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Existing node icons"
-msgstr ""
+msgstr "Existerande nodikoner"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Background Image Filename"
 msgid "Background Images"
-msgstr "Bakgrundsbild Filnamn"
+msgstr "Backgrundsbilder"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Upload Background"
-msgstr ""
+msgstr "Ladda upp bakgrund"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Upload background"
-msgstr ""
+msgstr "Ladda upp bakgrund"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Existing Configuration Files"
 msgid "Existing background images"
-msgstr "Befintliga konfigurationsfiler"
+msgstr "Befintliga bakgrundsbilder"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Close"
-msgstr ""
+msgstr "Stäng"
 
 #: weathermap-cacti-plugin-editor.php
 msgid "PNG, JPG/JPEG or GIF files up to 5 MB and 4 million pixels. GIF uploads use the first frame. Uploads are saved immediately. Images referenced by a map configuration cannot be deleted."
-msgstr ""
+msgstr "PNG, JPG/JPEG eller GIF-filer upp till 5 MB och 4 miljoner pixlar. GIF-uppladdningar använder första ramen. Upladdningar sparas omedelbart. Bilder som används i en kartkonfiguration kan inte tas bort."
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Add the configuration file %s to Weathermap"
 msgid "Edit the raw configuration for this map object."
-msgstr "Lägg till konfigurationsfilen %s i väderkartan"
+msgstr "Redigera den primära konfigurationen för detta kartobjekt."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Advanced: changes are saved directly to the map configuration without syntax validation. Use Properties for the normal editing controls."
-msgstr ""
+msgstr "Avancerat: ändringar sparas direkt i kartkonfigurationen utan syntaxkontroll. Använd Egenskaper för vanliga redigeringskontroller."
 
 #: weathermap-cacti-plugin-editor.php
 msgid "Overlays"
-msgstr ""
+msgstr "Överlageringar"
 
 #: weathermap-cacti-plugin-editor.php
-#, fuzzy
-#| msgid "Management"
 msgid "Placement"
-msgstr "Hantering"
+msgstr "Placering"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Duplicate"
@@ -2408,19 +2237,18 @@ msgid "No such file."
 msgstr "Misslyckades skriva filen till disken"
 
 #: weathermap-cacti-plugin-mgmt.php
-#, fuzzy, php-format
-#| msgid "Add the configuration file %s to Weathermap"
+#, php-format
 msgid "Configuration file %s deleted."
-msgstr "Lägg till konfigurationsfilen %s i väderkartan"
+msgstr "Konfigurationsfilen %s har raderats."
 
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Configuration file %s is used by a map. Remove that map first."
-msgstr ""
+msgstr "Konfigurationsfilen %s används av en karta. Radera den karten först."
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Unable to delete the configuration file."
-msgstr ""
+msgstr "Kunde inte radera konfigurationsfilen."
 
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
@@ -2429,7 +2257,7 @@ msgstr "Alla kartor har byggts om på %0.2f sekunder!"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Maps are being rendered now. Please try again shortly."
-msgstr ""
+msgstr "Kartor genereras nu. Försök igen snart."
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Editor directory permissions are not correct!"
@@ -2570,7 +2398,7 @@ msgstr "Bygg om alla kartor nu i bakgrunden"
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "You are using the Boost plugin to update RRD files. Because this delays data being written to the files, it causes issues with Weathermap updates. You can resolve this by using Weathermap's 'poller_output' support, which grabs data directly from the poller. %s You can enable that globally by clicking here %s"
-msgstr "Du använder Boost-pluginet för att uppdatera RRD-filer. Eftersom detta fördröjer att data skrivs till filerna orsakar det problem med uppdateringar av väderkartor. Du kan lösa detta genom att använda Weathermaps \"poller_output\"-stöd, som hämtar data direkt från pollern. %s Du kan aktivera det globalt genom att klicka här %s"
+msgstr "Du använder Boost-insticksmodulen för att uppdatera RRD-filer. Eftersom detta fördröjer att data skrivs till filerna orsakar det problem med uppdateringar av väderkartor. Du kan lösa detta genom att använda Weathermaps \"poller_output\"-stöd, som hämtar data direkt från pollern. %s Du kan aktivera det globalt genom att klicka här %s"
 
 #: lib/poller-common.php
 #, php-format
@@ -2579,7 +2407,7 @@ msgstr "Förra gången den kördes slutförde Weathermap INTE körningen. Det mi
 
 #: lib/poller-common.php
 msgid "This <strong>may</strong> have affected other plugins that run during the poller process."
-msgstr "Detta <strong>kan</strong> ha påverkat andra plugin-program som körs under avsökningsprocessen."
+msgstr "Detta <strong>kan</strong> ha påverkat andra insticksmoduler som körs under avsökningsprocessen."
 
 #: lib/poller-common.php
 msgid "You should either disable this Map, or fault-find. Possible causes include memory_limit issues. The log may have more information."
@@ -2675,20 +2503,18 @@ msgid "All Users"
 msgstr "Alla Användare"
 
 #: weathermap-cacti-plugin-mgmt.php
-#, fuzzy, php-format
-#| msgid "%s Groups"
+#, php-format
 msgid "%d Groups"
-msgstr "%sgrupper"
+msgstr "%d Grupper"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "1 Group"
 msgstr "1 Grupp"
 
 #: weathermap-cacti-plugin-mgmt.php
-#, fuzzy, php-format
-#| msgid "%s Users"
+#, php-format
 msgid "%d Users"
-msgstr "%selever"
+msgstr "%d Användare"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "1 User"
@@ -2740,14 +2566,12 @@ msgid "New Map"
 msgstr "Ny karta"
 
 #: weathermap-cacti-plugin-mgmt.php
-#, fuzzy
-#| msgid "Name including the \\.conf"
 msgid "Name including .conf"
-msgstr "Namn inklusive \\.conf"
+msgstr "Namn inklusive .conf"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Optional map title"
-msgstr ""
+msgstr "Valfri titel för kartan"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Source Map"
@@ -2824,10 +2648,8 @@ msgid "Path mismatch"
 msgstr "Matchningsfel för sökväg"
 
 #: weathermap-cacti-plugin-mgmt.php
-#, fuzzy
-#| msgid "Add the configuration file %s to Weathermap"
 msgid "The configuration file is unavailable. Please retry."
-msgstr "Lägg till konfigurationsfilen %s i väderkartan"
+msgstr "Konfigurationsfilen är inte tillgänglig. Försök igen."
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "(No Title)"
@@ -2840,11 +2662,11 @@ msgstr "Den nya kartan med namnet %s kunde inte hitta konfigurationsfilen %s kop
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Could not register the new map."
-msgstr ""
+msgstr "Kunde inte registrera den nya kartan."
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Could not create the map copy. Please try again."
-msgstr ""
+msgstr "Kunde inte skapa en kopia av kartan. Försök igen."
 
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
@@ -2914,7 +2736,7 @@ msgstr "Användargrupp"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "N/A"
-msgstr "N/A"
+msgstr "Inte tillämpligt"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Local"
@@ -3121,11 +2943,11 @@ msgstr "Byt namn"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Unable to delete the last remaining Map Group."
-msgstr ""
+msgstr "Kunde inte ta bort sista kvarvarande kartgruppen."
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Map title is too long. Use at most 4088 bytes after escaping."
-msgstr ""
+msgstr "Kartens titel är för lång. Använd högst 4088 byte efter kodning."
 
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
@@ -3151,10 +2973,9 @@ msgid "You must include a Map File name to Create"
 msgstr "Du måste inkludera ett mappningsfilnamn för att skapa"
 
 #: weathermap-cacti-plugin.php
-#, fuzzy, php-format
-#| msgid "Network Weathermaps"
+#, php-format
 msgid "Network Weathermap named \"%s\""
-msgstr "Väderkartor för nätverk"
+msgstr "Nätverksväderkarta med namn \"%s\""
 
 #: weathermap-cacti-plugin.php
 msgid "This map hasn't been created yet."
@@ -3206,8 +3027,6 @@ msgid "Powered by %s PHP Weathermap Version %s %s"
 msgstr "Drivs av %s PHP Weathermap Version %s %s"
 
 #: weathermap-cacti-plugin.php
-#, fuzzy
-#| msgid "Go to the map management page"
 msgid "Go to the Map Management page"
 msgstr "Gå till sidan för karthantering"
 
@@ -3225,42 +3044,36 @@ msgstr "Alla kartor"
 
 #: weathermap-cacti-plugin.php
 msgid "Stop cycling"
-msgstr ""
+msgstr "Stoppa cykling"
 
 #: weathermap-cacti-plugin.php
-#, fuzzy
-#| msgid "Preview of %s"
 msgid "Previous"
-msgstr "Förhandsgranskning av %s"
+msgstr "Föregående"
 
 #: weathermap-cacti-plugin.php
 msgid "Pause / resume"
-msgstr ""
+msgstr "Paus / fortsätt"
 
 #: weathermap-cacti-plugin.php
 msgid "Next"
-msgstr ""
+msgstr "Nästa"
 
 #: weathermap-cacti-plugin.php
 msgid "Exit full screen"
-msgstr ""
+msgstr "Avsluta fullskärm"
 
 #: weathermap-cacti-plugin.php
-#, fuzzy
-#| msgid "Full Size"
 msgid "Full screen"
-msgstr "Full storlek"
+msgstr "Fullskärm"
 
 #: weathermap-cacti-plugin.php
 #, php-format
 msgid "Next map in %ss"
-msgstr ""
+msgstr "Nästa kart i %s sekunder"
 
 #: weathermap-cacti-plugin.php
-#, fuzzy
-#| msgid "Pause"
 msgid "Paused"
-msgstr "Pausa"
+msgstr "Pausad"
 
 #~ msgid "<b>NOTE:</b> This editor is not finished! There are many features of Weathermap that you will be missing out on if you choose to use the editor only.  These include: curves, node offsets, font definitions, colour changing, per-node/per-link settings and image uploading. You CAN use the editor without damaging these features if you added them by hand, however."
 #~ msgstr "<b>NOT:</b> Den här redigeraren är inte klar! Det finns många funktioner i Weathermap som du kommer att gå miste om om du väljer att bara använda redigeraren.  Dessa inkluderar: kurvor, nodförskjutningar, teckensnittsdefinitioner, färgändring, inställningar per nod/per länk och bilduppladdning. Du KAN dock använda redigeraren utan att skada dessa funktioner om du har lagt till dem för hand."
