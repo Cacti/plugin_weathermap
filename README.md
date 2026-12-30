@@ -126,7 +126,9 @@ with `--help` for its options:
 * `cacti-integrate.php` - populate TARGET, INFOURL, OVERLIBGRAPH and BANDWIDTH
   from Cacti data (`--input`, `--output`, `--target-rrdtool`,
   `--target-dsstats`). Links that have a TARGET are skipped unless
-  `--overwrite-targets` is given, which replaces their targets.
+  `--overwrite-targets` is given, which replaces
+  their targets. A link keeps its targets and bandwidth when one of its interfaces
+  has no data source.
 * `convert-to-dsstats.php` - convert RRDtool targets to DSStats targets, or back
   with `--reverse` (`--input`, `--output`). Only the last value of DSStats has an
   RRDtool counterpart, so targets for averages and peaks stay as they are.

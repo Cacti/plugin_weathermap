@@ -399,10 +399,14 @@ foreach ($map->links as $link) {
 					}
 				}
 
-				// Old targets stay when no data source was found for the link.
-				if (cacti_sizeof($new_targets)) {
-					$map->links[$name]->targets = $new_targets;
+				// A link that has targets is replaced only when every interface was found.
+				if (count($link->targets) && count($new_targets) < count($int_list)) {
+					print '  Kept the targets and the bandwidth of this link' . PHP_EOL;
+
+					continue;
 				}
+
+				$map->links[$name]->targets = $new_targets;
 
 				print '    SPEED ' . $total_speed . PHP_EOL;
 

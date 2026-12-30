@@ -209,7 +209,8 @@ it('converts dsstats targets back to rrdtool targets', function () {
 
 it('replaces the targets of a link with --overwrite-targets and adds a graph link once', function () {
 	$graph  = '/cacti/graph_image.php?local_graph_id=9';
-	$config = "NODE a\n POSITION 10 10\n SET hostname edge-1\nNODE b\n POSITION 90 90\nLINK a-b\n NODES a b\n SET out_interface Gi0/3\n OVERLIBGRAPH $graph\n TARGET 8*dsstats:501:traffic_in:traffic_out\nLINK lost\n NODES a b\n SET out_interface Gi0/9\n TARGET static:1M:2M\n";
+	$config = "NODE a\n POSITION 10 10\n SET hostname edge-1\nNODE b\n POSITION 90 90\nLINK a-b\n NODES a b\n SET out_interface Gi0/3\n OVERLIBGRAPH $graph\n TARGET 8*dsstats:501:traffic_in:traffic_out\nLINK lost\n NODES a b\n SET out_interface Gi0/9\n TARGET static:1M:2M\n BANDWIDTH 5M\n"
+		. "LINK part\n NODES a b\n SET out_interface Gi0/3:::Gi0/9\n TARGET static:3M:4M static:5M:6M\n BANDWIDTH 7M\n";
 
 	for ($run = 1; $run <= 2; $run++) {
 		[$map]  = wm_test_cli_map_script('cacti-integrate.php', $config, ['--overwrite-targets']);
@@ -222,8 +223,11 @@ it('replaces the targets of a link with --overwrite-targets and adds a graph lin
 			expect($map->links['a-b']->overliburl[$direction][0])->toBe($graph);
 		}
 
-		// No data source is known for this interface, so its target stays.
-		expect(array_column($map->links['lost']->targets, 4))->toBe(['static:1M:2M']);
+		// A data source is missing for these links, so they stay complete.
+		expect(array_column($map->links['lost']->targets, 4))->toBe(['static:1M:2M'])
+			->and($map->links['lost']->max_bandwidth_in)->toEqual(5000000);
+		expect(array_column($map->links['part']->targets, 4))->toBe(['static:3M:4M', 'static:5M:6M'])
+			->and($map->links['part']->max_bandwidth_in)->toEqual(7000000);
 	}
 });
 
