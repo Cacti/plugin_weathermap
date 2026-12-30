@@ -20,6 +20,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 * issue#438: Escape the links in the media RSS feed and point them at the plugin directory
 * issue#438: Convert targets again in `convert-to-dsstats.php`; the data source plugins did not load when a script ran outside the plugin directory, and a multiplier of -1 gave an invalid target
 * issue#438: Add graph links and the device address again in `cacti-integrate.php`, and write rrd file targets by default and DSStats targets with `--target-dsstats`, as its help says
+* issue#438: Label the 300 second refresh time of Cycle mode as 5 minutes
 
 --- 2.2.2 ---
 

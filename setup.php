@@ -499,7 +499,7 @@ function weathermap_config_settings() {
 				30  => __('%d Seconds', 30, 'weathermap'),
 				60  => __('%d Minute',  1,  'weathermap'),
 				120 => __('%d Minutes', 2,  'weathermap'),
-				300 => __('%d Minutes', 3,  'weathermap'),
+				300 => __('%d Minutes', 5,  'weathermap'),
 			]
 		],
 		'weathermap_output_format' => [
