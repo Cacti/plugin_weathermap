@@ -55,12 +55,15 @@ function wm_run_feed_page(int $userid, Closure $query): SimpleXMLElement {
 		$GLOBALS[$hook] = $query;
 	}
 
+	$code = tempnam(sys_get_temp_dir(), 'wmfeed');
+	file_put_contents($code, '<?php ' . substr($source, $start, $end - $start));
 	ob_start();
 
 	try {
-		eval(substr($source, $start, $end - $start));
+		include $code;
 	} finally {
-		$items    = (string) ob_get_clean();
+		$items = (string) ob_get_clean();
+		unlink($code);
 		$_SESSION = $session;
 
 		foreach ($hooks as $index => $hook) {
@@ -156,7 +159,7 @@ describe('RSS feed rendering', function () {
 
 		// The grant is a user id, 0 for everyone, or a negated group id.
 		foreach (['everyone' => 0, 'own' => 7, 'group' => -4, 'disabled group' => -5, 'other user' => 8, 'inactive' => 7] as $title => $grant) {
-			$db->prepare('INSERT INTO weathermap_maps SELECT COUNT(*) + 1, COUNT(*) + 1, 1, ?, ?, ?, ? FROM weathermap_maps')->execute([$title === 'inactive' ? '' : 'on', md5($title), $title, $title . '.conf']);
+			$db->prepare('INSERT INTO weathermap_maps SELECT COUNT(*) + 1, COUNT(*) + 1, 1, ?, ?, ?, ? FROM weathermap_maps')->execute([$title === 'inactive' ? '' : 'on', hash('sha256', $title), $title, $title . '.conf']);
 			$db->prepare('INSERT INTO weathermap_auth VALUES (?, ?)')->execute([$db->lastInsertId(), $grant]);
 		}
 
