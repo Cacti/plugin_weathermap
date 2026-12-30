@@ -121,7 +121,9 @@ $map->rrdtool = read_config_option('path_rrdtool');
 
 print 'Reading config from ' . $inputfile . PHP_EOL;
 
-$map->ReadConfig($inputfile);
+if (!weathermap_read_input_map($map, $inputfile)) {
+	exit(1);
+}
 
 // 'Draw' the map, so that we get dimensions for all the nodes
 // and offsets for links are calculated.

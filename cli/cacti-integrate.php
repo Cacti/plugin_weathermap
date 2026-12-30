@@ -171,7 +171,9 @@ $data_template_id = db_fetch_cell_prepared('SELECT id
 
 $map = new WeatherMap;
 
-$map->ReadConfig($inputmapfile);
+if (!weathermap_read_input_map($map, $inputmapfile)) {
+	exit(1);
+}
 
 $fmt_cacti_graph     = $cacti_url . 'graph_image.php?local_graph_id=%d&rra_id=0&graph_nolegend=true&graph_height=100&graph_width=300';
 $fmt_cacti_graphpage = $cacti_url . 'graph.php?rra_id=all&local_graph_id=%d';
@@ -303,6 +305,7 @@ foreach ($map->links as $link) {
 				$int_list     = explode(':::', $tgt_interface);
 				$total_speed  = 0;
 				$total_target =  [];
+				$new_targets  = [];
 
 				foreach ($int_list as $interface) {
 					print '  Interface: ' . $interface . PHP_EOL;
@@ -333,25 +336,17 @@ foreach ($map->links as $link) {
 						$tgt           = str_replace('<path_rra>', $config['rra_path'], $target);
 						$tgt           = $tgt . $ds_names;
 
-						if (!$use_dsstats) {
-							$map->links[$link->name]->targets[] =  [
-								$tgt,
-								'',
-								'',
-								0,
-								$tgt
-							];
-						} else {
+						if ($use_dsstats) {
 							$tgt = "8*dsstats:$local_data_id" . $ds_names;
-
-							$map->links[$link->name]->targets[] =  [
-								$tgt,
-								'',
-								'',
-								0,
-								$tgt
-							];
 						}
+
+						$new_targets[] = [
+							$tgt,
+							'',
+							'',
+							0,
+							$tgt
+						];
 
 						$speed = db_fetch_cell_prepared('SELECT field_value
 							FROM host_snmp_cache
@@ -388,16 +383,25 @@ foreach ($map->links as $link) {
 							print '    INFO ' . $infourl . PHP_EOL;
 							print '    OVER ' . $overlib . PHP_EOL;
 
-							$map->links[$name]->overliburl[IN][]  = $overlib;
-							$map->links[$name]->overliburl[OUT][] = $overlib;
-							$map->links[$name]->infourl[IN]       = $infourl;
-							$map->links[$name]->infourl[OUT]      = $infourl;
+							foreach ([IN, OUT] as $dir) {
+								// The graph is there already when the map was filled in before.
+								if (!in_array($overlib, $map->links[$name]->overliburl[$dir], true)) {
+									$map->links[$name]->overliburl[$dir][] = $overlib;
+								}
+
+								$map->links[$name]->infourl[$dir] = $infourl;
+							}
 						} else {
 							print ' Couldn\'t find a graph that uses this rrd?' . PHP_EOL;
 						}
 					} else {
 						print "  Failed to find RRD file for $tgt_host/$interface" . PHP_EOL;
 					}
+				}
+
+				// Old targets stay when no data source was found for the link.
+				if (cacti_sizeof($new_targets)) {
+					$map->links[$name]->targets = $new_targets;
 				}
 
 				print '    SPEED ' . $total_speed . PHP_EOL;
@@ -466,9 +470,10 @@ function display_help() {
 
 	print PHP_EOL;
 
-	print 'usage: cacti-integrate.php --input=S --output=S [--target-rrdtool] [--target-dsstats]' . PHP_EOL . PHP_EOL;
+	print 'usage: cacti-integrate.php --input=S --output=S [--target-rrdtool] [--target-dsstats] [--overwrite-targets]' . PHP_EOL . PHP_EOL;
 	print ' --output {filename}     -  write new config to this file' . PHP_EOL;
 	print ' --target-rrdtool        -  generate rrd file targets (default)' . PHP_EOL;
 	print ' --target-dsstats        -  generate DSStats targets' . PHP_EOL;
+	print ' --overwrite-targets     -  replace the targets of links that have some already' . PHP_EOL;
 	print ' --debug                 -  enable debugging' . PHP_EOL;
 }

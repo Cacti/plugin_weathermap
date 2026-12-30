@@ -109,6 +109,27 @@ function weathermap_xml_text($text) {
 }
 
 /**
+ * Read the input map of a command line script.
+ *
+ * ReadConfig() gives an empty map when it cannot read the file. A script must
+ * stop then, before it writes that empty map to its output file.
+ *
+ * @param WeatherMap $map      The map to fill.
+ * @param string     $filename The map configuration file.
+ *
+ * @return bool False, with a message on standard error, when the file cannot be read.
+ */
+function weathermap_read_input_map($map, $filename) {
+	if (is_file($filename) && is_readable($filename) && $map->ReadConfig($filename)) {
+		return true;
+	}
+
+	file_put_contents('php://stderr', "Could not read configuration from $filename" . PHP_EOL);
+
+	return false;
+}
+
+/**
  * Build the SQL condition that keeps weathermap_auth rows granting a map to a user.
  *
  * A row grants the map when it names everyone (userid 0), the user, or an

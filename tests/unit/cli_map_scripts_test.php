@@ -28,15 +28,14 @@
  */
 
 /**
- * Run a command line script on a map in a separate Cacti tree.
+ * Run a command line script in a separate Cacti tree, from in.conf to out.conf.
  *
  * @param string   $script  File name in cli/.
- * @param string   $config  Input map.
  * @param string[] $options Extra command line options.
  *
- * @return array{0: WeatherMap, 1: string} The written map and the script's output.
+ * @return array{0: int, 1: string} The exit code and the script's output.
  */
-function wm_test_cli_map_script(string $script, string $config, array $options = []): array {
+function wm_test_run_cli_script(string $script, array $options = []): array {
 	$plugin = dirname(__DIR__, 2);
 	$root   = test()->root;
 	$setup  = [
@@ -64,17 +63,33 @@ function wm_test_cli_map_script(string $script, string $config, array $options =
 		. '$db = new PDO("sqlite::memory:"); $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);'
 		. 'foreach (' . var_export($setup, true) . ' as $sql) $db->exec($sql);'
 		. '$rows = static function ($sql, $params) use ($db) { $query = $db->prepare($sql); $query->execute($params); return $query->fetchAll(PDO::FETCH_ASSOC); };'
+		. '$GLOBALS["__test_db_fetch_assoc"] = static fn () => [["data_source_stats_hourly_last"]];'
 		. '$GLOBALS["__test_db_fetch_row_prepared"] = static fn ($sql, $params) => $rows($sql, $params)[0] ?? [];'
 		. '$GLOBALS["__test_db_fetch_cell_prepared"] = static fn ($sql, $params) => ($row = $rows($sql, $params)) ? reset($row[0]) : "";'
 		. 'require ' . var_export($plugin . '/setup.php', true) . ';';
 
 	file_put_contents($root . '/include/cli_check.php', $check);
 	copy($plugin . '/cli/' . $script, $root . '/plugins/weathermap/cli/' . $script);
-	file_put_contents($root . '/in.conf', $config);
 
 	$command = array_merge([PHP_BINARY, '-d', 'display_errors=1', $root . '/plugins/weathermap/cli/' . $script, '--input=' . $root . '/in.conf', '--output=' . $root . '/out.conf'], $options);
 	exec(implode(' ', array_map('escapeshellarg', $command)) . ' 2>&1', $lines, $status);
-	$output = implode("\n", $lines);
+
+	return [$status, implode("\n", $lines)];
+}
+
+/**
+ * Run a command line script on a map and read the map it writes.
+ *
+ * @param string   $script  File name in cli/.
+ * @param string   $config  Input map.
+ * @param string[] $options Extra command line options.
+ *
+ * @return array{0: WeatherMap, 1: string} The written map and the script's output.
+ */
+function wm_test_cli_map_script(string $script, string $config, array $options = []): array {
+	$root = test()->root;
+	file_put_contents($root . '/in.conf', $config);
+	[$status, $output] = wm_test_run_cli_script($script, $options);
 
 	expect($status)->toBe(0, $output);
 	expect($output)->not->toContain('Warning:');
@@ -137,11 +152,13 @@ it('converts rrdtool targets to dsstats targets with the same multiplier', funct
 	$rrd    = $this->root . '/rra/1/501.rrd:traffic_in:traffic_out';
 	$config = "NODE a\n POSITION 10 10\nNODE b\n POSITION 90 90\n";
 	$expect = [
-		''           => '8*dsstats:501:traffic_in:traffic_out',
-		'-'          => '-8*dsstats:501:traffic_in:traffic_out',
-		'gauge:'     => 'dsstats:501:traffic_in:traffic_out',
-		'-gauge:'    => '-dsstats:501:traffic_in:traffic_out',
-		'scale:0.5:' => '0.500000*dsstats:501:traffic_in:traffic_out',
+		''                   => '8*dsstats:501:traffic_in:traffic_out',
+		'-'                  => '-8*dsstats:501:traffic_in:traffic_out',
+		'gauge:'             => 'dsstats:501:traffic_in:traffic_out',
+		'-gauge:'            => '-dsstats:501:traffic_in:traffic_out',
+		'scale:0.5:'         => '0.5*dsstats:501:traffic_in:traffic_out',
+		'scale:0.000000125:' => '0.000000125*dsstats:501:traffic_in:traffic_out',
+		'-scale:0.1:'        => '-0.1*dsstats:501:traffic_in:traffic_out',
 	];
 
 	foreach (array_keys($expect) as $index => $prefix) {
@@ -156,7 +173,87 @@ it('converts rrdtool targets to dsstats targets with the same multiplier', funct
 	}
 
 	expect($written)->toBe($expect);
-	expect($output)->toContain('5 rrd-based targets, 5 were actually converted.');
+	expect($output)->toContain('7 rrd-based targets, 7 were actually converted.');
+});
+
+it('converts dsstats targets back to rrdtool targets', function () {
+	$names  = ':traffic_in:traffic_out';
+	$rrd    = $this->root . '/rra/1/501.rrd' . $names;
+	$expect = [
+		'8*dsstats:501' . $names           => $rrd,
+		'-8*dsstats:501' . $names          => '-' . $rrd,
+		'dsstats:501' . $names             => 'gauge:' . $rrd,
+		'-dsstats:last:501' . $names       => '-gauge:' . $rrd,
+		'0.000000125*dsstats:501' . $names => 'scale:0.000000125:' . $rrd,
+		'-0.5*dsstats:501' . $names        => '-scale:0.5:' . $rrd,
+		// These have no counterpart: another statistic, an unknown data source, no DSStats.
+		'8*dsstats:dailypeak:501' . $names => '8*dsstats:dailypeak:501' . $names,
+		'8*dsstats:999' . $names            => '8*dsstats:999' . $names,
+		'static:1M:2M'                      => 'static:1M:2M',
+	];
+	$config = "NODE a\n POSITION 10 10\nNODE b\n POSITION 90 90\n";
+
+	foreach (array_keys($expect) as $index => $target) {
+		$config .= "LINK l$index\n NODES a b\n TARGET $target\n";
+	}
+
+	[$map, $output] = wm_test_cli_map_script('convert-to-dsstats.php', $config, ['--reverse']);
+
+	expect(array_values(array_map(static fn ($link) => $link->targets[0][4], array_filter($map->links, static fn ($link) => isset($link->a)))))->toBe(array_values($expect));
+	expect($output)->toContain('8 DSStats-based targets, 6 were actually converted.');
+
+	// A map that reads another statistic by default has no counterpart either.
+	[$map] = wm_test_cli_map_script('convert-to-dsstats.php', "SET dsstats_default_type dailyaverage\n" . $config, ['--reverse']);
+	expect($map->links['l0']->targets[0][4])->toBe('8*dsstats:501' . $names);
+});
+
+it('replaces the targets of a link with --overwrite-targets and adds a graph link once', function () {
+	$graph  = '/cacti/graph_image.php?local_graph_id=9';
+	$config = "NODE a\n POSITION 10 10\n SET hostname edge-1\nNODE b\n POSITION 90 90\nLINK a-b\n NODES a b\n SET out_interface Gi0/3\n OVERLIBGRAPH $graph\n TARGET 8*dsstats:501:traffic_in:traffic_out\nLINK lost\n NODES a b\n SET out_interface Gi0/9\n TARGET static:1M:2M\n";
+
+	for ($run = 1; $run <= 2; $run++) {
+		[$map]  = wm_test_cli_map_script('cacti-integrate.php', $config, ['--overwrite-targets']);
+		$config = (string) file_get_contents($this->root . '/out.conf');
+
+		expect(array_column($map->links['a-b']->targets, 4))->toBe([$this->root . '/rra/1/501.rrd:traffic_in:traffic_out']);
+
+		foreach ([IN, OUT] as $direction) {
+			expect($map->links['a-b']->overliburl[$direction])->toHaveCount(2);
+			expect($map->links['a-b']->overliburl[$direction][0])->toBe($graph);
+		}
+
+		// No data source is known for this interface, so its target stays.
+		expect(array_column($map->links['lost']->targets, 4))->toBe(['static:1M:2M']);
+	}
+});
+
+it('stops without a readable input file and leaves the output file alone', function (string $script, string $input) {
+	file_put_contents($this->root . '/out.conf', "NODE kept\n POSITION 10 10\n");
+
+	if ($input === 'unreadable') {
+		file_put_contents($this->root . '/in.conf', "NODE a\n POSITION 10 10\n");
+		chmod($this->root . '/in.conf', 0);
+
+		if (is_readable($this->root . '/in.conf')) {
+			test()->markTestSkipped('This user can read every file.');
+		}
+	}
+
+	[$status, $output] = wm_test_run_cli_script($script);
+
+	expect($status)->toBe(1);
+	expect($output)->toContain('Could not read configuration from ' . $this->root . '/in.conf')->not->toContain('Wrote');
+	expect(file_get_contents($this->root . '/out.conf'))->toBe("NODE kept\n POSITION 10 10\n");
+})->with(['cacti-integrate.php', 'convert-to-dsstats.php', 'map-tidyup.php'])->with(['missing', 'unreadable']);
+
+it('reads a map file for a command line script', function () {
+	$map = new WeatherMap;
+	expect(weathermap_read_input_map($map, $this->root . '/in.conf'))->toBeFalse();
+	expect(weathermap_read_input_map($map, $this->root))->toBeFalse();
+
+	file_put_contents($this->root . '/in.conf', "NODE a\n POSITION 10 10\n");
+	expect(weathermap_read_input_map($map, $this->root . '/in.conf'))->toBeTrue();
+	expect($map->nodes)->toHaveKey('a');
 });
 
 it('loads the data source plugins from another working directory', function () {
