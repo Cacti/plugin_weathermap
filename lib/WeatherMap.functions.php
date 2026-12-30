@@ -95,6 +95,20 @@ function get_allowed_weathermaps($userid, $group_id = null) {
 }
 
 /**
+ * Prepare text that may hold HTML entities, such as a map title, for XML.
+ *
+ * XML knows only five named entities, so all of them are decoded before the
+ * text is escaped. Characters that XML does not allow are replaced.
+ *
+ * @param string $text Text, with or without HTML entities.
+ *
+ * @return string The text for an XML element.
+ */
+function weathermap_xml_text($text) {
+	return htmlspecialchars(html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_SUBSTITUTE | ENT_DISALLOWED | ENT_XML1, 'UTF-8');
+}
+
+/**
  * Build the SQL condition that keeps weathermap_auth rows granting a map to a user.
  *
  * A row grants the map when it names everyone (userid 0), the user, or an

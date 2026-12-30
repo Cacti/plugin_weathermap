@@ -259,13 +259,9 @@ switch (get_request_var('action')) {
 					$maptitle = __('Map for config file: %s', $map['configfile']);
 				}
 
-				/* The title comes from the map config and is written into the feed's
-				 * XML twice below, so escape it once here rather than at each use. */
-				$maptitle = html_escape($maptitle);
-
 				print '<item>';
 
-				printf('<title>%s</title>', $maptitle);
+				printf('<title>%s</title>', weathermap_xml_text($maptitle));
 
 				/* The description is passed as an argument rather than built into the
 				 * format.  __() substitutes the title itself, so concatenating the result
@@ -277,7 +273,7 @@ switch (get_request_var('action')) {
 					<media:content url="%s"/>
 					<guid isPermaLink="false">%s%s</guid>
 					</item>',
-					__('Network Weathermap named "%s"', $maptitle, 'weathermap'),
+					weathermap_xml_text(__('Network Weathermap named "%s"', $maptitle, 'weathermap')),
 					$linkurl, $thumburl, $bigurl, $config['url_path'], $guid);
 
 				print PHP_EOL;
