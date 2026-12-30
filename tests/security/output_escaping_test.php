@@ -109,7 +109,8 @@ describe('titles interpolated into messages', function () {
 	it('escapes the map title before it reaches the RSS feed', function () {
 		$source = file_get_contents(dirname(__DIR__, 2) . '/weathermap-cacti-plugin.php');
 
-		expect($source)->toContain('$maptitle = html_escape($maptitle);');
+		expect($source)->toContain('<title>%s</title>\', weathermap_xml_text($maptitle)')
+			->toContain('weathermap_xml_text(__(\'Network Weathermap named "%s"\', $maptitle,');
 	});
 
 	it('leaves no unescaped title interpolation in a rendered message', function () {
