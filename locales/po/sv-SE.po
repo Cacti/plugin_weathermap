@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:57-0500\nPO-Revision-Date: 2026-12-27 13:18+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/weathermap/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-16 14:57-0500\nPO-Revision-Date: 2026-12-30 16:23+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/weathermap/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: lib/editor.actions.php lib/editor.assets.php lib/editor.inc.php
 msgid "Choose a PNG, JPG or GIF file up to 5 MB."
@@ -275,7 +275,7 @@ msgstr "Är du säker på att du vill ta bort konfigurationsfilen \"%s\" permane
 
 #: lib/editor.history.php
 msgid "An active session is required for Undo and Redo."
-msgstr "En aktiv session krävs för att använda Återgå och Uppdatera."
+msgstr "En aktiv session krävs för att ångra och göra om."
 
 #: lib/editor.history.php
 msgid "Could not create private map history storage."
@@ -383,7 +383,7 @@ msgstr "Ingen historik finns kvar. Läs in redaktorn igen."
 
 #: lib/editor.history.php
 msgid "Unable to restore this map. A configuration or image may have changed. Reload the editor."
-msgstr "Kan inte återställa denna kart. En konfiguration eller bild kan ha ändrats. Läs in redaktorn igen."
+msgstr "Det gick inte att återställa kartan. En konfiguration eller bild kan ha ändrats. Läs in redigeraren på nytt."
 
 #: lib/editor.history.php
 msgid "Invalid history request."
@@ -391,7 +391,7 @@ msgstr "Ogiltig historikfråga."
 
 #: lib/editor.history.php
 msgid "This map has changed. Reload the editor before using Undo or Redo."
-msgstr "Denna kart har ändrats. Läs in redaktorn innan du använder Återgå eller Upprepa."
+msgstr "Den här kartan har ändrats. Läs in redigeraren på nytt innan du ångrar eller gör om."
 
 #: lib/editor.inc.php
 msgid "Next results"
@@ -554,32 +554,32 @@ msgstr "Anpassad (%s)"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Undo"
-msgstr "Återställ"
+msgstr "Ångra"
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Redo"
-msgstr "Återställ"
+msgstr "Gör om"
 
 #: lib/editor.inc.php
 msgid "No map changes to undo or redo."
-msgstr "Inga kartändringar att återställa eller återvända till"
+msgstr "Inga kartändringar att ångra eller göra om."
 
 #: lib/editor.inc.php
 #, php-format
 msgid "Undo: %s steps; Redo: %s steps."
-msgstr "Återställ: %s steg; Återvänd: %s steg"
+msgstr "Ångra: %s steg. Gör om: %s steg."
 
 #: lib/editor.inc.php
 msgid "Save or cancel the open dialog before using Undo or Redo."
-msgstr "Spara eller avbryt öppnat dialogfönster innan du använder Återställ eller Återvänd"
+msgstr "Spara eller avbryt den öppna dialogrutan innan du ångrar eller gör om."
 
 #: lib/editor.inc.php
 msgid "Undo and Redo require browser session storage."
-msgstr "Återställning och återgång kräver browser-sessionslagring."
+msgstr "För att ångra och göra om krävs sessionslagring i webbläsaren."
 
 #: lib/editor.inc.php
 msgid "This map has an INCLUDE that was skipped because the file is not a .conf file in the configs directory or beside the map. Saving would drop what that file defines, so changes cannot be saved until the INCLUDE is fixed."
-msgstr "Den här karten har en INCLUDE som har hoppats över eftersom filen inte är en .conf-fil i mappen configs eller ligger intill kartan. Sparing skulle förlora vad som definieras i den filen, så ändringar kan inte sparas förrän INCLUDE:et är färdigt."
+msgstr "Kartans INCLUDE har hoppats över eftersom filen inte är en .conf-fil i katalogen configs eller intill kartan. Om du sparar går det som filen definierar förlorat. Ändringar kan därför inte sparas förrän INCLUDE har rättats."
 
 #: lib/editor.inc.php weathermap-cacti-plugin-editor.php
 msgid "Unable to save changes. Please try again."
@@ -798,7 +798,7 @@ msgstr "Tilläggssyfte valt. Lägg till trafikkälla behåller primära gränssn
 
 #: lib/editor.inc.php
 msgid "Primary source — use \"Use interface\" at the top to change"
-msgstr "Välj primärt trafikgränssnitt i huvudformuläret först."
+msgstr "Primär källa – använd ”Använd gränssnitt” högst upp för att ändra den"
 
 #: lib/editor.inc.php
 msgid "Choose the primary traffic interface in the main form first."
@@ -1266,7 +1266,7 @@ msgstr "Mapbearbetningstidsgräns"
 
 #: setup.php
 msgid "How much time should be allowed before timing out the periodic map generation process."
-msgstr "Hur mycket tid ska tillåtas innan periodiskt generering av kartan avslutas?"
+msgstr "Hur lång tid får den återkommande kartgenereringen ta innan den avbryts?"
 
 #: setup.php
 #, php-format
@@ -2234,7 +2234,7 @@ msgstr "Återkalla åtkomst"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "No such file."
-msgstr "Misslyckades skriva filen till disken"
+msgstr "Filen finns inte."
 
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
@@ -2244,7 +2244,7 @@ msgstr "Konfigurationsfilen %s har raderats."
 #: weathermap-cacti-plugin-mgmt.php
 #, php-format
 msgid "Configuration file %s is used by a map. Remove that map first."
-msgstr "Konfigurationsfilen %s används av en karta. Radera den karten först."
+msgstr "Konfigurationsfilen %s används av en karta. Ta bort kartan först."
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Unable to delete the configuration file."
@@ -2463,7 +2463,7 @@ msgstr "Klicka för att starta redigeraren med den här filen"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Check cacti.log for this Map"
-msgstr "Kolla cacti.log för denna karta"
+msgstr "Kontrollera cacti.log för den här kartan"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Click to change group"
@@ -2760,7 +2760,7 @@ msgstr "Tillåtna"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "No Users have Access to this Map"
-msgstr "Inga användare har tillgång till denna karta"
+msgstr "Inga användare har åtkomst till den här kartan"
 
 #: weathermap-cacti-plugin-mgmt.php
 msgid "Global Settings [ All Maps ]"
@@ -2983,7 +2983,7 @@ msgstr "Den här kartan har inte skapats ännu."
 
 #: weathermap-cacti-plugin.php
 msgid "Manage Maps"
-msgstr "Hantera "
+msgstr "Hantera kartor"
 
 #: weathermap-cacti-plugin.php
 #, php-format
