@@ -416,7 +416,7 @@ foreach ($map->links as $link) {
 				$total_speed = array_sum($speeds);
 
 				// The bandwidth and the width stay when the speed of an interface is not known.
-				if ($total_speed == 0 || count($speeds) < count($new_targets)) {
+				if ($total_speed == 0 || count($speeds) < count($int_list)) {
 					print '    SPEED unknown' . PHP_EOL;
 
 					continue;

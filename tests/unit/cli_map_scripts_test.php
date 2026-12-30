@@ -237,7 +237,8 @@ it('replaces the targets of a link with --overwrite-targets and adds a graph lin
 
 it('leaves a kept link as it is and keeps a bandwidth when Cacti has no speed', function () {
 	$config = "NODE a\n POSITION 10 10\n SET hostname edge-1\nNODE b\n POSITION 90 90\nLINK part\n NODES a b\n SET out_interface Gi0/3:::Gi0/9\n TARGET static:3M:4M\n BANDWIDTH 7M\n INFOURL /mine\n"
-		. "LINK slow\n NODES a b\n SET out_interface Gi0/4\n TARGET static:1M:2M\n BANDWIDTH 5M 6M\n WIDTH 9\nLINK both\n NODES a b\n SET out_interface Gi0/3:::Gi0/4\n BANDWIDTH 8M\n";
+		. "LINK slow\n NODES a b\n SET out_interface Gi0/4\n TARGET static:1M:2M\n BANDWIDTH 5M 6M\n WIDTH 9\nLINK both\n NODES a b\n SET out_interface Gi0/3:::Gi0/4\n BANDWIDTH 8M\n"
+		. "LINK half\n NODES a b\n SET out_interface Gi0/3:::Gi0/9\n BANDWIDTH 8M\n WIDTH 9\n";
 
 	[$map] = wm_test_cli_map_script('cacti-integrate.php', $config, ['--overwrite-targets', '--speed-width-map']);
 	$part  = $map->links['part'];
@@ -254,6 +255,9 @@ it('leaves a kept link as it is and keeps a bandwidth when Cacti has no speed', 
 	// The speed of one interface is not the speed of the link.
 	expect($map->links['both']->targets)->toHaveCount(2)
 		->and($map->links['both']->max_bandwidth_in)->toEqual(8000000);
+	expect($map->links['half']->targets)->toHaveCount(1)
+		->and($map->links['half']->max_bandwidth_in)->toEqual(8000000)
+		->and($map->links['half']->width)->toEqual(9);
 });
 
 it('converts to the last value when the map reads averages or peaks by default', function (string $default, string $type) {
