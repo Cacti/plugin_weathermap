@@ -303,7 +303,8 @@ foreach ($map->links as $link) {
 
 			if ($tgt_host != '') {
 				$int_list     = explode(':::', $tgt_interface);
-				$total_speed  = 0;
+				$speeds       = [];
+				$graphs       = [];
 				$total_target =  [];
 				$new_targets  = [];
 
@@ -363,9 +364,9 @@ foreach ($map->links as $link) {
 							[$tgt_host, $snmp_index]);
 
 						if ($hspeed && intval($hspeed) > 20) {
-							$total_speed += ($hspeed * 1000000);
+							$speeds[] = $hspeed * 1000000;
 						} elseif ($speed) {
-							$total_speed += intval($speed);
+							$speeds[] = intval($speed);
 						}
 
 						$graph_id = db_fetch_cell_prepared('SELECT gti.local_graph_id
@@ -383,14 +384,7 @@ foreach ($map->links as $link) {
 							print '    INFO ' . $infourl . PHP_EOL;
 							print '    OVER ' . $overlib . PHP_EOL;
 
-							foreach ([IN, OUT] as $dir) {
-								// The graph is there already when the map was filled in before.
-								if (!in_array($overlib, $map->links[$name]->overliburl[$dir], true)) {
-									$map->links[$name]->overliburl[$dir][] = $overlib;
-								}
-
-								$map->links[$name]->infourl[$dir] = $infourl;
-							}
+							$graphs[$overlib] = $infourl;
 						} else {
 							print ' Couldn\'t find a graph that uses this rrd?' . PHP_EOL;
 						}
@@ -399,14 +393,34 @@ foreach ($map->links as $link) {
 					}
 				}
 
-				// A link that has targets is replaced only when every interface was found.
+				// A link that has targets changes only when every interface was found.
 				if (count($link->targets) && count($new_targets) < count($int_list)) {
-					print '  Kept the targets and the bandwidth of this link' . PHP_EOL;
+					print '  Kept this link as it is' . PHP_EOL;
 
 					continue;
 				}
 
 				$map->links[$name]->targets = $new_targets;
+
+				foreach ($graphs as $overlib => $infourl) {
+					foreach ([IN, OUT] as $dir) {
+						// The graph is there already when the map was filled in before.
+						if (!in_array($overlib, $map->links[$name]->overliburl[$dir], true)) {
+							$map->links[$name]->overliburl[$dir][] = $overlib;
+						}
+
+						$map->links[$name]->infourl[$dir] = $infourl;
+					}
+				}
+
+				$total_speed = array_sum($speeds);
+
+				// The bandwidth and the width stay when the speed of an interface is not known.
+				if ($total_speed == 0 || count($speeds) < count($new_targets)) {
+					print '    SPEED unknown' . PHP_EOL;
+
+					continue;
+				}
 
 				print '    SPEED ' . $total_speed . PHP_EOL;
 

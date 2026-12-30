@@ -53,6 +53,9 @@ function wm_test_run_cli_script(string $script, array $options = []): array {
 		"INSERT INTO data_template_data VALUES (1, 501, '<path_rra>/1/501.rrd')",
 		'INSERT INTO data_template_rrd VALUES (601, 501)',
 		'INSERT INTO graph_templates_item VALUES (1, 701, 601)',
+		"INSERT INTO data_local VALUES (502, 41, 1, 7, '4')",
+		"INSERT INTO data_template_data VALUES (2, 502, '<path_rra>/1/502.rrd')",
+		"INSERT INTO host_snmp_cache VALUES (1, 7, 'ifName', 'Gi0/4', '4')",
 		'INSERT INTO snmp_query VALUES (7)',
 		"INSERT INTO host_snmp_cache VALUES (1, 7, 'ifName', 'Gi0/3', '3'), (1, 7, 'ifSpeed', '1000000000', '3')",
 	];
@@ -184,6 +187,7 @@ it('converts dsstats targets back to rrdtool targets', function () {
 		'-8*dsstats:501' . $names          => '-' . $rrd,
 		'dsstats:501' . $names             => 'gauge:' . $rrd,
 		'-dsstats:last:501' . $names       => '-gauge:' . $rrd,
+		'8*dsstats:wm:501' . $names        => $rrd,
 		'0.000000125*dsstats:501' . $names => 'scale:0.000000125:' . $rrd,
 		'-0.5*dsstats:501' . $names        => '-scale:0.5:' . $rrd,
 		// These have no counterpart: another statistic, an unknown data source, no DSStats.
@@ -200,7 +204,7 @@ it('converts dsstats targets back to rrdtool targets', function () {
 	[$map, $output] = wm_test_cli_map_script('convert-to-dsstats.php', $config, ['--reverse']);
 
 	expect(array_values(array_map(static fn ($link) => $link->targets[0][4], array_filter($map->links, static fn ($link) => isset($link->a)))))->toBe(array_values($expect));
-	expect($output)->toContain('8 DSStats-based targets, 6 were actually converted.');
+	expect($output)->toContain('9 DSStats-based targets, 7 were actually converted.');
 
 	// A map that reads another statistic by default has no counterpart either.
 	[$map] = wm_test_cli_map_script('convert-to-dsstats.php', "SET dsstats_default_type dailyaverage\n" . $config, ['--reverse']);
@@ -230,6 +234,44 @@ it('replaces the targets of a link with --overwrite-targets and adds a graph lin
 			->and($map->links['part']->max_bandwidth_in)->toEqual(7000000);
 	}
 });
+
+it('leaves a kept link as it is and keeps a bandwidth when Cacti has no speed', function () {
+	$config = "NODE a\n POSITION 10 10\n SET hostname edge-1\nNODE b\n POSITION 90 90\nLINK part\n NODES a b\n SET out_interface Gi0/3:::Gi0/9\n TARGET static:3M:4M\n BANDWIDTH 7M\n INFOURL /mine\n"
+		. "LINK slow\n NODES a b\n SET out_interface Gi0/4\n TARGET static:1M:2M\n BANDWIDTH 5M 6M\n WIDTH 9\nLINK both\n NODES a b\n SET out_interface Gi0/3:::Gi0/4\n BANDWIDTH 8M\n";
+
+	[$map] = wm_test_cli_map_script('cacti-integrate.php', $config, ['--overwrite-targets', '--speed-width-map']);
+	$part  = $map->links['part'];
+	$slow  = $map->links['slow'];
+
+	expect(array_column($part->targets, 4))->toBe(['static:3M:4M'])
+		->and($part->infourl[IN])->toBe('/mine')
+		->and($part->overliburl)->toBe([IN => [], OUT => []])
+		->and($part->max_bandwidth_in)->toEqual(7000000);
+	expect(array_column($slow->targets, 4))->toBe([$this->root . '/rra/1/502.rrd:traffic_in:traffic_out'])
+		->and([$slow->max_bandwidth_in, $slow->max_bandwidth_out])->toEqual([5000000, 6000000])
+		->and($slow->width)->toEqual(9);
+
+	// The speed of one interface is not the speed of the link.
+	expect($map->links['both']->targets)->toHaveCount(2)
+		->and($map->links['both']->max_bandwidth_in)->toEqual(8000000);
+});
+
+it('converts to the last value when the map reads averages or peaks by default', function (string $default, string $type) {
+	$rrd    = $this->root . '/rra/1/501.rrd:traffic_in:traffic_out';
+	$header = "SET dsstats_default_type $default\nNODE a\n POSITION 10 10\nNODE b\n POSITION 90 90\nLINK l\n NODES a b\n TARGET ";
+
+	[$map] = wm_test_cli_map_script('convert-to-dsstats.php', $header . $rrd . "\n");
+	$target = $map->links['l']->targets[0][4];
+	expect($target)->toBe("8*dsstats:{$type}501:traffic_in:traffic_out");
+
+	[$map] = wm_test_cli_map_script('convert-to-dsstats.php', $header . $target . "\n", ['--reverse']);
+	expect($map->links['l']->targets[0][4])->toBe($rrd);
+})->with([
+	'average'    => ['dailyaverage', 'last:'],
+	'peak'       => ['weeklypeak', 'last:'],
+	'last value' => ['last', ''],
+	'wm'         => ['wm', ''],
+]);
 
 it('stops without a readable input file and leaves the output file alone', function (string $script, string $input) {
 	file_put_contents($this->root . '/out.conf', "NODE kept\n POSITION 10 10\n");

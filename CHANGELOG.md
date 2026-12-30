@@ -20,7 +20,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 * issue#438: Escape the links in the media RSS feed, point them at the plugin directory, and keep the feed valid when a map title has HTML entities
 * issue#438: Convert targets again in `convert-to-dsstats.php`; the data source plugins did not load when a script ran outside the plugin directory, and a multiplier of -1 gave an invalid target
 * issue#438: Add graph links and the device address again in `cacti-integrate.php`, and write rrd file targets by default and DSStats targets with `--target-dsstats`, as its help says
-* issue#438: Replace the targets of a link with `--overwrite-targets` in `cacti-integrate.php` instead of adding to them, and add a graph link only once
+* issue#438: Replace the targets of a link with `--overwrite-targets` in `cacti-integrate.php` instead of adding to them, add a graph link only once, and keep the bandwidth when Cacti does not know the speed
 * issue#438: Convert DSStats targets back to RRDtool targets with `--reverse` in `convert-to-dsstats.php`, and keep very small multipliers
 * issue#438: Stop with an error in the map command line scripts when the input file cannot be read, and leave the output file alone
 * issue#438: Label the 300 second refresh time of Cycle mode as 5 minutes

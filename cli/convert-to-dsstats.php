@@ -208,7 +208,8 @@ foreach ($allitems as $myobj) {
 							[$db_rrdname]);
 
 						if (cacti_sizeof($results)) {
-							$new_target = sprintf('dsstats:%d:%s:%s', $results['local_data_id'], $dsnames[IN], $dsnames[OUT]);
+							// Name the type when the map reads averages or peaks from a target without one.
+							$new_target = sprintf('dsstats:%s%d:%s:%s', reads_current_value($map->get_hint('dsstats_default_type')) ? '' : 'last:', $results['local_data_id'], $dsnames[IN], $dsnames[OUT]);
 
 							$m = $multiply * $multiplier;
 
@@ -260,6 +261,17 @@ print "Wrote new config to $outputfile" . PHP_EOL;
 print "$totaltargets targets, $candidates " . ($reverse ? 'DSStats' : 'rrd') . "-based targets, $converted were actually converted." . PHP_EOL;
 
 /**
+ * Tell the DSStats types for the current value from averages and peaks.
+ *
+ * @param mixed $type The type in a target or the map's dsstats_default_type setting.
+ *
+ * @return bool
+ */
+function reads_current_value($type) {
+	return in_array((string) $type, ['', 'last', 'wm'], true);
+}
+
+/**
  * Build the RRDtool target that reads the same value as a DSStats target.
  *
  * @param string    $target       DSStats target without its multiplier.
@@ -276,8 +288,7 @@ function convert_dsstats_target($target, $multiplier, $default_type) {
 
 	$type = $matches[1] != '' ? $matches[1] : $default_type;
 
-	// The other types are averages and peaks over a longer time.
-	if (!in_array($type, ['', 'last', 'wm'], true)) {
+	if (!reads_current_value($type)) {
 		wm_warn("ConvertDS: $target can't be converted, type $type has no RRDtool target.");
 
 		return '';
