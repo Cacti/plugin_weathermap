@@ -19,6 +19,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 * issue#426: Answer 403 instead of 500 for the private directories on Apache 2.4 without mod_access_compat
 * issue#438: Escape the links in the media RSS feed and point them at the plugin directory
 * issue#438: Convert targets again in `convert-to-dsstats.php`; the data source plugins did not load when a script ran outside the plugin directory, and a multiplier of -1 gave an invalid target
+* issue#438: Add graph links and the device address again in `cacti-integrate.php`, and write rrd file targets by default and DSStats targets with `--target-dsstats`, as its help says
 
 --- 2.2.2 ---
 

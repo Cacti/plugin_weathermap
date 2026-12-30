@@ -222,7 +222,7 @@ foreach ($map->nodes as $node) {
 				}
 			}
 		} elseif ($hostname != '') {
-			$res3 = db_fetch_row_prepared('SELECT id, description FROM host WHERE description = ?', [$hostname]);
+			$res3 = db_fetch_row_prepared('SELECT id, description, hostname FROM host WHERE description = ?', [$hostname]);
 
 			if ($res3) {
 				$host_id = $res3['id'];
@@ -333,7 +333,7 @@ foreach ($map->links as $link) {
 						$tgt           = str_replace('<path_rra>', $config['rra_path'], $target);
 						$tgt           = $tgt . $ds_names;
 
-						if ($use_dsstats) {
+						if (!$use_dsstats) {
 							$map->links[$link->name]->targets[] =  [
 								$tgt,
 								'',
@@ -374,7 +374,7 @@ foreach ($map->links as $link) {
 						}
 
 						$graph_id = db_fetch_cell_prepared('SELECT gti.local_graph_id
-							FROM graph_templates_item
+							FROM graph_templates_item AS gti
 							INNER JOIN data_template_rrd AS dtr
 							ON gti.task_item_id = dtr.id
 							WHERE local_data_id = ?
@@ -466,7 +466,7 @@ function display_help() {
 
 	print PHP_EOL;
 
-	print 'usage: cacti-integrate.php --input=S --output=S [--target-rrdtool] [--targetdsstats]' . PHP_EOL . PHP_EOL;
+	print 'usage: cacti-integrate.php --input=S --output=S [--target-rrdtool] [--target-dsstats]' . PHP_EOL . PHP_EOL;
 	print ' --output {filename}     -  write new config to this file' . PHP_EOL;
 	print ' --target-rrdtool        -  generate rrd file targets (default)' . PHP_EOL;
 	print ' --target-dsstats        -  generate DSStats targets' . PHP_EOL;

@@ -117,6 +117,22 @@ afterEach(function () {
 	}
 });
 
+it('fills in the device address, graph links and targets of a map', function (array $options, string $target) {
+	[$map] = wm_test_cli_map_script('cacti-integrate.php',
+		"NODE a\n POSITION 10 10\n SET hostname edge-1\nNODE b\n POSITION 90 90\n SET address 192.0.2.2\nLINK a-b\n NODES a b\n SET out_interface Gi0/3\n", $options);
+
+	expect($map->nodes['a']->get_hint('cacti_id'))->toBe('1');
+	expect($map->nodes['a']->get_hint('address'))->toBe('192.0.2.1');
+	expect($map->nodes['b']->get_hint('hostname'))->toBe('edge-2');
+	expect(array_column($map->links['a-b']->targets, 4))->toBe([str_replace('ROOT', $this->root, $target)]);
+	expect($map->links['a-b']->infourl[IN])->toContain('local_graph_id=701');
+	expect($map->links['a-b']->overliburl[OUT][0])->toContain('graph_image.php?local_graph_id=701');
+})->with([
+	'default' => [[], 'ROOT/rra/1/501.rrd:traffic_in:traffic_out'],
+	'rrdtool' => [['--target-rrdtool'], 'ROOT/rra/1/501.rrd:traffic_in:traffic_out'],
+	'dsstats' => [['--target-dsstats'], '8*dsstats:501:traffic_in:traffic_out'],
+]);
+
 it('converts rrdtool targets to dsstats targets with the same multiplier', function () {
 	$rrd    = $this->root . '/rra/1/501.rrd:traffic_in:traffic_out';
 	$config = "NODE a\n POSITION 10 10\nNODE b\n POSITION 90 90\n";
