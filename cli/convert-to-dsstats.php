@@ -119,7 +119,7 @@ $map = new WeatherMap;
 $map->context  = 'cacti';
 $map->rrdtool  = read_config_option('path_rrdtool');
 
-print 'Reading config from $inputfile' . PHP_EOL;
+print "Reading config from $inputfile" . PHP_EOL;
 
 $map->ReadConfig($inputfile);
 
@@ -205,9 +205,7 @@ foreach ($allitems as $myobj) {
 							if ($m != 1) {
 								if ($m == -1) {
 									$new_target = '-' . $new_target;
-								}
-
-								if ($m == intval($m)) {
+								} elseif ($m == intval($m)) {
 									$new_target = sprintf('%d*%s', $m, $new_target);
 								} else {
 									$new_target = sprintf('%f*%s', $m, $new_target);
