@@ -247,9 +247,11 @@ switch (get_request_var('action')) {
 
 		if (cacti_sizeof($maplist)) {
 			foreach ($maplist as $map) {
-				$thumburl = $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?action=viewthumb&id=' . $map['filehash'] . '&time=' . time();
-				$bigurl   = $config['url_path'] . 'weathermap-cacti-plugin.php?action=viewimage&id=' . $map['filehash'] . '&time=' . time();
-				$linkurl  = $config['url_path'] . 'weathermap-cacti-plugin.php?action=viewmap&id=' . $map['filehash'];
+				// These go into the feed's XML, so the query separators are escaped.
+				$pageurl  = $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?action=';
+				$thumburl = html_escape($pageurl . 'viewthumb&id=' . $map['filehash'] . '&time=' . time());
+				$bigurl   = html_escape($pageurl . 'viewimage&id=' . $map['filehash'] . '&time=' . time());
+				$linkurl  = html_escape($pageurl . 'viewmap&id=' . $map['filehash']);
 				$maptitle = $map['titlecache'];
 				$guid     = $map['filehash'];
 

@@ -69,4 +69,38 @@ describe('RSS feed rendering', function () {
 		// printf('...' . __(...) . '...') puts caller data into the format string.
 		expect($source)->not->toMatch("/printf\(\s*'[^']*'\s*\.\s*__\(/");
 	});
+
+	it('is well-formed and links to the plugin directory', function () {
+		$source = (string) file_get_contents(dirname(__DIR__, 2) . '/weathermap-cacti-plugin.php');
+		$start  = strpos($source, '$userid', (int) strpos($source, "case 'mrss':"));
+		$end    = strpos($source, "print '</channel></rss>';", (int) $start);
+		expect($start)->toBeInt()->and($end)->toBeInt();
+
+		require_once dirname(__DIR__, 2) . '/lib/WeatherMap.functions.php';
+		$config                                    = $GLOBALS['config'];
+		$session                                   = $_SESSION ?? [];
+		$fetch                                     = $GLOBALS['__test_db_fetch_assoc_prepared'] ?? null;
+		$_SESSION                                  = ['sess_user_id' => 1];
+		$GLOBALS['__test_db_fetch_assoc_prepared'] = static fn () => [['filehash' => 'abc123', 'titlecache' => 'R&D "core"', 'configfile' => 'core.conf']];
+
+		ob_start();
+
+		try {
+			eval(substr($source, $start, $end - $start));
+		} finally {
+			$items                                     = (string) ob_get_clean();
+			$_SESSION                                  = $session;
+			$GLOBALS['__test_db_fetch_assoc_prepared'] = $fetch;
+		}
+
+		$feed = simplexml_load_string('<rss xmlns:media="http://search.yahoo.com/mrss">' . $items . '</rss>', SimpleXMLElement::class, LIBXML_NOERROR);
+		expect($feed)->not->toBeFalse();
+
+		$page  = '/cacti/plugins/weathermap/weathermap-cacti-plugin.php?action=';
+		$media = $feed->item->children('media', true);
+		expect((string) $feed->item->title)->toBe('R&D "core"');
+		expect((string) $feed->item->link)->toBe($page . 'viewmap&id=abc123');
+		expect((string) $media->thumbnail->attributes()->url)->toMatch('~^' . preg_quote($page, '~') . 'viewthumb&id=abc123&time=\d+$~');
+		expect((string) $media->content->attributes()->url)->toMatch('~^' . preg_quote($page, '~') . 'viewimage&id=abc123&time=\d+$~');
+	});
 });

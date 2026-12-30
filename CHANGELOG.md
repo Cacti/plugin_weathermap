@@ -17,6 +17,7 @@ IMPORTANT NOTE: This version only works on CACTI 1.x++!
 --- develop ---
 
 * issue#426: Answer 403 instead of 500 for the private directories on Apache 2.4 without mod_access_compat
+* issue#438: Escape the links in the media RSS feed and point them at the plugin directory
 
 --- 2.2.2 ---
 
