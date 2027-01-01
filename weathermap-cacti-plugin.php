@@ -247,9 +247,11 @@ switch (get_request_var('action')) {
 
 		if (cacti_sizeof($maplist)) {
 			foreach ($maplist as $map) {
-				$thumburl = $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?action=viewthumb&id=' . $map['filehash'] . '&time=' . time();
-				$bigurl   = $config['url_path'] . 'weathermap-cacti-plugin.php?action=viewimage&id=' . $map['filehash'] . '&time=' . time();
-				$linkurl  = $config['url_path'] . 'weathermap-cacti-plugin.php?action=viewmap&id=' . $map['filehash'];
+				// These go into the feed's XML, so the query separators are escaped.
+				$pageurl  = $config['url_path'] . 'plugins/weathermap/weathermap-cacti-plugin.php?action=';
+				$thumburl = html_escape($pageurl . 'viewthumb&id=' . $map['filehash'] . '&time=' . time());
+				$bigurl   = html_escape($pageurl . 'viewimage&id=' . $map['filehash'] . '&time=' . time());
+				$linkurl  = html_escape($pageurl . 'viewmap&id=' . $map['filehash']);
 				$maptitle = $map['titlecache'];
 				$guid     = $map['filehash'];
 
@@ -257,13 +259,9 @@ switch (get_request_var('action')) {
 					$maptitle = __('Map for config file: %s', $map['configfile']);
 				}
 
-				/* The title comes from the map config and is written into the feed's
-				 * XML twice below, so escape it once here rather than at each use. */
-				$maptitle = html_escape($maptitle);
-
 				print '<item>';
 
-				printf('<title>%s</title>', $maptitle);
+				printf('<title>%s</title>', weathermap_xml_text($maptitle));
 
 				/* The description is passed as an argument rather than built into the
 				 * format.  __() substitutes the title itself, so concatenating the result
@@ -275,7 +273,7 @@ switch (get_request_var('action')) {
 					<media:content url="%s"/>
 					<guid isPermaLink="false">%s%s</guid>
 					</item>',
-					__('Network Weathermap named "%s"', $maptitle, 'weathermap'),
+					weathermap_xml_text(__('Network Weathermap named "%s"', $maptitle, 'weathermap')),
 					$linkurl, $thumburl, $bigurl, $config['url_path'], $guid);
 
 				print PHP_EOL;

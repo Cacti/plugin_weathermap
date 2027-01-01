@@ -125,9 +125,15 @@ with `--help` for its options:
 
 * `cacti-integrate.php` - populate TARGET, INFOURL, OVERLIBGRAPH and BANDWIDTH
   from Cacti data (`--input`, `--output`, `--target-rrdtool`,
-  `--target-dsstats`).
+  `--target-dsstats`). Links that have a TARGET are skipped unless
+  `--overwrite-targets` is given, which replaces their targets. Such a link does
+  not change when one of its interfaces has no data source. The bandwidth stays
+  when Cacti does not know the speed of an interface.
 * `convert-to-dsstats.php` - convert RRDtool targets to DSStats targets, or back
-  with `--reverse` (`--input`, `--output`).
+  with `--reverse` (`--input`, `--output`). Only the last value of DSStats has an
+  RRDtool counterpart, so targets for averages and peaks stay as they are. A `wm`
+  target also becomes an RRDtool target, and comes back as one for the last value.
+  Tokens such as `{link:this:name}` in a converted target are replaced by their text.
 * `map-tidyup.php` - tidy a map configuration (`--input`, `--output`).
 * `upgrade_configs.php` - upgrade map configurations (`--debug`).
 * `cacti-mapper.php`, `bristle.php` and `auto-overlib.pl` are described in

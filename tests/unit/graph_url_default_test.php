@@ -34,3 +34,15 @@ it('RegistersTheNewDefaultWithoutChangingStoredPreferences', function () {
 	expect($GLOBALS['settings']['wmap']['weathermap_infourl_style']['default'])->toBe(1)->and(read_config_option('weathermap_infourl_style'))->toBe('0')->and($GLOBALS['__test_set_config_option_calls'])->toBeEmpty();
 	unset($GLOBALS['__test_config_options']['weathermap_infourl_style']);
 });
+
+it('labels each cycle refresh time with its own duration', function () {
+	$GLOBALS['settings'] = [];
+	$GLOBALS['tabs']     = [];
+	weathermap_config_settings();
+	$labels = $GLOBALS['settings']['wmap']['weathermap_cycle_refresh']['array'];
+	unset($labels[0]);
+
+	foreach ($labels as $seconds => $label) {
+		expect((int) $label * (str_contains($label, 'Minute') ? 60 : 1))->toBe($seconds);
+	}
+});

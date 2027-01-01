@@ -95,6 +95,41 @@ function get_allowed_weathermaps($userid, $group_id = null) {
 }
 
 /**
+ * Prepare text that may hold HTML entities, such as a map title, for XML.
+ *
+ * XML knows only five named entities, so all of them are decoded before the
+ * text is escaped. Characters that XML does not allow are replaced.
+ *
+ * @param string $text Text, with or without HTML entities.
+ *
+ * @return string The text for an XML element.
+ */
+function weathermap_xml_text($text) {
+	return htmlspecialchars(html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_SUBSTITUTE | ENT_DISALLOWED | ENT_XML1, 'UTF-8');
+}
+
+/**
+ * Read the input map of a command line script.
+ *
+ * ReadConfig() gives an empty map when it cannot read the file. A script must
+ * stop then, before it writes that empty map to its output file.
+ *
+ * @param WeatherMap $map      The map to fill.
+ * @param string     $filename The map configuration file.
+ *
+ * @return bool False, with a message on standard error, when the file cannot be read.
+ */
+function weathermap_read_input_map($map, $filename) {
+	if (is_file($filename) && is_readable($filename) && $map->ReadConfig($filename)) {
+		return true;
+	}
+
+	file_put_contents('php://stderr', "Could not read configuration from $filename" . PHP_EOL);
+
+	return false;
+}
+
+/**
  * Build the SQL condition that keeps weathermap_auth rows granting a map to a user.
  *
  * A row grants the map when it names everyone (userid 0), the user, or an

@@ -119,9 +119,11 @@ $map = new WeatherMap;
 $map->context  = 'cacti';
 $map->rrdtool  = read_config_option('path_rrdtool');
 
-print 'Reading config from $inputfile' . PHP_EOL;
+print "Reading config from $inputfile" . PHP_EOL;
 
-$map->ReadConfig($inputfile);
+if (!weathermap_read_input_map($map, $inputfile)) {
+	exit(1);
+}
 
 $map->DatasourceInit();
 $map->ProcessTargets();
@@ -145,8 +147,16 @@ foreach ($allitems as $myobj) {
 				$targetstring = $target[0];
 				$multiply     = $target[1];
 				$rrdfile      = '';
+				$new_target   = '';
 
-				if ($reverse == false && $target[5] == 'WeatherMapDataSource_rrd') {
+				// Element 5 is missing when no data source could take the target.
+				$datasource = $target[5] ?? '';
+
+				if ($reverse && $datasource == 'WeatherMapDataSource_dsstats') {
+					$candidates++;
+
+					$new_target = convert_dsstats_target($targetstring, $multiply, (string) $map->get_hint('dsstats_default_type'));
+				} elseif (!$reverse && $datasource == 'WeatherMapDataSource_rrd') {
 					$candidates++;
 
 					// list($in,$out,$datatime) =  $map->plugins['data'][ $target[5] ]->ReadData($targetstring, $map, $myobj);
@@ -198,37 +208,34 @@ foreach ($allitems as $myobj) {
 							[$db_rrdname]);
 
 						if (cacti_sizeof($results)) {
-							$new_target = sprintf('dsstats:%d:%s:%s', $results['local_data_id'], $dsnames[IN], $dsnames[OUT]);
+							// Name the type when the map reads averages or peaks from a target without one.
+							$new_target = sprintf('dsstats:%s%d:%s:%s', reads_current_value($map->get_hint('dsstats_default_type')) ? '' : 'last:', $results['local_data_id'], $dsnames[IN], $dsnames[OUT]);
 
 							$m = $multiply * $multiplier;
 
-							if ($m != 1) {
-								if ($m == -1) {
-									$new_target = '-' . $new_target;
-								}
-
-								if ($m == intval($m)) {
-									$new_target = sprintf('%d*%s', $m, $new_target);
-								} else {
-									$new_target = sprintf('%f*%s', $m, $new_target);
-								}
-							}
-
-							wm_debug("ConvertDS: Converting to $new_target");
-							$converted++;
-
-							if ($type == 'NODE') {
-								$map->nodes[$name]->targets[$tindex][4] = $new_target;
-							}
-
-							if ($type == 'LINK') {
-								$map->links[$name]->targets[$tindex][4] = $new_target;
+							if ($m == -1) {
+								$new_target = '-' . $new_target;
+							} elseif ($m != 1) {
+								$new_target = format_multiplier($m) . '*' . $new_target;
 							}
 						} else {
 							wm_warn("ConvertDS: Failed to find a match for $db_rrdname - can't convert to DSStats.");
 						}
 					} else {
 						wm_warn("ConvertDS: $rrdfile doesn't match with $path_rra - not bothering to look in the database.");
+					}
+				}
+
+				if ($new_target != '') {
+					wm_debug("ConvertDS: Converting to $new_target");
+					$converted++;
+
+					if ($type == 'NODE') {
+						$map->nodes[$name]->targets[$tindex][4] = $new_target;
+					}
+
+					if ($type == 'LINK') {
+						$map->links[$name]->targets[$tindex][4] = $new_target;
 					}
 				}
 
@@ -251,7 +258,76 @@ if (!$map->WriteConfig($outputfile)) {
 
 print "Wrote new config to $outputfile" . PHP_EOL;
 
-print "$totaltargets targets, $candidates rrd-based targets, $converted were actually converted." . PHP_EOL;
+print "$totaltargets targets, $candidates " . ($reverse ? 'DSStats' : 'rrd') . "-based targets, $converted were actually converted." . PHP_EOL;
+
+/**
+ * Tell the DSStats types for the current value from averages and peaks.
+ *
+ * @param mixed $type The type in a target or the map's dsstats_default_type setting.
+ *
+ * @return bool
+ */
+function reads_current_value($type) {
+	return in_array((string) $type, ['', 'last', 'wm'], true);
+}
+
+/**
+ * Build the RRDtool target that reads the same value as a DSStats target.
+ *
+ * @param string    $target       DSStats target without its multiplier.
+ * @param int|float $multiplier   The multiplier of the target.
+ * @param string    $default_type The map's dsstats_default_type setting.
+ *
+ * @return string The new target, or an empty string when there is none.
+ */
+function convert_dsstats_target($target, $multiplier, $default_type) {
+	global $config;
+
+	// The DSStats reader has recognised the target, so it has this form.
+	preg_match('/^dsstats:(?:([a-z]+):)?(\d+):([^:]+):([^:]+)$/', $target, $matches);
+
+	$type = $matches[1] != '' ? $matches[1] : $default_type;
+
+	if (!reads_current_value($type)) {
+		wm_warn("ConvertDS: $target can't be converted, type $type has no RRDtool target.");
+
+		return '';
+	}
+
+	$path = (string) db_fetch_cell_prepared('SELECT data_source_path
+		FROM data_template_data
+		WHERE local_data_id = ?',
+		[$matches[2]]);
+
+	if ($path == '') {
+		wm_warn("ConvertDS: Failed to find the RRD file of data source {$matches[2]} - can't convert to RRDtool.");
+
+		return '';
+	}
+
+	// An RRDtool target is multiplied by 8 unless it says otherwise.
+	$scales = ['8' => '', '1' => 'gauge:'];
+	$size   = format_multiplier(abs($multiplier));
+
+	return ($multiplier < 0 ? '-' : '')
+		. ($scales[$size] ?? "scale:$size:")
+		. str_replace('<path_rra>', $config['rra_path'], $path)
+		. ":{$matches[3]}:{$matches[4]}";
+}
+
+/**
+ * Write a multiplier as a plain decimal number, which is all a TARGET accepts.
+ *
+ * @param int|float $value The multiplier.
+ *
+ * @return string The number with up to 15 significant digits.
+ */
+function format_multiplier($value) {
+	$decimals = $value == 0 ? 0 : max(0, 14 - (int) floor(log10(abs($value))));
+	$number   = sprintf('%.' . min($decimals, 50) . 'F', $value);
+
+	return str_contains($number, '.') ? rtrim(rtrim($number, '0'), '.') : $number;
+}
 
 /**
  * @return void
@@ -274,10 +350,10 @@ function display_version() {
 function display_help() {
 	display_version();
 
-	print 'usage: php convert-to-dstats.php --input=S --output=S [--reverse] [--debug]' . PHP_EOL . PHP_EOL;
+	print 'usage: php convert-to-dsstats.php --input=S --output=S [--reverse] [--debug]' . PHP_EOL . PHP_EOL;
 
 	print ' --input={filename}         - File to read from' . PHP_EOL;
 	print ' --output={filename}        - File to write to' . PHP_EOL;
-	print ' --reverse                  - Convert from DSStats to RRDtool instead' . PHP_EOL;
+	print ' --reverse                  - Convert the last value of DSStats to RRDtool instead' . PHP_EOL;
 	print ' --debug                    - Enable debugging output' . PHP_EOL;
 }

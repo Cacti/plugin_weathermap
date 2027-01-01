@@ -848,11 +848,12 @@ class WeatherMap extends WeatherMapBase {
 	 * @param string $dir
 	 * @return void
 	 */
-	function LoadPlugins($type = 'data', $dir = 'datasources') {
+	function LoadPlugins($type = 'data', $dir = 'lib/datasources') {
 		wm_debug("Beginning to load $type plugins from $dir");
 
 		if (!file_exists($dir)) {
-			$dir = __DIR__ . '/' . $dir;
+			// The callers name the directory from the plugin's root, as in lib/datasources.
+			$dir = dirname(__DIR__) . '/' . $dir;
 
 			wm_debug("Relative path didn't exist. Trying $dir");
 		}
